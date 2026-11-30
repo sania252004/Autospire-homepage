@@ -147,6 +147,7 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
 
               <div className={`${styles.accountMenu} ${accountOpen ? styles.open : ""}`}>
                 <a href="/my-vehicles" onClick={closeAccount}>My Vehicles</a>
+                <a href="/my-garage" onClick={closeAccount}>My Garage</a>
                 <a href="/my-bookings" onClick={closeAccount}>My Bookings</a>
                 <a href="/account" onClick={closeAccount}>Profile & Settings</a>
 
@@ -179,6 +180,7 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
       {/* MOBILE MENU */}
       {mobileOpen && (
         <div className={styles.mobileMenu}>
+          <a href="#how" onClick={closeMobileMenu}>About</a>
           <a href="#services" onClick={closeMobileMenu}>Services</a>
           <a href="#garages" onClick={closeMobileMenu}>Garages</a>
 
@@ -192,12 +194,12 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
             Compare Quotes
           </button>
 
-          <a href="#how" onClick={closeMobileMenu}>About</a>
           <a href="#enquiry" onClick={closeMobileMenu}>Support</a>
 
           {user ? (
             <>
               <a href="/my-vehicles" onClick={closeMobileMenu} className="btn">My Vehicles</a>
+              <a href="/my-garage" onClick={closeMobileMenu}>My Garage</a>
               <a href="/my-bookings" onClick={closeMobileMenu}>My Bookings</a>
               <a href="/account" onClick={closeMobileMenu}>Profile & Settings</a>
 

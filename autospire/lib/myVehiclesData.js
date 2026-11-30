@@ -8,6 +8,7 @@ export const accountLinks = [
   { label: "My Vehicles",        href: "/my-vehicles" },
   { label: "My Bookings",        href: "/my-bookings" },
   { label: "Profile & Settings", href: "/account" },
+  { label: "My Garages",         href: "/my-garage" },
 ];
 
 export const sidebarLinks = [
@@ -15,10 +16,10 @@ export const sidebarLinks = [
   { label: "My Vehicles",        icon: "car",      href: "/my-vehicles" },
   { label: "My Bookings",        icon: "calendar", href: "/my-bookings" },
   { label: "My Quotes",          icon: "document", href: "/my-quotes" },
-  { label: "My Garage",          icon: "garage",   href: "#" },
+  { label: "My Garage",          icon: "garage",   href: "/my-garage" },
   { label: "Notifications",      icon: "bell",     href: "/notifications" },
   { label: "Profile & Settings", icon: "user",     href: "/account" },
-  { label: "Help & Support",     icon: "headset",  href: "#" },
+  { label: "Help & Support",     icon: "headset",  href: "/help" },
 ];
 
 export const premiumBox = {
