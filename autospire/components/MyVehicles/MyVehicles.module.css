@@ -1,15 +1,4 @@
-/* ==========================================================
-   MY VEHICLES PAGE STYLES
-   Sections below follow the page from top to bottom:
-   1 shared parts, 2 banner, 3 vehicle card, 4 tabs,
-   5 service history, 6 upcoming service, 7 bottom row,
-   8 tablets and phones, 9 vehicles dashboard (switcher, tabs content).
-   (Colours like var(--ink) are defined in DashboardLayout.module.css.)
-   ========================================================== */
-
 /* ---------- 1. SHARED PARTS ---------- */
-/* space around everything under the banner.
-   minmax(0,1fr) keeps the page from growing wider than the screen. */
 .page{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 18px 24px}
 .page>*{min-width:0}
 
@@ -146,13 +135,19 @@
 /* vehicle switcher */
 .switcher{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:10px 10px 4px 2px}
 .switcher::-webkit-scrollbar{display:none}
-.switchCard{position:relative;display:flex;align-items:center;gap:12px;flex:none;min-width:250px;padding:10px 14px;background:#fff;border:1.5px solid #dfe8f1;border-radius:14px;color:var(--ink);text-align:left;transition:.15s}
+.switchCard{position:relative;display:flex;align-items:center;gap:12px;flex:none;min-width:250px;padding:10px 14px;background:#fff;border:1.5px solid #dfe8f1;border-radius:14px;color:var(--ink);text-align:left;transition:.15s;cursor:pointer}
 .switchCard:hover{border-color:var(--teal-dark)}
 .switchOn{border-color:var(--teal-dark);background:#e6fbf9;box-shadow:0 0 0 2px #00c2b833}
 .switchThumb{width:64px;height:44px;object-fit:contain;border-radius:8px;background:#f1f5f9;flex:none}
 .switchCard .carArt{height:44px;width:64px;padding:4px}
 .switchText b{display:block;font-size:.98rem}
 .switchText small{color:var(--muted);font-size:.8rem}
+
+/* Add Vehicle switcher card matching existing vehicle switch cards */
+.addSwitchCard{border-style:dashed;border-color:#94a3b8;background:#f8fafc}
+.addSwitchCard:hover{border-color:#0f7680;background:#f0fdfa}
+.addSwitchIcon{display:grid;place-items:center;width:64px;height:44px;border-radius:8px;background:#e2e8f0;color:#0f56a3;flex:none}
+.addSwitchCard:hover .addSwitchIcon{background:#ccfbf1;color:#0f7680}
 
 /* red number badge: always a perfect circle */
 .alertDot{position:absolute;top:-8px;right:-8px;width:24px;height:24px;padding:0;border-radius:50%;background:#dc2626;color:#fff;font-size:.78rem;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
@@ -165,9 +160,13 @@
 
 /* tools row under the vehicle card */
 .cardTools{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.mileageAndSpend{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
 .inlineForm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:.92rem}
 .inlineForm input,.recForm input,.uploadRow select,.intervalRow select,.renewForm input{border:1.5px solid #dbe5ef;background:#f4f8fb;border-radius:10px;padding:8px 12px;color:var(--ink);font-size:.92rem}
 .inlineForm input{width:150px}
+.spentBadge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;background:#f0f7ff;border:1px solid #cfe2f7}
+.spentBadge small{color:var(--muted);font-size:.82rem;font-weight:600}
+.spentBadge b{color:var(--ink);font-size:.98rem;font-weight:800}
 .toolButtons{display:flex;gap:10px;flex-wrap:wrap}
 .smallBtn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-weight:700;font-size:.88rem;border-radius:10px;padding:8px 16px;white-space:nowrap}
 .smallBtn:hover{filter:brightness(1.12)}
@@ -229,10 +228,16 @@
 .priceBox{display:grid;justify-items:end;gap:8px;margin-left:auto;flex:none}
 .priceBox .docTag{font-size:.8rem;padding:4px 16px}
 
-/* add-record form (tyres, battery): fields shrink instead of overflowing */
-.recForm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed #cfd9e4}
+/* add-record form (tyres, battery): description on its own row, other fields two per row */
+.recForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed #cfd9e4}
 .recForm input{min-width:0;width:100%}
-.recForm .error{grid-column:1/-1}
+.recForm input:nth-child(2){order:1;grid-column:1/-1}   /* what was fitted */
+.recForm input:nth-child(1){order:2}                    /* date */
+.recForm input:nth-child(3){order:3}                    /* garage */
+.recForm input:nth-child(4){order:4}                    /* mileage */
+.recForm input:nth-child(5){order:5}                    /* price */
+.recForm .smallBtn{order:6;grid-column:1/-1;justify-self:start;padding:10px 24px}
+.recForm .error{order:7;grid-column:1/-1}
 
 /* documents */
 .uploadRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
@@ -249,9 +254,6 @@
 .renewForm{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .intervalRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed #cfd9e4;color:var(--ink);font-weight:600;font-size:.92rem}
 
-@media(max-width:1280px){
-  .recForm{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media(max-width:1100px){
   .formGrid{grid-template-columns:1fr 1fr}
   .photoPanel{grid-template-columns:1fr}
@@ -262,14 +264,3 @@
   .switchCard{min-width:220px}
   .cardTools{flex-direction:column;align-items:flex-start}
 }
-
-/* add-record form (tyres, battery): description on its own row, other fields two per row */
-.recForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed #cfd9e4}
-.recForm input{min-width:0;width:100%}
-.recForm input:nth-child(2){order:1;grid-column:1/-1}   /* what was fitted */
-.recForm input:nth-child(1){order:2}                    /* date */
-.recForm input:nth-child(3){order:3}                    /* garage */
-.recForm input:nth-child(4){order:4}                    /* mileage */
-.recForm input:nth-child(5){order:5}                    /* price */
-.recForm .smallBtn{order:6;grid-column:1/-1;justify-self:start;padding:10px 24px}
-.recForm .error{order:7;grid-column:1/-1}

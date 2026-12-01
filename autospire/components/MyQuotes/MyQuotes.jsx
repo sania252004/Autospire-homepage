@@ -13,7 +13,7 @@ const STAGES = [
   { id: "sent", label: "Request sent" },
   { id: "compare", label: "Compare quotes" },
   { id: "slot", label: "Choose a slot" },
-  { id: "booked", label: "Booked & tracking" },
+  { id: "booked", label: "Service Booked" },
 ];
 
 /* "47h 12m" or "9m 05s" */
@@ -99,7 +99,7 @@ export default function MyQuotes() {
     setBookingId(id);
     addBooking({
       id,
-      type: "quote",
+      type: "quote", 
       service: request.service,
       vehicle: request.vehicle,
       garage: chosen.garage.name,
@@ -395,7 +395,7 @@ export default function MyQuotes() {
           </section>
         )}
 
-        {/* STAGE 4: BOOKED AND TRACKING */}
+        {/* STAGE 4: Service Booked */}
         {stage === "booked" && chosen && (
           <section className={styles.card}>
             <div className={styles.success}>

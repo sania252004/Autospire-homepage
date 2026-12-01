@@ -20,7 +20,7 @@ const TABS = [
     tag: "FIXED PRICE", desc: "See the exact price upfront and book instantly.",
     explainer: "Fixed-price booking: choose a service, see the price before you pay, and book your slot straight away.",
     servicePlaceholder: "Select Service",
-    buttonText: "See Fixed Prices", steps: bookJourney,
+    buttonText: "Search", steps: bookJourney,
   },
   {
     id: "quote", icon: "chat", label: "Request Quotations",

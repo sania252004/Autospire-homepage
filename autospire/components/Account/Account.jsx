@@ -143,7 +143,6 @@ function ProfileCard() {
             </Field>
 
             <Field icon="user" label="Preferred language">{languageNames[profile.preferredLanguage]}</Field>
-            <Field icon="document" label="Account ID">{profile.id}</Field>
           </div>
         )}
       </div>

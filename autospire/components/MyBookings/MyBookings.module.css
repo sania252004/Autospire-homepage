@@ -26,17 +26,33 @@
 .price{margin-left:auto;font-size:1.2rem;font-weight:800;color:var(--ink);cursor:pointer}
 .price:hover{color:#0f56a3}
 
-/* workshop fluid-change approval banner */
+/* workshop inspection notification banner */
 .approvalBox{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px 16px;border-radius:12px;background:#fffbeb;border:1.5px solid #f59e0b}
-.approvalInfo{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:240px}
-.approvalIcon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#fef3c7;color:#b45309}
+.approvalInfo{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
+.thumbBtn{flex:none;width:82px;height:54px;padding:0;border-radius:10px;overflow:hidden;border:1.5px solid #d97706;background:#0f172a;cursor:pointer;transition:transform .15s ease}
+.thumbBtn:hover{transform:scale(1.03)}
+.thumbBtn img{display:block;width:100%;height:100%;object-fit:cover}
 .approvalInfo b{display:block;color:#78350f;font-size:.96rem;margin-bottom:2px}
 .approvalInfo p{margin:0;color:#92400e;font-size:.86rem;line-height:1.4}
-.approvalActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.acceptBtn{padding:9px 16px;border-radius:10px;border:0;background:#11603a;color:#fff;font-weight:700;font-size:.88rem;cursor:pointer}
-.acceptBtn:hover{background:#0d4d2e}
-.declineBtn{padding:9px 16px;border-radius:10px;border:1.5px solid #dc2626;background:#fff;color:#dc2626;font-weight:700;font-size:.88rem;cursor:pointer}
-.declineBtn:hover{background:#fef2f2}
+.viewPhotoBtn{padding:10px 18px;border-radius:10px;border:0;background:#b45309;color:#fff;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.viewPhotoBtn:hover{background:#92400e}
+
+/* inspection image modal */
+.modalOverlay{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:20px;background:rgba(1,12,28,.7);backdrop-filter:blur(5px)}
+.modalCard{width:100%;max-width:560px;padding:24px;border-radius:20px;background:#fff;color:#0d2240;box-shadow:0 24px 70px rgba(0,0,0,.45);display:grid;gap:16px}
+.modalHead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.modalTag{display:inline-block;margin-bottom:4px;font-size:.78rem;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.6px}
+.modalHead h3{margin:0;font-size:1.25rem;font-weight:800;color:#0d2240}
+.modalClose{width:34px;height:34px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;color:#0d2240;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.modalClose:hover{border-color:#0f56a3;color:#0f56a3}
+.modalImageWrap{border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;background:#0f172a}
+.modalImage{display:block;width:100%;max-height:300px;object-fit:cover}
+.modalDesc{margin:0;color:#334155;font-size:.94rem;line-height:1.5}
+.modalFooter{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:8px;border-top:1px solid #e2e8f0}
+.approveBtn{padding:10px 22px;border-radius:10px;border:0;background:#11603a;color:#fff;font-weight:700;font-size:.92rem;cursor:pointer}
+.approveBtn:hover{background:#0d4d2e}
+.discardBtn{padding:10px 22px;border-radius:10px;border:1.5px solid #dc2626;background:#fff;color:#dc2626;font-weight:700;font-size:.92rem;cursor:pointer}
+.discardBtn:hover{background:#fef2f2}
 
 /* status badge colours */
 .badge{white-space:nowrap;font-size:.8rem;font-weight:700;border-radius:999px;padding:5px 12px}

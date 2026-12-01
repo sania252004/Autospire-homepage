@@ -1,5 +1,7 @@
 "use client";
+
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Icon from "@/components/Icon/Icon";
 import InvoiceModal from "@/components/InvoiceModal/InvoiceModal";
 import { bookingStatuses } from "@/lib/myBookingsData";
@@ -14,6 +16,102 @@ const bookingSteps = [
   "Being serviced",
   "Completed",
 ];
+
+/* Crisp, realistic workshop inspection graphic (brake rotor/caliper + DOT 4 reservoir) */
+const DEFAULT_INSPECTION_IMAGE =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+    <defs>
+      <linearGradient id="studio" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0b1320"/>
+        <stop offset="55%" stop-color="#142238"/>
+        <stop offset="100%" stop-color="#09101c"/>
+      </linearGradient>
+      <radialGradient id="rotorMetal" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="55%" stop-color="#94a3b8"/>
+        <stop offset="82%" stop-color="#cbd5e1"/>
+        <stop offset="94%" stop-color="#64748b"/>
+        <stop offset="100%" stop-color="#334155"/>
+      </radialGradient>
+      <radialGradient id="hubDark" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </radialGradient>
+      <linearGradient id="caliperRed" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="50%" stop-color="#b91c1c"/>
+        <stop offset="100%" stop-color="#7f1d1d"/>
+      </linearGradient>
+      <linearGradient id="bottlePlastic" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.28"/>
+        <stop offset="30%" stop-color="#ffffff" stop-opacity="0.45"/>
+        <stop offset="80%" stop-color="#94a3b8" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.35"/>
+      </linearGradient>
+      <linearGradient id="darkFluid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d97706"/>
+        <stop offset="45%" stop-color="#92400e"/>
+        <stop offset="100%" stop-color="#451a03"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="800" height="420" fill="url(#studio)"/>
+
+    <g stroke="#1e293b" stroke-width="1" opacity="0.6">
+      <line x1="0" y1="70" x2="800" y2="70"/>
+      <line x1="0" y1="140" x2="800" y2="140"/>
+      <line x1="0" y1="210" x2="800" y2="210"/>
+      <line x1="0" y1="280" x2="800" y2="280"/>
+      <line x1="0" y1="350" x2="800" y2="350"/>
+      <line x1="415" y1="25" x2="415" y2="395" stroke-dasharray="6 6" stroke="#334155"/>
+    </g>
+
+    <g transform="translate(215, 222)">
+      <circle r="138" fill="url(#rotorMetal)" stroke="#1e293b" stroke-width="4"/>
+      <g fill="#1e293b" opacity="0.75">
+        <circle cx="0" cy="-112" r="3.5"/><circle cx="0" cy="-90" r="3.5"/>
+        <circle cx="79" cy="-79" r="3.5"/><circle cx="64" cy="-64" r="3.5"/>
+        <circle cx="112" cy="0" r="3.5"/><circle cx="90" cy="0" r="3.5"/>
+        <circle cx="79" cy="79" r="3.5"/><circle cx="64" cy="64" r="3.5"/>
+        <circle cx="0" cy="112" r="3.5"/><circle cx="0" cy="90" r="3.5"/>
+        <circle cx="-79" cy="79" r="3.5"/><circle cx="-64" cy="64" r="3.5"/>
+        <circle cx="-112" cy="0" r="3.5"/><circle cx="-90" cy="0" r="3.5"/>
+        <circle cx="-79" cy="-79" r="3.5"/><circle cx="-64" cy="-64" r="3.5"/>
+      </g>
+      <circle r="64" fill="url(#hubDark)" stroke="#475569" stroke-width="3"/>
+      <circle r="24" fill="#09101c" stroke="#64748b" stroke-width="3"/>
+      <g fill="#94a3b8">
+        <circle cx="0" cy="-43" r="6"/><circle cx="41" cy="-13" r="6"/>
+        <circle cx="25" cy="35" r="6"/><circle cx="-25" cy="35" r="6"/>
+        <circle cx="-41" cy="-13" r="6"/>
+      </g>
+      <path d="M 62 -128 C 122 -96, 152 -32, 146 42 L 104 34 C 108 -22, 86 -72, 42 -96 Z" fill="url(#caliperRed)" stroke="#450a0a" stroke-width="3"/>
+      <rect x="92" y="-56" width="22" height="44" rx="6" transform="rotate(24 103 -34)" fill="#fca5a5" opacity="0.35"/>
+    </g>
+
+    <rect x="30" y="24" width="215" height="28" rx="7" fill="#0f172a" stroke="#334155"/>
+    <text x="137" y="42" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.5">1. BRAKE ASSEMBLY CHECK</text>
+
+    <g transform="translate(505, 86)">
+      <rect x="52" y="0" width="96" height="24" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="2.5"/>
+      <rect x="64" y="24" width="72" height="14" fill="#334155"/>
+      <rect x="20" y="38" width="160" height="196" rx="26" fill="url(#bottlePlastic)" stroke="#94a3b8" stroke-width="3"/>
+      <path d="M 23 118 L 177 118 L 177 208 Q 177 231 154 231 L 46 231 Q 23 231 23 208 Z" fill="url(#darkFluid)"/>
+      <line x1="26" y1="92" x2="72" y2="92" stroke="#38bdf8" stroke-width="2"/>
+      <text x="78" y="96" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MAX</text>
+      <line x1="26" y1="168" x2="72" y2="168" stroke="#f87171" stroke-width="2"/>
+      <text x="78" y="172" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MIN</text>
+      <rect x="12" y="250" width="176" height="46" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="100" y="270" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">DOT 4 FLUID DARKENED</text>
+      <text x="100" y="287" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Moisture &gt; 3.2% • Flush Due</text>
+    </g>
+
+    <rect x="448" y="24" width="235" height="28" rx="7" fill="#451a03" stroke="#f59e0b"/>
+    <text x="565" y="42" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.5">2. RESERVOIR FLUID CONDITION</text>
+  </svg>
+`);
 
 function parseAmount(price) {
   if (typeof price === "number") return price;
@@ -46,7 +144,9 @@ function buildBookingInvoice(b) {
     });
   }
 
-  const subtotal = Number(items.reduce((sum, item) => sum + item.qty * item.price, 0).toFixed(2));
+  const subtotal = Number(
+    items.reduce((sum, item) => sum + item.qty * item.price, 0).toFixed(2),
+  );
   const vat = Number((totalWithVat - subtotal).toFixed(2));
 
   return {
@@ -63,26 +163,98 @@ function buildBookingInvoice(b) {
   };
 }
 
+/* ---------- WORKSHOP INSPECTION PHOTO MODAL (APPROVE / DISCARD) ---------- */
+function InspectionPhotoModal({ booking, onApprove, onDiscard, onClose }) {
+  useEffect(() => {
+    if (!booking) return;
+    function onKey(e) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [booking, onClose]);
+
+  if (!booking || !booking.fluidRequest) return null;
+
+  return createPortal(
+    <div className={styles.modalOverlay} onClick={onClose}>
+      <div
+        className={styles.modalCard}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="inspection-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.modalHead}>
+          <div>
+            <span className={styles.modalTag}>
+              {booking.garage} • {booking.id}
+            </span>
+            <h3 id="inspection-modal-title">{booking.fluidRequest.title}</h3>
+          </div>
+          <button
+            type="button"
+            className={styles.modalClose}
+            onClick={onClose}
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className={styles.modalImageWrap}>
+          <img
+            src={DEFAULT_INSPECTION_IMAGE}
+            alt="Brake assembly and DOT 4 fluid reservoir inspection"
+            className={styles.modalImage}
+          />
+        </div>
+
+        <p className={styles.modalDesc}>{booking.fluidRequest.detail}</p>
+
+        <div className={styles.modalFooter}>
+          <button
+            type="button"
+            className={styles.discardBtn}
+            onClick={() => onDiscard(booking.id)}
+          >
+            Discard
+          </button>
+          <button
+            type="button"
+            className={styles.approveBtn}
+            onClick={() => onApprove(booking.id)}
+          >
+            Approve
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 export default function MyBookings() {
   const [filter, setFilter] = useState("all");
   const [list, setList] = useState([]);
   const [notice, setNotice] = useState("");
   const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [inspectBookingId, setInspectBookingId] = useState(null);
 
   useEffect(() => {
     const loaded = loadBookings();
     const hydrated = loaded.map((b, idx) => {
-      const isBrakePad =
-        idx === 1 || /brake\s*pad/i.test(b.service || "");
-      if (isBrakePad && b.fluidDecision === undefined && !["completed", "cancelled"].includes(b.status)) {
+      const isBrakePad = idx === 1 || /brake\s*pad/i.test(b.service || "");
+      if (isBrakePad && !["completed", "cancelled"].includes(b.status)) {
         return {
           ...b,
           fluidRequest: {
-            title: "Workshop Recommendation: Change Brake Pad Fluid",
-            detail: `${b.garage} inspected your brake system and recommends a DOT 4 brake fluid flush (+ AED 140) before proceeding.`,
+            title: "Workshop Inspection: Brake Pad Fluid Replacement",
+            detail: `${b.garage} uploaded an inspection photo showing contaminated brake fluid and recommends a DOT 4 brake fluid flush (+ AED 140). Please review the image to approve or discard.`,
             addonPrice: 140,
+            image: DEFAULT_INSPECTION_IMAGE,
           },
-          fluidDecision: "pending",
+          fluidDecision: b.fluidDecision ?? "pending",
         };
       }
       return b;
@@ -102,41 +274,43 @@ export default function MyBookings() {
 
   function say(text) {
     setNotice(text);
-    setTimeout(() => setNotice(""), 3200);
+    setTimeout(() => setNotice(""), 3500);
   }
 
-  function handleAcceptFluid(id) {
+  /* Approving the image moves the booking directly to "Collected" (step 2) */
+  function handleApproveImage(id) {
     const target = list.find((x) => x.id === id);
     if (!target) return;
 
     const currentAmount = parseAmount(target.price);
     const addon = target.fluidRequest?.addonPrice || 140;
     const newTotal = currentAmount + addon;
-    const nextStep = Math.min(bookingSteps.length - 1, (target.step ?? 0) + 1);
 
     const nextList = list.map((b) =>
       b.id === id
         ? {
             ...b,
             price: `AED ${newTotal.toLocaleString("en-US")}`,
-            status: b.status === "pending" ? "confirmed" : b.status,
-            step: nextStep,
+            status: "collection",
+            step: 2,
             fluidDecision: "accepted",
             fluidAccepted: true,
           }
-        : b
+        : b,
     );
 
     update(nextList);
+    setInspectBookingId(null);
     addNotification({
       title: "Brake fluid change approved",
-      text: `${target.garage} is proceeding with your ${target.service} (New total: AED ${newTotal.toLocaleString("en-US")}).`,
+      text: `${target.garage} updated ${target.service} to Collected (New total: AED ${newTotal.toLocaleString("en-US")}).`,
       href: "/my-bookings",
     });
-    say("Brake fluid change accepted. Your booking has moved to the next step.");
+    say("Inspection approved! Your booking has moved directly to Collected.");
   }
 
-  function handleDeclineFluid(id) {
+  /* Discarding the image cancels the booking */
+  function handleDiscardImage(id) {
     const target = list.find((x) => x.id === id);
     if (!target) return;
 
@@ -147,16 +321,17 @@ export default function MyBookings() {
             status: "cancelled",
             fluidDecision: "declined",
           }
-        : b
+        : b,
     );
 
     update(nextList);
+    setInspectBookingId(null);
     addNotification({
       title: "Booking cancelled",
-      text: `You declined the brake fluid change for ${target.service} at ${target.garage}.`,
+      text: `You discarded the brake fluid request for ${target.service} at ${target.garage}.`,
       href: "/my-bookings",
     });
-    say("Brake fluid request declined. The order has been cancelled.");
+    say("Inspection request discarded. The booking has been cancelled.");
   }
 
   function cancel(id) {
@@ -192,9 +367,10 @@ export default function MyBookings() {
         return {
           ...b,
           fluidRequest: {
-            title: "Workshop Recommendation: Change Brake Pad Fluid",
-            detail: `${b.garage} inspected your brake system and recommends a DOT 4 brake fluid flush (+ AED 140) before proceeding.`,
+            title: "Workshop Inspection: Brake Pad Fluid Replacement",
+            detail: `${b.garage} uploaded an inspection photo showing contaminated brake fluid and recommends a DOT 4 brake fluid flush (+ AED 140). Please review the image to approve or discard.`,
             addonPrice: 140,
+            image: DEFAULT_INSPECTION_IMAGE,
           },
           fluidDecision: "pending",
           fluidAccepted: false,
@@ -203,8 +379,12 @@ export default function MyBookings() {
       return b;
     });
     update(fresh);
+    setInspectBookingId(null);
     say("Demo bookings reset.");
   }
+
+  const activeInspectionBooking =
+    list.find((b) => b.id === inspectBookingId) || null;
 
   return (
     <>
@@ -276,34 +456,38 @@ export default function MyBookings() {
                 </b>
               </div>
 
+              {/* Workshop Inspection Notification: Opens Image to Approve or Discard */}
               {showFluidPrompt && (
-                <div className={styles.approvalBox} role="region" aria-label="Workshop approval request">
+                <div
+                  className={styles.approvalBox}
+                  role="region"
+                  aria-label="Workshop inspection image notification"
+                >
                   <div className={styles.approvalInfo}>
-                    <span className={styles.approvalIcon}>
-                      <Icon name="bell" size={20} sw={2} />
-                    </span>
+                    <button
+                      type="button"
+                      className={styles.thumbBtn}
+                      onClick={() => setInspectBookingId(b.id)}
+                      aria-label="Open workshop inspection photo"
+                    >
+                      <img
+                        src={DEFAULT_INSPECTION_IMAGE}
+                        alt="Brake assembly and fluid reservoir preview"
+                      />
+                    </button>
                     <div>
                       <b>{b.fluidRequest.title}</b>
                       <p>{b.fluidRequest.detail}</p>
                     </div>
                   </div>
 
-                  <div className={styles.approvalActions}>
-                    <button
-                      type="button"
-                      className={styles.acceptBtn}
-                      onClick={() => handleAcceptFluid(b.id)}
-                    >
-                      Accept &amp; Proceed
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.declineBtn}
-                      onClick={() => handleDeclineFluid(b.id)}
-                    >
-                      Decline
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className={styles.viewPhotoBtn}
+                    onClick={() => setInspectBookingId(b.id)}
+                  >
+                    View Inspection Photo
+                  </button>
                 </div>
               )}
 
@@ -352,6 +536,15 @@ export default function MyBookings() {
         </button>
       </div>
 
+      {/* Inspection Photo Modal with Approve & Discard */}
+      <InspectionPhotoModal
+        booking={activeInspectionBooking}
+        onApprove={handleApproveImage}
+        onDiscard={handleDiscardImage}
+        onClose={() => setInspectBookingId(null)}
+      />
+
+      {/* Itemized VAT Invoice Modal */}
       <InvoiceModal
         invoice={selectedInvoice}
         onClose={() => setSelectedInvoice(null)}

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import InvoiceModal from "@/components/InvoiceModal/InvoiceModal";
 import { carModels, carMakes, carYears } from "@/lib/data";
-import { pageBanner, quickActions, tabs, initialVehicles, goodHands } from "@/lib/myVehiclesData";
+import { pageBanner, quickActions, tabs, initialVehicles } from "@/lib/myVehiclesData";
 import {
   BODY_TYPES, km, money, todayISO, fmtDate,
   remindersOf, attentionCount, timelineOf,
@@ -73,8 +73,8 @@ function PageBanner() {
   );
 }
 
-/* ---------- 2) VEHICLE SWITCHER ---------- */
-function Switcher({ list, activeId, onSelect }) {
+/* ---------- 2) VEHICLE SWITCHER (+ ADD VEHICLE CARD BESIDE 2ND CAR) ---------- */
+function Switcher({ list, activeId, onSelect, onAdd }) {
   return (
     <div className={styles.switcher} role="tablist" aria-label="Your vehicles">
       {list.map((v) => {
@@ -93,6 +93,21 @@ function Switcher({ list, activeId, onSelect }) {
           </button>
         );
       })}
+
+      {/* Add Vehicle box matching the exact same switcher card layout */}
+      <button
+        type="button"
+        className={`${styles.switchCard} ${styles.addSwitchCard}`}
+        onClick={onAdd}
+      >
+        <span className={styles.addSwitchIcon}>
+          <Icon name="plus" size={22} sw={2.2} />
+        </span>
+        <span className={styles.switchText}>
+          <b>Add Vehicle</b>
+          <small>Register another car</small>
+        </span>
+      </button>
     </div>
   );
 }
@@ -172,7 +187,7 @@ function AddVehicleForm({ onAdd, onCancel }) {
 }
 
 /* ---------- 4) THE MAIN VEHICLE CARD ---------- */
-function VehicleCard({ v, canRemove, onChange, onRemove, onAdd }) {
+function VehicleCard({ v, canRemove, onChange, onRemove }) {
   const [copied, setCopied] = useState(false);
   const [kmInput, setKmInput] = useState("");
   const [kmMessage, setKmMessage] = useState({ text: "", bad: false });
@@ -181,6 +196,7 @@ function VehicleCard({ v, canRemove, onChange, onRemove, onAdd }) {
 
   const reminders = remindersOf(v);
   const serviceKm = reminders.find((r) => r.key === "km");
+  const totalSpent = [...v.services, ...v.tyres, ...v.batteries].reduce((sum, r) => sum + (r.price || 0), 0);
 
   function copyRegistration() {
     navigator.clipboard?.writeText(v.reg);
@@ -232,6 +248,10 @@ function VehicleCard({ v, canRemove, onChange, onRemove, onAdd }) {
             <b><Icon name="car" size={20} sw={1.6} /> {km(v.mileage)}</b>
           </div>
           <div className={styles.fact}>
+            <small>Services done</small>
+            <b><Icon name="servicing" size={19} sw={1.6} /> {v.services.length}</b>
+          </div>
+          <div className={styles.fact}>
             <small>Next service</small>
             <b>
               {v.nextService ? fmtDate(v.nextService.date) : km(v.lastServiceKm + v.intervalKm)}
@@ -252,21 +272,25 @@ function VehicleCard({ v, canRemove, onChange, onRemove, onAdd }) {
         ))}
       </div>
 
-      {/* TOOLS ROW: update mileage, change picture, add vehicle, remove */}
+      {/* TOOLS ROW: update mileage + total spent beside it, change picture, remove */}
       <div className={styles.cardTools}>
-        <form className={styles.inlineForm} onSubmit={updateMileage}>
-          <label htmlFor={`km-${v.id}`}>Update mileage</label>
-          <input id={`km-${v.id}`} type="number" min="0" value={kmInput} onChange={(e) => setKmInput(e.target.value)} placeholder={`Now ${v.mileage.toLocaleString("en-US")}`} />
-          <button type="submit" className={styles.smallBtn}>Save</button>
-          {kmMessage.text && <span className={kmMessage.bad ? styles.error : styles.okText}>{kmMessage.text}</span>}
-        </form>
+        <div className={styles.mileageAndSpend}>
+          <form className={styles.inlineForm} onSubmit={updateMileage}>
+            <label htmlFor={`km-${v.id}`}>Update mileage</label>
+            <input id={`km-${v.id}`} type="number" min="0" value={kmInput} onChange={(e) => setKmInput(e.target.value)} placeholder={`Now ${v.mileage.toLocaleString("en-US")}`} />
+            <button type="submit" className={styles.smallBtn}>Save</button>
+            {kmMessage.text && <span className={kmMessage.bad ? styles.error : styles.okText}>{kmMessage.text}</span>}
+          </form>
+
+          <div className={styles.spentBadge}>
+            <small>Total spent</small>
+            <b>{money(totalSpent)}</b>
+          </div>
+        </div>
 
         <div className={styles.toolButtons}>
           <button className={styles.ghostBtn} onClick={() => setShowPhoto(!showPhoto)} aria-expanded={showPhoto}>
             <Icon name="plus" size={16} sw={2} /> Change picture
-          </button>
-          <button className={styles.ghostBtn} onClick={onAdd}>
-            <Icon name="plus" size={16} sw={2} /> Add Vehicle
           </button>
           {canRemove && (
             <button className={`${styles.ghostBtn} ${styles.dangerBtn}`} onClick={onRemove}>Remove vehicle</button>
@@ -509,7 +533,7 @@ function Documents({ v, filter, setFilter, onChange }) {
 
 /* ---------- 6e) REMINDERS ---------- */
 function Reminders({ v, onChange }) {
-  const [editing, setEditing] = useState(null);   // key of the reminder being renewed
+  const [editing, setEditing] = useState(null);
   const [date, setDate] = useState("");
   const list = remindersOf(v);
 
@@ -558,42 +582,6 @@ function Reminders({ v, onChange }) {
   );
 }
 
-/* ---------- 7) QUICK STATS + GOOD HANDS ---------- */
-function QuickStats({ v }) {
-  const spent = [...v.services, ...v.tyres, ...v.batteries].reduce((sum, r) => sum + (r.price || 0), 0);
-  const stats = [
-    { icon: "servicing", value: String(v.services.length), label: "Services done" },
-    { icon: "document",  value: money(spent),              label: "Total spent" },
-    { icon: "car",       value: km(v.mileage),             label: "Current mileage" },
-  ];
-  return (
-    <section className={styles.card}>
-      <div className={styles.cardHead}><h3 className={styles.smallTitle}><Icon name="bars" size={28} sw={2} /> Quick Stats</h3></div>
-      <div className={styles.stats}>
-        {stats.map((s) => (
-          <div key={s.label} className={styles.stat}>
-            <span style={{ color: "#0f56a3" }}><Icon name={s.icon} size={30} sw={1.6} /></span>
-            <b className={styles.statValue}>{s.value}</b>
-            <span className={styles.statLabel}>{s.label}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function GoodHands() {
-  return (
-    <section className={`${styles.card} ${styles.goodHands}`}>
-      <span className={styles.goodHandsIcon}><Icon name="rta" size={64} sw={1.4} /></span>
-      <div className={styles.goodHandsText}>
-        <div className={styles.goodHandsTitle}>{goodHands.title}</div>
-        <p>{goodHands.text}</p>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- THE WHOLE PAGE ---------- */
 export default function MyVehicles() {
   const [vehicles, setVehicles] = useState(initialVehicles);
@@ -601,12 +589,11 @@ export default function MyVehicles() {
   const [tab, setTab] = useState("timeline");
   const [docFilter, setDocFilter] = useState("All");
   const [showAdd, setShowAdd] = useState(false);
-  const [invoice, setInvoice] = useState(null);   // the bill that is open (null = closed)
+  const [invoice, setInvoice] = useState(null);
 
   const v = vehicles.find((x) => x.id === activeId) || vehicles[0];
   const attention = remindersOf(v).filter((r) => r.level !== "ok");
 
-  /* change the vehicle that is open: change((old) => ({ ...old, mileage: 123 })) */
   const change = (fn) => setVehicles((list) => list.map((x) => (x.id === v.id ? fn(x) : x)));
 
   function addVehicle(newVehicle) {
@@ -616,7 +603,6 @@ export default function MyVehicles() {
     setShowAdd(false);
   }
 
-  /* opens the Add Vehicle form, which sits above the vehicle card, so scroll up to it */
   function openAddForm() {
     setShowAdd(true);
     setTimeout(() => {
@@ -637,10 +623,7 @@ export default function MyVehicles() {
     document.getElementById("dashboard-tabs")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  /* opens the bill for a service, tyre, battery or timeline item */
   function openInvoice(entry) {
-    // find the full record (it has the garage and the parts list).
-    // match on date + price, because the timeline gives its items different ids
     const all = [...v.services, ...v.tyres, ...v.batteries];
     const record = all.find((r) => r.date === entry.date && r.price === entry.price) || entry;
 
@@ -664,11 +647,16 @@ export default function MyVehicles() {
       <PageBanner />
 
       <div className={styles.page}>
-        <Switcher list={vehicles} activeId={v.id} onSelect={(id) => { setActiveId(id); setDocFilter("All"); }} />
+        <Switcher
+          list={vehicles}
+          activeId={v.id}
+          onSelect={(id) => { setActiveId(id); setDocFilter("All"); }}
+          onAdd={openAddForm}
+        />
 
         {showAdd && <AddVehicleForm onAdd={addVehicle} onCancel={() => setShowAdd(false)} />}
 
-        <VehicleCard v={v} canRemove={vehicles.length > 1} onChange={change} onRemove={removeVehicle} onAdd={openAddForm} />
+        <VehicleCard v={v} canRemove={vehicles.length > 1} onChange={change} onRemove={removeVehicle} />
 
         {/* needs-attention strip */}
         {attention.length > 0 && (
@@ -686,11 +674,6 @@ export default function MyVehicles() {
         {tab === "tyres"     && <TyresBattery v={v} onChange={change} onInvoice={openInvoice} />}
         {tab === "documents" && <Documents v={v} filter={docFilter} setFilter={setDocFilter} onChange={change} />}
         {tab === "reminders" && <Reminders v={v} onChange={change} />}
-
-        <div className={styles.twoColumns}>
-          <QuickStats v={v} />
-          <GoodHands />
-        </div>
       </div>
 
       {/* THE BILL POP-UP */}
