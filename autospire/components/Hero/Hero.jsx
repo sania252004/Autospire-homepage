@@ -17,7 +17,7 @@ import styles from "./Hero.module.css";
 const TABS = [
   {
     id: "book", icon: "calendar", label: "Book a Service",
-    tag: "FIXED PRICE", desc: "See the exact price upfront and book instantly.",
+    tag: "SERVICES", desc: "See the exact price upfront and book instantly.",
     explainer: "Fixed-price booking: choose a service, see the price before you pay, and book your slot straight away.",
     servicePlaceholder: "Select Service",
     buttonText: "Search", steps: bookJourney,
