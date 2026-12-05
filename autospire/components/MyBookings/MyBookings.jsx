@@ -163,6 +163,21 @@ function buildBookingInvoice(b) {
   };
 }
 
+/* The brake fluid notice belongs to brake pad bookings only, whatever their position in the list */
+function isBrakePadBooking(b) {
+  return /brake\s*pad/i.test(b.service || "");
+}
+
+/* The notice that asks the customer to approve or discard the brake fluid flush */
+function makeFluidRequest(b) {
+  return {
+    title: "Workshop Inspection: Brake Pad Fluid Replacement",
+    detail: `${b.garage} uploaded an inspection photo showing contaminated brake fluid and recommends a DOT 4 brake fluid flush (+ AED 140). Please review the image to approve or discard.`,
+    addonPrice: 140,
+    image: DEFAULT_INSPECTION_IMAGE,
+  };
+}
+
 /* ---------- WORKSHOP INSPECTION PHOTO MODAL (APPROVE / DISCARD) ---------- */
 function InspectionPhotoModal({ booking, onApprove, onDiscard, onClose }) {
   useEffect(() => {
@@ -243,20 +258,22 @@ export default function MyBookings() {
 
   useEffect(() => {
     const loaded = loadBookings();
-    const hydrated = loaded.map((b, idx) => {
-      const isBrakePad = idx === 1 || /brake\s*pad/i.test(b.service || "");
-      if (isBrakePad && !["completed", "cancelled"].includes(b.status)) {
+    const hydrated = loaded.map((b) => {
+      // brake pad bookings that are still active get the brake fluid notice
+      if (isBrakePadBooking(b) && !["completed", "cancelled"].includes(b.status)) {
         return {
           ...b,
-          fluidRequest: {
-            title: "Workshop Inspection: Brake Pad Fluid Replacement",
-            detail: `${b.garage} uploaded an inspection photo showing contaminated brake fluid and recommends a DOT 4 brake fluid flush (+ AED 140). Please review the image to approve or discard.`,
-            addonPrice: 140,
-            image: DEFAULT_INSPECTION_IMAGE,
-          },
+          fluidRequest: makeFluidRequest(b),
           fluidDecision: b.fluidDecision ?? "pending",
         };
       }
+
+      // any other service: remove a brake fluid request that an earlier version saved by mistake
+      if (!isBrakePadBooking(b)) {
+        const { fluidRequest, fluidDecision, ...rest } = b;
+        return rest;
+      }
+
       return b;
     });
     setList(hydrated);
@@ -361,17 +378,11 @@ export default function MyBookings() {
 
   function resetDemo() {
     resetBookings();
-    const fresh = loadBookings().map((b, idx) => {
-      const isBrakePad = idx === 1 || /brake\s*pad/i.test(b.service || "");
-      if (isBrakePad) {
+    const fresh = loadBookings().map((b) => {
+      if (isBrakePadBooking(b)) {
         return {
           ...b,
-          fluidRequest: {
-            title: "Workshop Inspection: Brake Pad Fluid Replacement",
-            detail: `${b.garage} uploaded an inspection photo showing contaminated brake fluid and recommends a DOT 4 brake fluid flush (+ AED 140). Please review the image to approve or discard.`,
-            addonPrice: 140,
-            image: DEFAULT_INSPECTION_IMAGE,
-          },
+          fluidRequest: makeFluidRequest(b),
           fluidDecision: "pending",
           fluidAccepted: false,
         };

@@ -180,7 +180,7 @@ export const carModels = {
   "Other": ["Other"],
 };
 export const carMakes = Object.keys(carModels);
-export const carYears = Array.from({ length: 28 }, (_, i) => String(2027 - i));   // 2027 down to 2000
+export const carYears = Array.from({ length: 28 }, (_, i) => String(2026 - i));   // 2026 down to 2000
 
 /* ---------- 8. SAVED VEHICLES (SAMPLE: later this comes from the customer's account) ----------
    primary: true = the one pre-selected on the homepage. Make this list empty ([]) to test a new visitor. */

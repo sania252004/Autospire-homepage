@@ -8,7 +8,8 @@ import { services, emirates } from "@/lib/data";
 import styles from "./Header.module.css";
 import { useAuth, logout, getFirstName } from "@/lib/authStore";
 
-export default function Header({ emirate, setEmirate, openService, goTab }) {
+// home = "" on the homepage, "/" on other pages (so #services becomes /#services)
+export default function Header({ emirate, setEmirate, openService, goTab, home = "" }) {
   const { user } = useAuth();
 
   // Mobile menu: open or closed
@@ -27,7 +28,7 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
       <div className={`wrap ${styles.bar}`}>
 
         {/* LOGO */}
-        <a href="#top" onClick={closeMobileMenu}>
+        <a href={`${home}#top`} onClick={closeMobileMenu}>
           <Logo />
         </a>
 
@@ -35,11 +36,11 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
         <nav className={styles.nav} aria-label="Main">
 
           {/* ABOUT */}
-          <a href="#how">About</a>
+          <a href={`${home}#how`}>About</a>
 
           {/* SERVICES */}
           <div className={styles.dropdown}>
-            <a href="#services">
+            <a href={`${home}#services`}>
               Services <Icon name="down" size={14} sw={2.6} />
             </a>
 
@@ -58,12 +59,12 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
 
           {/* GARAGES */}
           <div className={styles.dropdown}>
-            <a href="#garages">
+            <a href={`${home}#garages`}>
               Garages <Icon name="down" size={14} sw={2.6} />
             </a>
 
             <div className={styles.dropdownMenu}>
-              <a href="#garages">Featured Garages</a>
+              <a href={`${home}#garages`}>Featured Garages</a>
               <button type="button" onClick={() => goTab("garage")}>
                 Find a Garage
               </button>
@@ -77,13 +78,13 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
 
           {/* SUPPORT */}
           <div className={styles.dropdown}>
-            <a href="#enquiry">
+            <a href={`${home}#enquiry`}>
               Support <Icon name="down" size={14} sw={2.6} />
             </a>
 
             <div className={styles.dropdownMenu}>
-              <a href="#enquiry">Enquiry &amp; Contact</a>
-              <a href="#how">How It Works</a>
+              <a href={`${home}#enquiry`}>Enquiry &amp; Contact</a>
+              <a href={`${home}#how`}>How It Works</a>
             </div>
           </div>
         </nav>
@@ -180,9 +181,9 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
       {/* MOBILE MENU */}
       {mobileOpen && (
         <div className={styles.mobileMenu}>
-          <a href="#how" onClick={closeMobileMenu}>About</a>
-          <a href="#services" onClick={closeMobileMenu}>Services</a>
-          <a href="#garages" onClick={closeMobileMenu}>Garages</a>
+          <a href={`${home}#how`} onClick={closeMobileMenu}>About</a>
+          <a href={`${home}#services`} onClick={closeMobileMenu}>Services</a>
+          <a href={`${home}#garages`} onClick={closeMobileMenu}>Garages</a>
 
           <button
             type="button"
@@ -194,7 +195,7 @@ export default function Header({ emirate, setEmirate, openService, goTab }) {
             Compare Quotes
           </button>
 
-          <a href="#enquiry" onClick={closeMobileMenu}>Support</a>
+          <a href={`${home}#enquiry`} onClick={closeMobileMenu}>Support</a>
 
           {user ? (
             <>
