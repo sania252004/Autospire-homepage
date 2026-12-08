@@ -59,26 +59,28 @@ export default function Page() {
 
   // Runs when the Hero main button is clicked
   function handleSearch() {
+    const params = new URLSearchParams({ emirate });
+    if (vehicle) params.set("vehicle", vehicle);
+    if (service) params.set("service", service);
+
+    // Request Quotations tab: start the quotation journey
     if (tab === "quote") {
-      // send the request to the quotation journey
-      saveQuoteDraft({ photos });
-      const params = new URLSearchParams({ vehicle, service, problem, emirate });
+      if (problem) params.set("problem", problem);
       if (issue.audio) params.set("noise", "1");
       if (issue.video) params.set("video", "1");
+      saveQuoteDraft({ photos });
       router.push(`/my-quotes?${params.toString()}`);
       return;
     }
 
+    // Book a Service tab: start the booking journey
     if (tab === "book") {
-      // send the choices to the booking flow
-      const params = new URLSearchParams({ vehicle, service, emirate });
       router.push(`/book?${params.toString()}`);
       return;
     }
 
-    // "garage" tab: stay on this page and show the garages
-    setGarageNote(`Showing garages for ${service || "all services"} in ${emirate}.`);
-    scrollToSection("garages");
+    // "garage" tab: open the Find a Garage page
+    router.push(`/garages?${params.toString()}`);
   }
 
   return (

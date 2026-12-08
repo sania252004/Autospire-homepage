@@ -8,8 +8,8 @@ import { services, emirates } from "@/lib/data";
 import styles from "./Header.module.css";
 import { useAuth, logout, getFirstName } from "@/lib/authStore";
 
-// home = "" on the homepage, "/" on other pages (so #services becomes /#services)
-export default function Header({ emirate, setEmirate, openService, goTab, home = "" }) {
+// Default home = "/" so #top, #services, #garages, #how, #enquiry work from any page
+export default function Header({ emirate, setEmirate, openService, goTab, home = "/" }) {
   const { user } = useAuth();
 
   // Mobile menu: open or closed
@@ -22,6 +22,26 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
 
   // Login pop-up: open or closed
   const [loginOpen, setLoginOpen] = useState(false);
+
+  function handleServiceClick(serviceId) {
+    if (typeof openService === "function") {
+      openService(serviceId);
+    } else {
+      window.location.href = "/#services";
+    }
+  }
+
+  function handleTabClick(tabId) {
+    if (typeof goTab === "function") {
+      goTab(tabId);
+    } else if (tabId === "garage") {
+      window.location.href = "/garages";
+    } else if (tabId === "quote") {
+      window.location.href = "/my-quotes";
+    } else {
+      window.location.href = "/#top";
+    }
+  }
 
   return (
     <header className={styles.header}>
@@ -49,7 +69,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
                 <button
                   key={service.id}
                   type="button"
-                  onClick={() => openService(service.id)}
+                  onClick={() => handleServiceClick(service.id)}
                 >
                   {service.title}
                 </button>
@@ -65,14 +85,14 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
 
             <div className={styles.dropdownMenu}>
               <a href={`${home}#garages`}>Featured Garages</a>
-              <button type="button" onClick={() => goTab("garage")}>
+              <button type="button" onClick={() => handleTabClick("garage")}>
                 Find a Garage
               </button>
             </div>
           </div>
 
           {/* COMPARE QUOTES */}
-          <button type="button" onClick={() => goTab("quote")}>
+          <button type="button" onClick={() => handleTabClick("quote")}>
             Compare Quotes
           </button>
 
@@ -107,7 +127,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
 
           {/* USER ICON */}
           {user ? (
-            <a href="/my-vehicles" className={styles.userIcon} aria-label="My vehicles">
+            <a href="/dashboard/my-vehicles" className={styles.userIcon} aria-label="My vehicles">
               <Icon name="user" size={22} />
             </a>
           ) : (
@@ -147,10 +167,9 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
               </button>
 
               <div className={`${styles.accountMenu} ${accountOpen ? styles.open : ""}`}>
-                <a href="/my-vehicles" onClick={closeAccount}>My Vehicles</a>
-                <a href="/my-garage" onClick={closeAccount}>My Garage</a>
-                <a href="/my-bookings" onClick={closeAccount}>My Bookings</a>
-                <a href="/account" onClick={closeAccount}>Profile & Settings</a>
+                <a href="/dashboard" onClick={closeAccount}>My Account</a>
+                <a href="/dashboard/my-vehicles" onClick={closeAccount}>My Vehicles</a>
+                <a href="/dashboard/my-bookings" onClick={closeAccount}>My Bookings</a>
 
                 <button
                   type="button"
@@ -188,7 +207,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
           <button
             type="button"
             onClick={() => {
-              goTab("quote");
+              handleTabClick("quote");
               closeMobileMenu();
             }}
           >
@@ -199,10 +218,9 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
 
           {user ? (
             <>
-              <a href="/my-vehicles" onClick={closeMobileMenu} className="btn">My Vehicles</a>
-              <a href="/my-garage" onClick={closeMobileMenu}>My Garage</a>
-              <a href="/my-bookings" onClick={closeMobileMenu}>My Bookings</a>
-              <a href="/account" onClick={closeMobileMenu}>Profile & Settings</a>
+              <a href="/dashboard" onClick={closeMobileMenu} className="btn">My Account</a>
+              <a href="/dashboard/my-vehicles" onClick={closeMobileMenu}>My Vehicles</a>
+              <a href="/dashboard/my-bookings" onClick={closeMobileMenu}>My Bookings</a>
 
               <button
                 type="button"
