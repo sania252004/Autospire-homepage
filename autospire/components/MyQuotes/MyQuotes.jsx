@@ -78,7 +78,7 @@ export default function MyQuotes() {
     setTimeout(() => setToast(""), 4000);
   }
 
-  /* build the 3 quotes with garage details */
+  /* build the quotes with garage details */
   const quotes = sampleQuotes.map((q) => ({
     ...q,
     garage: garages.find((g) => g.id === q.garageId),
@@ -214,7 +214,7 @@ export default function MyQuotes() {
         {stage === "sent" && (
           <section className={styles.card}>
             <div className={styles.cardHead}>
-              <h3>Sending your request to 3 suitable garages…</h3>
+              <h3>Sending your request to suitable garages…</h3>
               <button className={styles.link} onClick={receiveQuotes}>
                 Skip wait (demo)
               </button>
@@ -248,7 +248,7 @@ export default function MyQuotes() {
           <>
             <h2 className={styles.title}>Quotation Comparison</h2>
             <p className={styles.sub}>
-              3 quotes for your {request.vehicle} ({request.service})
+              quotes for your {request.vehicle} ({request.service})
             </p>
 
             <div className={styles.quoteGrid}>

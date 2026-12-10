@@ -24,10 +24,10 @@ const TABS = [
   },
   {
     id: "quote", icon: "chat", label: "Request Quotations",
-    tag: "COMPARE 3 QUOTES", desc: "Describe the problem. Garages compete for your job.",
-    explainer: "Competing quotations: your request goes to 3 suitable garages. They send itemised quotes (parts, labour, VAT) and you pick the best.",
+    tag: "COMPARE QUOTES", desc: "Describe the problem. Garages compete for your job.",
+    explainer: "Competing quotations: your request goes to suitable garages. They send itemised quotes (parts, labour, VAT) and you pick the best.",
     servicePlaceholder: "Service type (optional)",
-    buttonText: "Request 3 Quotes", steps: quoteJourney,
+    buttonText: "Request Quotes", steps: quoteJourney,
   },
   {
     id: "garage", icon: "garage", label: "Find a Garage",

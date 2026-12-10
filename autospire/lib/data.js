@@ -199,7 +199,7 @@ export const bookJourney = [
 ];
 export const quoteJourney = [
   "Describe the problem, add photos, video or noise",
-  "Your request goes to 3 suitable garages",
+  "Your request goes to suitable garages",
   "Compare itemised quotes (valid 48 hours)",
   "Select a garage, book and track the job",
 ];
