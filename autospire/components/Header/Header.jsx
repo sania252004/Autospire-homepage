@@ -127,7 +127,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
 
           {/* USER ICON */}
           {user ? (
-            <a href="/dashboard/my-vehicles" className={styles.userIcon} aria-label="My vehicles">
+            <a href="/my-vehicles" className={styles.userIcon} aria-label="My vehicles">
               <Icon name="user" size={22} />
             </a>
           ) : (
@@ -167,9 +167,9 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
               </button>
 
               <div className={`${styles.accountMenu} ${accountOpen ? styles.open : ""}`}>
-                <a href="/dashboard" onClick={closeAccount}>My Account</a>
-                <a href="/dashboard/my-vehicles" onClick={closeAccount}>My Vehicles</a>
-                <a href="/dashboard/my-bookings" onClick={closeAccount}>My Bookings</a>
+                <a href="/account" onClick={closeAccount}>My Account</a>
+                <a href="/my-vehicles" onClick={closeAccount}>My Vehicles</a>
+                <a href="/my-bookings" onClick={closeAccount}>My Bookings</a>
 
                 <button
                   type="button"
@@ -218,9 +218,9 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
 
           {user ? (
             <>
-              <a href="/dashboard" onClick={closeMobileMenu} className="btn">My Account</a>
-              <a href="/dashboard/my-vehicles" onClick={closeMobileMenu}>My Vehicles</a>
-              <a href="/dashboard/my-bookings" onClick={closeMobileMenu}>My Bookings</a>
+              <a href="/account" onClick={closeMobileMenu} className="btn">My Account</a>
+              <a href="/my-vehicles" onClick={closeMobileMenu}>My Vehicles</a>
+              <a href="/my-bookings" onClick={closeMobileMenu}>My Bookings</a>
 
               <button
                 type="button"
