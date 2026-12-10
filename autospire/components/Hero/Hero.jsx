@@ -44,7 +44,7 @@ const TRUST_POINTS = [
   { icon: "scale",       line1: "Compare",        line2: "Prices" },
   { icon: "diagnostics", line1: "Book Instantly", line2: "" },
   { icon: "headset",     line1: "24/7 Support",   line2: "" },
-  { icon: "check",       line1: "100% Genuine",   line2: "Parts & Warranty" },
+  { icon: "check",       line1: "British Owned",   line2: "" },
 ];
 
 /* ---------- THE HERO ---------- */
