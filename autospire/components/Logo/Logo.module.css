@@ -1,17 +1,5 @@
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-}
+.logo{display:inline-flex;align-items:center;gap:14px}
+.logo svg{flex-shrink:0}
 
-.logo svg {
-  flex-shrink: 0;
-}
-
-.name {
-  font-size: 40px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.5px;
-  color: #ffffff;
-}
+.name{font-size:1.7rem;font-weight:600;letter-spacing:.14em;line-height:1;color:#E8EDF2}
+.accent{color:#00D8E8}

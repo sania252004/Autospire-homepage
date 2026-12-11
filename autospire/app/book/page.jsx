@@ -8,8 +8,7 @@ export const metadata = { title: "Book a Service — Karevo" };
 export default async function BookPage({ searchParams }) {
   const params = await searchParams;
 
-  // nobody searched yet (for example /book was typed in directly): go to the homepage search box
-  if (!params?.vehicle && !params?.service) redirect("/#top");
+  if (!params?.vehicle && !params?.service && !params?.garage) redirect("/#hero-box");
 
   return (
     <BookShell emirate={params.emirate}>

@@ -1,30 +1,27 @@
 /* ==========================================================
-   DASHBOARD TOP BAR STYLES
-   Sections below: bar, logo, menu, dropdown menus,
-   right side, avatar, avatar menu, phones.
+   DASHBOARD TOP BAR STYLES — KAREVO V1.0
    ========================================================== */
 
 /* ---------- 1. The bar ---------- */
-.header{display:flex;align-items:center;gap:28px;height:68px;padding:0 clamp(16px,2vw,32px);background:#0a2348;border-bottom:1px solid #1b3a66;color:#fff;position:relative;z-index:10}
+.header{display:flex;align-items:center;gap:28px;height:68px;padding:0 clamp(16px,2vw,32px);background:#061A3A;border-bottom:1px solid #00D8E826;color:#FFFFFF;position:relative;z-index:10}
 
-/* ---------- 2. Logo (the rule makes the brand name smaller than on the homepage) ---------- */
+/* ---------- 2. Logo ---------- */
 .logo{display:inline-flex}
-.logo>span{font-size:1.6rem;gap:10px}
+.logo>span{font-size:1.6rem;gap:10px;color:#E8EDF2}
 
 /* ---------- 3. Menu ---------- */
-.nav{display:flex;align-items:center;gap:36px;margin-left:32px;font-weight:500;font-size:1.02rem}
-.menuLink:hover{color:var(--teal)}
+.nav{display:flex;align-items:center;gap:36px;margin-left:32px;font-weight:500;font-size:1.02rem;color:#E8EDF2}
+.menuLink:hover{color:#00D8E8}
 
 /* the clickable "Services" / "Garages" words */
-.menuButton{display:inline-flex;align-items:center;gap:6px;padding:24px 0;color:#fff;font-weight:500;font-size:1.02rem}
-.menuButton:hover{color:var(--teal)}
+.menuButton{display:inline-flex;align-items:center;gap:6px;padding:24px 0;color:#E8EDF2;font-weight:500;font-size:1.02rem}
+.menuButton:hover{color:#00D8E8}
 
-/* ---------- 4. Dropdown menus (open when you click a button) ----------
-   Same look as the location dropdown. */
+/* ---------- 4. Dropdown menus ---------- */
 .menuWrap{position:relative}
-.menu{position:absolute;top:calc(100% - 8px);left:-14px;min-width:250px;display:grid;gap:4px;padding:10px;background:var(--navy2);border:1px solid #14e8cf44;border-radius:16px;box-shadow:0 18px 40px #000a;z-index:20}
-.menu a{display:block;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;line-height:1.25;color:#fff;white-space:nowrap}
-.menu a:hover{background:#14e8cf26;color:var(--teal)}
+.menu{position:absolute;top:calc(100% - 8px);left:-14px;min-width:250px;display:grid;gap:4px;padding:10px;background:#031027;border:1px solid #00D8E844;border-radius:16px;box-shadow:0 18px 40px #031027cc;z-index:20}
+.menu a{display:block;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;line-height:1.25;color:#E8EDF2;white-space:nowrap}
+.menu a:hover{background:#00D8E822;color:#00D8E8}
 
 /* the avatar menu opens towards the left so it stays on the screen */
 .menuRight{left:auto;right:0;min-width:250px}
@@ -33,28 +30,23 @@
 .right{display:flex;align-items:center;gap:20px;margin-left:auto}
 
 /* round icon buttons (search, bell) */
-.iconButton{position:relative;display:grid;place-items:center;color:#fff}
+.iconButton{position:relative;display:grid;place-items:center;color:#E8EDF2}
+.iconButton:hover{color:#00D8E8}
 
-/* red number on the bell */
-.badge{position:absolute;top:-8px;right:-9px;min-width:18px;height:18px;border-radius:9px;background:#e5383b;color:#fff;font-size:.68rem;font-weight:700;display:grid;place-items:center;padding:0 4px}
+/* notification badge on the bell */
+.badge{position:absolute;top:-8px;right:-9px;min-width:18px;height:18px;border-radius:9px;background:#00D8E8;color:#061A3A;font-size:.68rem;font-weight:800;display:grid;place-items:center;padding:0 4px}
 
 /* ---------- 6. Avatar ---------- */
-/* the button: circle + little arrow side by side */
-.avatarButton{display:inline-flex;align-items:center;gap:8px;color:#fff;padding:14px 0}
-
-/* the circle: one solid colour with the initials inside.
-   To change the colours, change #2fe3d3 (circle) and #0a2348 (letters). */
-.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#2fe3d3;color:#0a2348;font-weight:800;font-size:.9rem;letter-spacing:.5px;border:0}
+.avatarButton{display:inline-flex;align-items:center;gap:8px;color:#E8EDF2;padding:14px 0}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#00D8E8;color:#061A3A;font-weight:800;font-size:.9rem;letter-spacing:.5px;border:0}
 
 /* ---------- 7. Name and Log out inside the avatar menu ---------- */
-/* name and email at the top of the menu (only when logged in) */
-.menuUser{padding:10px 16px 12px;margin-bottom:4px;border-bottom:1px solid #ffffff1f}
-.menuUser b{display:block;color:#fff;font-size:.95rem}
-.menuUser small{display:block;color:#9db2c9;font-size:.8rem;margin-top:1px;white-space:nowrap}
+.menuUser{padding:10px 16px 12px;margin-bottom:4px;border-bottom:1px solid #8796A833}
+.menuUser b{display:block;color:#FFFFFF;font-size:.95rem}
+.menuUser small{display:block;color:#8796A8;font-size:.8rem;margin-top:1px;white-space:nowrap}
 
-/* Log out button */
-.menu button{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;color:#ff9a9a;white-space:nowrap}
-.menu button:hover{background:#ff7b7b1f}
+.menu button{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;color:#64F4FF;white-space:nowrap}
+.menu button:hover{background:#00D8E81f}
 
 /* ---------- 8. Phones ---------- */
 @media(max-width:900px){

@@ -1,7 +1,7 @@
 /* [project]/components/Footer/Footer.module.css [app-client] (css) */
 .Footer-module__rnk_JG__footer {
   z-index: 2;
-  background: #011734;
+  background: #031027;
   align-items: center;
   min-height: 124px;
   display: flex;
@@ -10,7 +10,7 @@
 
 .Footer-module__rnk_JG__footer:before {
   content: "";
-  background: linear-gradient(90deg, #0000 0, #14e8cf44 45%, #14e8cf 78%);
+  background: linear-gradient(90deg, #0000 0, #00d8e844 45%, #00d8e8 78%);
   height: 1px;
   position: absolute;
   top: 0;
@@ -44,10 +44,10 @@
 }
 
 .Footer-module__rnk_JG__tagline {
-  color: #0b2a4a;
+  color: #061a3a;
   white-space: nowrap;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   font-size: clamp(12px, 1.12vw, 14.5px);
   font-weight: 600;
   display: flex;
@@ -73,7 +73,7 @@
   }
 
   .Footer-module__rnk_JG__panel {
-    background: linear-gradient(#03edee, #02d9d3);
+    background: linear-gradient(#64f4ff, #00d8e8);
     width: 100%;
     min-width: 0;
     height: auto;

@@ -27,7 +27,7 @@ export default function LoginForm() {
     <AuthShell
       title="Welcome back"
       subtitle="Log in to manage your vehicles, quotes and bookings."
-      footer={<>New to Autospire? <a href="/register" className={styles.link}>Create an account</a></>}
+      footer={<>New to Karevo? <a href="/register" className={styles.link}>Create an account</a></>}
     >
       <form className={styles.form} onSubmit={submit}>
         {error && <p className={styles.alert}>{error}</p>}

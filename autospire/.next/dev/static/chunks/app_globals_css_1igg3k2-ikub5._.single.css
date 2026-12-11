@@ -1,12 +1,20 @@
 /* [project]/app/globals.css [app-client] (css) */
 :root {
-  --navy: #011631;
-  --navy2: #002745;
-  --card: #0d2a52;
-  --teal: #1cf4f0;
-  --grey: #f4f6fa;
-  --slate: #9db2c9;
-  --white: #fff;
+  --brand-navy: #061a3a;
+  --brand-turquoise: #00d8e8;
+  --brand-platinum: #e8edf2;
+  --brand-white: #fff;
+  --brand-navy-deep: #031027;
+  --brand-cyan: #64f4ff;
+  --brand-turquoise-deep: #008c9e;
+  --brand-steel: #8796a8;
+  --navy: var(--brand-navy);
+  --navy2: var(--brand-navy-deep);
+  --card: var(--brand-navy);
+  --teal: var(--brand-turquoise);
+  --grey: var(--brand-platinum);
+  --slate: var(--brand-steel);
+  --white: var(--brand-white);
   --max: 1240px;
 }
 
@@ -65,9 +73,9 @@ h1, h2, h3, h4 {
 }
 
 .btn {
-  color: #011631;
+  color: #061a3a;
   text-align: center;
-  background: linear-gradient(135deg, #18f8e8, #1cf4f0);
+  background: #00d8e8;
   border: 0;
   border-radius: 12px;
   justify-content: center;
@@ -75,13 +83,13 @@ h1, h2, h3, h4 {
   gap: 10px;
   padding: 13px 26px;
   font-weight: 700;
-  transition: filter .2s, box-shadow .2s;
+  transition: background .2s, box-shadow .2s;
   display: inline-flex;
 }
 
 .btn:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 0 24px #1cf4f055;
+  background: #64f4ff;
+  box-shadow: 0 0 24px #00d8e855;
 }
 
 .btn.line {
@@ -93,7 +101,7 @@ h1, h2, h3, h4 {
 }
 
 .btn.line:hover {
-  background: #1cf4f01a;
+  background: #00d8e81a;
 }
 
 .btn.sm {

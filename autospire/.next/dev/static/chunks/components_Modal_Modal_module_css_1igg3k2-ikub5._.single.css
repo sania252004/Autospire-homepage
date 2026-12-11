@@ -3,7 +3,7 @@
   z-index: 100;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  background: #020a18d9;
+  background: #031027d9;
   place-items: center;
   padding: 18px;
   display: grid;
@@ -13,15 +13,16 @@
 }
 
 .Modal-module__sR2AWG__modal {
-  background: linear-gradient(160deg, #0d2a52, #0a1d3d);
-  border: 1px solid #14e8cf55;
+  color: #fff;
+  background: linear-gradient(160deg, #061a3a, #031027);
+  border: 1px solid #00d8e855;
   border-radius: 20px;
   width: min(560px, 100%);
   max-height: 92vh;
   padding: 34px;
   position: relative;
   overflow-y: auto;
-  box-shadow: 0 30px 80px #000a;
+  box-shadow: 0 30px 80px #031027cc;
 }
 
 .Modal-module__sR2AWG__modal.Modal-module__sR2AWG__wide {
@@ -31,14 +32,14 @@
 }
 
 .Modal-module__sR2AWG__closeButton {
-  width: 36px;
-  height: 36px;
-  color: var(--white);
+  color: #fff;
   z-index: 2;
-  background: #06142bcc;
-  border: 1px solid #fff4;
+  background: #031027cc;
+  border: 1px solid #8796a866;
   border-radius: 50%;
   place-items: center;
+  width: 36px;
+  height: 36px;
   display: grid;
   position: absolute;
   top: 14px;
@@ -46,14 +47,66 @@
 }
 
 .Modal-module__sR2AWG__closeButton:hover {
-  background: var(--teal);
-  color: var(--navy);
+  color: #061a3a;
+  background: #00d8e8;
+  border-color: #00d8e8;
 }
 
 @media (max-width: 640px) {
   .Modal-module__sR2AWG__modal {
     padding: 26px 20px;
   }
+}
+
+.Modal-module__sR2AWG__content {
+  gap: 14px;
+  display: grid;
+}
+
+.Modal-module__sR2AWG__content h3 {
+  color: #fff;
+  font-size: 1.7rem;
+}
+
+.Modal-module__sR2AWG__iconBox {
+  color: #00d8e8;
+  background: #00d8e818;
+  border: 1px solid #00d8e855;
+  border-radius: 20px;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  display: grid;
+}
+
+.Modal-module__sR2AWG__description {
+  color: #e8edf2;
+  line-height: 1.65;
+}
+
+.Modal-module__sR2AWG__points {
+  gap: 8px;
+  display: grid;
+}
+
+.Modal-module__sR2AWG__points li {
+  color: #fff;
+  align-items: center;
+  gap: 10px;
+  font-size: .95rem;
+  display: flex;
+}
+
+.Modal-module__sR2AWG__points svg {
+  color: #00d8e8;
+  flex: none;
+}
+
+.Modal-module__sR2AWG__buttons {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  display: flex;
 }
 
 /*# sourceMappingURL=components_Modal_Modal_module_css_1igg3k2-ikub5._.single.css.map*/

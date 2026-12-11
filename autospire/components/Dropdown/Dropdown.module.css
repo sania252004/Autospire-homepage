@@ -1,38 +1,34 @@
 /* ==========================================================
-   DROPDOWN STYLES
-   Sections below: shared parts, "field" look (Hero search),
-   "mini" look (Header), "pill" look (Dashboard top bar),
-   the open list.
+   DROPDOWN STYLES — KAREVO V1.0
    ========================================================== */
 
 /* ---------- 1. Shared parts ---------- */
 .dropdown{position:relative;min-width:0}
 .button{display:flex;align-items:center;gap:10px;width:100%;text-align:left}
 .button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.button>svg:last-child{transition:transform .2s;flex:none}          /* the little arrow */
-.dropdown.open .button>svg:last-child{transform:rotate(180deg)}      /* flips when open */
+.button>svg:last-child{transition:transform .2s;flex:none}
+.dropdown.open .button>svg:last-child{transform:rotate(180deg)}
 
-/* ---------- 2. "field" look: light box used in the Hero search ---------- */
-.field .button{background:#eef2f7;color:var(--navy);border-radius:12px;padding:0 14px;height:54px;font-weight:600;font-size:.92rem}
-.field .button>svg{color:var(--navy);flex:none}
-.field.open .button{outline:2px solid var(--teal)}
-.field .placeholder{color:#55667a;font-weight:500}                   /* grey "Select ..." text */
+/* ---------- 2. "field" look ---------- */
+.field .button{background:#E8EDF2;color:#061A3A;border-radius:12px;padding:0 14px;height:54px;font-weight:600;font-size:.92rem}
+.field .button>svg{color:#061A3A;flex:none}
+.field.open .button{outline:2px solid #00D8E8}
+.field .placeholder{color:#8796A8;font-weight:500}
 
-/* ---------- 3. "mini" look: small text used in the Header ---------- */
-.mini .button{color:var(--white);font-size:.8rem;font-weight:700;gap:6px;width:auto}
-.mini .button>svg{color:var(--teal);flex:none}
+/* ---------- 3. "mini" look ---------- */
+.mini .button{color:#FFFFFF;font-size:.8rem;font-weight:700;gap:6px;width:auto}
+.mini .button>svg{color:#00D8E8;flex:none}
 
-/* ---------- 4. "pill" look: rounded outlined button used in the Dashboard top bar ---------- */
-.pill .button{width:auto;gap:8px;color:#fff;font-size:.98rem;font-weight:600;padding:8px 16px;border:1px solid #ffffff3d;border-radius:999px;background:#0b2c58}
-.pill .button>svg{color:#fff;flex:none}
-.pill .button>svg:first-child{width:16px;height:16px}                /* smaller pin icon */
+/* ---------- 4. "pill" look ---------- */
+.pill .button{width:auto;gap:8px;color:#E8EDF2;font-size:.98rem;font-weight:600;padding:8px 16px;border:1px solid #00D8E844;border-radius:999px;background:#031027}
+.pill .button>svg{color:#00D8E8;flex:none}
+.pill .button>svg:first-child{width:16px;height:16px}
 
 /* ---------- 5. The open list ---------- */
-.list{position:absolute;top:calc(100% + 8px);left:0;min-width:100%;max-height:min(420px,70vh);overflow-y:auto;z-index:90;margin:0;list-style:none;display:grid;gap:4px;padding:10px;background:#fff;color:var(--navy);border-radius:16px;box-shadow:0 18px 40px #000a;scrollbar-width:thin;scrollbar-color:#14e8cf66 transparent}
+.list{position:absolute;top:calc(100% + 8px);left:0;min-width:100%;max-height:min(420px,70vh);overflow-y:auto;z-index:90;margin:0;list-style:none;display:grid;gap:4px;padding:10px;background:#FFFFFF;color:#061A3A;border:1px solid #8796A833;border-radius:16px;box-shadow:0 18px 40px #03102766;scrollbar-width:thin;scrollbar-color:#00D8E866 transparent}
 .list li{margin:0;padding:0;list-style:none}
 .list button{display:block;width:100%;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;line-height:1.25;text-align:left;white-space:nowrap}
-.list button:hover,.list button[aria-selected=true]{background:#14e8cf26}
+.list button:hover,.list button[aria-selected=true]{background:#00D8E822;color:#061A3A}
 
-/* the list under the Header's mini dropdown and the Dashboard pill is dark and opens to the left */
-.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:var(--navy2);color:var(--white);border:1px solid #14e8cf44}
-.mini .list button:hover,.pill .list button:hover{color:var(--teal)}
+.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#031027;color:#E8EDF2;border:1px solid #00D8E844}
+.mini .list button:hover,.pill .list button:hover{color:#00D8E8}

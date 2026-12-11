@@ -1,6 +1,6 @@
 /* [project]/components/Garages/Garages.module.css [app-client] (css) */
 .Garages-module__hYaoUW__section {
-  color: var(--navy);
+  color: #061a3a;
   background: #fff;
   padding: 34px 0;
 }
@@ -13,46 +13,46 @@
 }
 
 .Garages-module__hYaoUW__intro h2 {
-  color: var(--navy);
+  color: #061a3a;
   margin-bottom: 12px;
   font-size: 2.1rem;
 }
 
 .Garages-module__hYaoUW__intro p {
-  color: #2a3b52;
+  color: #8796a8;
   margin-bottom: 20px;
 }
 
 .Garages-module__hYaoUW__viewAllButton.Garages-module__hYaoUW__viewAllButton {
-  color: #0a8f80;
-  background: #14e8cf1f;
-  border-color: #14c8b8;
+  color: #008c9e;
+  background: #00d8e818;
+  border-color: #00d8e8;
 }
 
 .Garages-module__hYaoUW__note {
   margin-top: 16px;
   font-size: .88rem;
   font-weight: 600;
-  color: #0a8f80 !important;
+  color: #008c9e !important;
 }
 
 .Garages-module__hYaoUW__compareBox {
-  background: #e6fbf9;
-  border: 1.5px solid #14c8b8;
+  background: #e8edf2;
+  border: 1.5px solid #00d8e8;
   border-radius: 14px;
   margin-top: 20px;
   padding: 14px 16px;
 }
 
 .Garages-module__hYaoUW__compareBox > b {
-  color: var(--navy);
+  color: #061a3a;
   margin-bottom: 6px;
   font-size: .95rem;
   display: block;
 }
 
 .Garages-module__hYaoUW__compareBox ul {
-  color: #2a3b52;
+  color: #061a3a;
   gap: 2px;
   margin: 0 0 10px;
   padding: 0;
@@ -62,16 +62,16 @@
 }
 
 .Garages-module__hYaoUW__intro .Garages-module__hYaoUW__compareHint {
-  color: #4b5b70;
+  color: #8796a8;
   margin: 0 0 10px;
   font-size: .84rem;
 }
 
 .Garages-module__hYaoUW__intro .Garages-module__hYaoUW__warn {
-  color: #b91c1c;
+  color: #061a3a;
   margin: 0 0 10px;
   font-size: .84rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .Garages-module__hYaoUW__compareActions {
@@ -81,21 +81,26 @@
 }
 
 .Garages-module__hYaoUW__compareBtn {
-  color: #fff;
-  background: #0a9d96;
+  color: #061a3a;
+  background: #00d8e8;
   border-radius: 10px;
   padding: 9px 18px;
   font-size: .9rem;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.Garages-module__hYaoUW__compareBtn:hover {
+  background: #64f4ff;
 }
 
 .Garages-module__hYaoUW__compareBtn:disabled {
+  color: #8796a8;
   cursor: not-allowed;
-  background: #b8c7d6;
+  background: #8796a855;
 }
 
 .Garages-module__hYaoUW__clearLink {
-  color: #0a6f86;
+  color: #008c9e;
   font-size: .85rem;
   font-weight: 700;
   text-decoration: underline;
@@ -104,7 +109,7 @@
 .Garages-module__hYaoUW__card {
   text-align: left;
   background: #fff;
-  border: 1.5px solid #0a234226;
+  border: 1.5px solid #8796a844;
   border-radius: 14px;
   flex-direction: column;
   align-self: stretch;
@@ -115,12 +120,12 @@
 }
 
 .Garages-module__hYaoUW__card:hover {
-  border-color: #14c8b8;
+  border-color: #00d8e8;
 }
 
 .Garages-module__hYaoUW__cardSelected {
-  border-color: #0a9d96;
-  box-shadow: 0 0 0 2px #14c8b855;
+  border-color: #00d8e8;
+  box-shadow: 0 0 0 2.5px #00d8e844;
 }
 
 .Garages-module__hYaoUW__photoWrap {
@@ -137,8 +142,9 @@
 }
 
 .Garages-module__hYaoUW__premium {
-  color: #7a5300;
-  background: #fde68a;
+  color: #00d8e8;
+  background: #061a3a;
+  border: 1px solid #00d8e866;
   border-radius: 999px;
   padding: 4px 12px;
   font-size: .72rem;
@@ -149,7 +155,7 @@
 }
 
 .Garages-module__hYaoUW__compareToggle {
-  color: var(--navy);
+  color: #061a3a;
   background: #fffffff2;
   border: 1.5px solid #0000;
   border-radius: 999px;
@@ -165,8 +171,8 @@
 }
 
 .Garages-module__hYaoUW__box {
-  color: #fff;
-  border: 1.5px solid #0a9d96;
+  color: #061a3a;
+  border: 1.5px solid #008c9e;
   border-radius: 4px;
   place-items: center;
   width: 16px;
@@ -175,20 +181,21 @@
 }
 
 .Garages-module__hYaoUW__compareOn {
-  border-color: #0a9d96;
+  border-color: #00d8e8;
 }
 
 .Garages-module__hYaoUW__compareOn .Garages-module__hYaoUW__box {
-  background: #0a9d96;
+  background: #00d8e8;
+  border-color: #00d8e8;
 }
 
 .Garages-module__hYaoUW__openArea {
-  width: 100%;
-  color: var(--navy);
+  color: #061a3a;
   text-align: left;
   flex-direction: column;
   flex: 1;
   gap: 7px;
+  width: 100%;
   padding: 14px 16px 8px;
   display: flex;
 }
@@ -212,10 +219,10 @@
 }
 
 .Garages-module__hYaoUW__badge {
-  color: #0a8f80;
+  color: #008c9e;
   white-space: nowrap;
-  background: #14e8cf1f;
-  border: 1px solid #14c8b8;
+  background: #00d8e81a;
+  border: 1px solid #00d8e8;
   border-radius: 999px;
   align-items: center;
   gap: 4px;
@@ -226,7 +233,7 @@
 }
 
 .Garages-module__hYaoUW__ratingRow {
-  color: #2a3b52;
+  color: #8796a8;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
@@ -241,15 +248,16 @@
 }
 
 .Garages-module__hYaoUW__rating b {
-  color: #c77f00;
+  color: #061a3a;
 }
 
 .Garages-module__hYaoUW__distance {
+  color: #061a3a;
   font-weight: 600;
 }
 
 .Garages-module__hYaoUW__chipsLabel {
-  color: #4b5b70;
+  color: #8796a8;
   font-size: .78rem;
   font-weight: 700;
 }
@@ -261,8 +269,8 @@
 }
 
 .Garages-module__hYaoUW__chip {
-  color: #1f3350;
-  background: #eef3f8;
+  color: #061a3a;
+  background: #e8edf2;
   border-radius: 999px;
   padding: 3px 10px;
   font-size: .74rem;
@@ -277,7 +285,7 @@
 }
 
 .Garages-module__hYaoUW__perk {
-  color: #2a3b52;
+  color: #061a3a;
   align-items: center;
   gap: 8px;
   font-size: .74rem;
@@ -287,18 +295,18 @@
 }
 
 .Garages-module__hYaoUW__perk svg {
-  color: #0f56a3;
+  color: #008c9e;
   flex: none;
 }
 
 .Garages-module__hYaoUW__perk small {
-  color: #5b6b80;
+  color: #8796a8;
   font-weight: 500;
   display: block;
 }
 
 .Garages-module__hYaoUW__price {
-  color: var(--navy);
+  color: #061a3a;
   margin-top: auto;
   padding-top: 6px;
   font-size: 1.25rem;
@@ -307,7 +315,7 @@
 }
 
 .Garages-module__hYaoUW__price small {
-  color: #5b6b80;
+  color: #8796a8;
   font-size: .76rem;
   font-weight: 500;
   display: block;
@@ -315,57 +323,60 @@
 
 .Garages-module__hYaoUW__cardActions {
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 8px 16px 16px;
+  gap: 8px;
+  padding: 8px 14px 14px;
   display: grid;
 }
 
 .Garages-module__hYaoUW__viewBtn, .Garages-module__hYaoUW__bookBtn {
   text-align: center;
+  white-space: nowrap;
   border-radius: 999px;
   justify-content: center;
   align-items: center;
-  padding: 10px 12px;
-  font-size: .9rem;
+  padding: 9px 8px;
+  font-size: .85rem;
   font-weight: 700;
+  line-height: 1.2;
   display: inline-flex;
 }
 
 .Garages-module__hYaoUW__viewBtn {
-  color: var(--navy);
+  color: #061a3a;
   background: #fff;
-  border: 1.5px solid #5b6b80;
+  border: 1.5px solid #8796a8;
 }
 
 .Garages-module__hYaoUW__viewBtn:hover {
-  color: #0a8f80;
-  border-color: #0a9d96;
+  color: #008c9e;
+  border-color: #00d8e8;
 }
 
 .Garages-module__hYaoUW__bookBtn {
-  color: #fff;
-  background: #0a9d96;
-  border: 1.5px solid #0a9d96;
+  color: #061a3a;
+  background: #00d8e8;
+  border: 1.5px solid #00d8e8;
 }
 
 .Garages-module__hYaoUW__bookBtn:hover {
-  filter: brightness(1.08);
+  background: #64f4ff;
+  border-color: #64f4ff;
 }
 
 .Garages-module__hYaoUW__compare {
-  color: var(--navy);
+  color: #061a3a;
   background: #fff;
   padding: 24px;
 }
 
 .Garages-module__hYaoUW__compare h3 {
-  color: var(--navy);
+  color: #061a3a;
   margin-bottom: 4px;
   font-size: 1.6rem;
 }
 
 .Garages-module__hYaoUW__compareSub {
-  color: #4b5b70;
+  color: #8796a8;
   margin-bottom: 18px;
   font-size: .92rem;
 }
@@ -401,18 +412,18 @@
 }
 
 .Garages-module__hYaoUW__headName b {
-  color: var(--navy);
+  color: #061a3a;
   font-size: 1.05rem;
 }
 
 .Garages-module__hYaoUW__headArea {
-  color: #5b6b80;
+  color: #8796a8;
   font-size: .84rem;
 }
 
 .Garages-module__hYaoUW__cell {
-  color: var(--navy);
-  border-top: 1px solid #e3eaf2;
+  color: #061a3a;
+  border-top: 1px solid #e8edf2;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
@@ -423,14 +434,15 @@
 }
 
 .Garages-module__hYaoUW__rowLabel {
-  color: #4b5b70;
+  color: #8796a8;
   font-size: .85rem;
   font-weight: 700;
 }
 
 .Garages-module__hYaoUW__bestTag {
-  color: #0a6f66;
-  background: #d6f7f3;
+  color: #061a3a;
+  background: #00d8e833;
+  border: 1px solid #00d8e8;
   border-radius: 999px;
   padding: 2px 9px;
   font-size: .7rem;
@@ -438,14 +450,16 @@
 }
 
 .Garages-module__hYaoUW__yes {
-  color: #0a8f4a;
+  color: #008c9e;
+  font-weight: 700;
 }
 
 .Garages-module__hYaoUW__no {
-  color: #9a3b3b;
+  color: #8796a8;
 }
 
 .Garages-module__hYaoUW__priceCell {
+  color: #061a3a;
   font-size: 1.25rem;
   font-weight: 800;
 }
@@ -460,7 +474,7 @@
 }
 
 .Garages-module__hYaoUW__tickList svg {
-  color: #0a9d96;
+  color: #008c9e;
   vertical-align: -2px;
 }
 
@@ -488,18 +502,6 @@
   .Garages-module__hYaoUW__compare {
     padding: 16px;
   }
-}
-
-.Garages-module__hYaoUW__viewBtn, .Garages-module__hYaoUW__bookBtn {
-  white-space: nowrap;
-  padding: 9px 8px;
-  font-size: .85rem;
-  line-height: 1.2;
-}
-
-.Garages-module__hYaoUW__cardActions {
-  gap: 8px;
-  padding: 8px 14px 14px;
 }
 
 /*# sourceMappingURL=components_Garages_Garages_module_css_1igg3k2-ikub5._.single.css.map*/

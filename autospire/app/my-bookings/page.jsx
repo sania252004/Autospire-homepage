@@ -1,7 +1,7 @@
 import DashboardLayout from "@/components/DashboardLayout/DashboardLayout";
 import MyBookings from "@/components/MyBookings/MyBookings";
 
-export const metadata = { title: "My Bookings — Autospire" };
+export const metadata = { title: "My Bookings — Karevo" };
 
 export default function MyBookingsPage() {
   return (

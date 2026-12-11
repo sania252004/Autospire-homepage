@@ -8,11 +8,6 @@ import styles from "./Hero.module.css";
 
 const MAX_VEHICLES = 5;
 
-const DEFAULT_SAVED = [
-  { id: "v-1", year: "2023", make: "Mercedes-Benz", model: "GLC", reg: "Dubai • 12345" },
-  { id: "v-2", year: "2020", make: "Toyota", model: "Land Cruiser", reg: "Dubai • A 67890" },
-];
-
 /* turns "2023 Mercedes-Benz GLC" into { year, make, model } */
 function parseVehicle(text) {
   const str = typeof text === "string" ? text.trim() : "";
@@ -70,11 +65,9 @@ export default function VehiclePicker({ value = "", onChange }) {
           model: v.model || "",
           reg: v.reg || `${v.plateEmirate || "Dubai"} • ${v.plateNumber || "Private"}`,
         }));
-      } else {
-        initial = DEFAULT_SAVED;
       }
     } catch {
-      initial = DEFAULT_SAVED;
+      initial = [];
     }
 
     setSavedList(initial);

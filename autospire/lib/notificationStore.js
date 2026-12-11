@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 /* Notifications saved in the browser (localStorage). A real backend plus email/SMS/push replaces this later. */
-const KEY = "autospire.notifications.v1";
-const EVENT = "autospire-notifications";
+const KEY = "Karevo.notifications.v1";
+const EVENT = "Karevo-notifications";
 
 function seed() {
   const now = Date.now();

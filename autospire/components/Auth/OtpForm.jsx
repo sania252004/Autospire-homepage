@@ -38,7 +38,7 @@ export default function OtpForm() {
   return (
     <AuthShell
       title="Enter your code"
-      subtitle={`If ${phone} has an Autospire account, we have texted it a one-time code.`}
+      subtitle={`If ${phone} has an Karevo account, we have texted it a one-time code.`}
     >
       <form className={styles.form} onSubmit={submit}>
         {error && <p className={styles.alert} role="alert">{error}</p>}

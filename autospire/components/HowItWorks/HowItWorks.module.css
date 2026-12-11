@@ -1,28 +1,27 @@
 /* ==========================================================
-   HOW IT WORKS + CUSTOMER REVIEWS SLIDER
-   1 section   2 split layout   3 How It Works (left)   4 Reviews slider (right)
+   HOW IT WORKS + CUSTOMER REVIEWS — KAREVO V1.0
    ========================================================== */
 
-/* ---------- 1. THE SECTION: dark blue with soft teal and blue glows ---------- */
+/* ---------- 1. THE SECTION ---------- */
 .section {
   padding: 76px 0;
-  border-top: 1px solid #1cf4f01f;
+  border-top: 1px solid #00D8E826;
   background:
-    radial-gradient(700px 360px at 85% 0%, rgba(15, 181, 196, 0.22), transparent 65%),
-    radial-gradient(600px 320px at 5% 100%, rgba(29, 84, 212, 0.20), transparent 65%),
-    linear-gradient(180deg, #071a35, #06142b);
-  color: var(--white, #fff);
+    radial-gradient(700px 360px at 85% 0%, #008C9E38, transparent 65%),
+    radial-gradient(600px 320px at 5% 100%, #00D8E822, transparent 65%),
+    linear-gradient(180deg, #061A3A, #031027);
+  color: #FFFFFF;
 }
 
 /* ---------- 2. SIDE-BY-SIDE LAYOUT ---------- */
 .splitGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.9fr);
+  grid-template-columns: minmax(0, 1.48fr) minmax(360px, 1fr);
   gap: 32px;
   align-items: stretch;
 }
 
-/* ---------- 3. LEFT COLUMN: HOW IT WORKS ---------- */
+/* ---------- 3. LEFT COLUMN: ABOUT + HOW IT WORKS ---------- */
 .leftCol {
   display: flex;
   flex-direction: column;
@@ -30,9 +29,34 @@
   min-width: 0;
 }
 
+.aboutBanner {
+  background: linear-gradient(145deg, #061A3ACC, #031027E6);
+  border: 1px solid #00D8E833;
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.aboutBanner p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #E8EDF2;
+}
+
+.aboutBanner b {
+  color: #FFFFFF;
+}
+
+.aboutBanner span {
+  color: #00D8E8;
+  font-weight: 700;
+}
+
 .head {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .head h2 {
@@ -41,23 +65,22 @@
   font-weight: 800;
   letter-spacing: -0.8px;
   line-height: 1.12;
-  color: var(--white, #fff);
+  color: #FFFFFF;
 }
 
 .head p {
   margin: 0 0 22px;
   font-size: 1.02rem;
-  color: #b9cbe0;
+  color: #E8EDF2;
 }
 
-/* Pill Toggle Switch (For Clients / For Garages) */
 .toggleWrap {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #031027;
+  border: 1px solid #00D8E833;
   border-radius: 999px;
 }
 
@@ -69,7 +92,7 @@
   background: transparent;
   border: 0;
   border-radius: 999px;
-  color: #b9cbe0;
+  color: #E8EDF2;
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -78,21 +101,21 @@
 }
 
 .toggleBtn:hover {
-  color: #fff;
+  color: #FFFFFF;
 }
 
 .toggleActive {
-  background: linear-gradient(135deg, #22f2f0, #1a9fb4);
-  color: #06223d;
+  background: #00D8E8;
+  color: #061A3A;
   font-weight: 700;
-  box-shadow: 0 4px 16px rgba(34, 242, 240, 0.28);
+  box-shadow: 0 4px 16px #00D8E844;
 }
 
 .toggleActive:hover {
-  color: #06223d;
+  background: #64F4FF;
+  color: #061A3A;
 }
 
-/* 3 Step Cards (01, 02, 03) */
 .cardsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -103,15 +126,15 @@
   min-width: 0;
   padding: 24px 20px 26px;
   border-radius: 20px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, #061A3ACC, #031027E6);
+  border: 1px solid #00D8E82E;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .stepCard:hover {
   transform: translateY(-4px);
-  border-color: rgba(28, 244, 240, 0.5);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 26px rgba(28, 244, 240, 0.12);
+  border-color: #00D8E8;
+  box-shadow: 0 18px 40px #03102799, 0 0 26px #00D8E822;
 }
 
 .cardTop {
@@ -127,15 +150,15 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(28, 244, 240, 0.12);
-  border: 1px solid rgba(28, 244, 240, 0.25);
-  color: var(--teal, #00f5e9);
+  background: #00D8E81F;
+  border: 1px solid #00D8E844;
+  color: #00D8E8;
 }
 
 .stepNum {
   font-size: 1.7rem;
   font-weight: 800;
-  color: rgba(185, 203, 224, 0.45);
+  color: #8796A866;
   line-height: 1;
 }
 
@@ -143,18 +166,17 @@
   margin: 0 0 8px;
   font-size: 1.06rem;
   font-weight: 800;
-  color: var(--white, #fff);
+  color: #FFFFFF;
   line-height: 1.3;
 }
 
 .stepCard p {
   margin: 0;
-  color: #b9cbe0;
+  color: #E8EDF2;
   font-size: 0.88rem;
   line-height: 1.5;
 }
 
-/* Bottom CTA Buttons */
 .ctaRow {
   display: flex;
   align-items: center;
@@ -169,10 +191,10 @@
   align-items: center;
   gap: 6px;
   padding: 11px 20px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #031027;
+  border: 1px solid #8796A855;
   border-radius: 12px;
-  color: #fff;
+  color: #E8EDF2;
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
@@ -180,8 +202,9 @@
 }
 
 .secondaryBtn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(28, 244, 240, 0.45);
+  background: #061A3A;
+  border-color: #00D8E8;
+  color: #FFFFFF;
 }
 
 .primaryBtn {
@@ -189,89 +212,126 @@
   align-items: center;
   gap: 7px;
   padding: 11px 22px;
-  background: linear-gradient(135deg, #22f2f0, #1a9fb4);
+  background: #00D8E8;
   border-radius: 12px;
-  color: #06223d;
+  color: #061A3A;
   font-size: 0.88rem;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(34, 242, 240, 0.24);
+  box-shadow: 0 8px 22px #00D8E838;
 }
 
 .primaryBtn:hover {
-  filter: brightness(1.06);
+  background: #64F4FF;
 }
 
 .disclaimer {
   margin: 18px auto 0;
   text-align: center;
-  color: #8fa3bd;
+  color: #8796A8;
   font-size: 0.74rem;
   line-height: 1.48;
   max-width: 600px;
 }
 
-/* ---------- 4. RIGHT COLUMN: CUSTOMER REVIEWS SLIDER ---------- */
+/* ---------- 4. RIGHT COLUMN: CUSTOMER REVIEWS PANEL ---------- */
 .rightCol {
   display: flex;
   min-width: 0;
 }
 
 .reviewPanel {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 18px;
   width: 100%;
-  padding: 28px 26px 24px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  padding: 32px 28px 26px;
+  border-radius: 24px;
+  background:
+    radial-gradient(340px 220px at 100% 0%, #00D8E822, transparent 70%),
+    linear-gradient(160deg, #061A3AE6 0%, #031027F5 100%);
+  border: 1px solid #00D8E83B;
+  box-shadow: 0 24px 54px #031027A6, inset 0 1px 0 #64F4FF26;
+}
+
+.reviewTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .tag {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 5px 14px;
-  border: 1px solid rgba(28, 244, 240, 0.45);
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: #00D8E814;
+  border: 1px solid #00D8E855;
   border-radius: 999px;
-  color: var(--teal, #00f5e9);
+  color: #00D8E8;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 1.2px;
 }
 
+.ratingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #031027;
+  border: 1px solid #8796A844;
+  font-size: 0.84rem;
+  color: #E8EDF2;
+}
+
+.ratingPill b {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.ratingPill span {
+  color: #8796A8;
+  font-size: 0.78rem;
+}
+
 .reviewHead h3 {
-  margin: 0 0 8px;
-  font-size: 1.5rem;
+  margin: 0 0 6px;
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.5px;
   line-height: 1.18;
-  color: var(--white, #fff);
+  color: #FFFFFF;
 }
 
 .highlight {
-  color: var(--teal, #00f5e9);
+  color: #00D8E8;
 }
 
 .reviewHead p {
-  margin: 0 0 20px;
-  font-size: 0.92rem;
+  margin: 0;
+  font-size: 0.94rem;
   line-height: 1.5;
-  color: #b9cbe0;
+  color: #8796A8;
 }
 
-/* Active Slide Card */
+/* Single Full-Length Editorial Testimonial Card */
 .reviewCard {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  flex: 1;
+  gap: 20px;
   margin: 0;
-  padding: 22px 20px 20px;
-  border-radius: 18px;
-  background: rgba(6, 20, 43, 0.55);
-  border: 1px solid rgba(28, 244, 240, 0.22);
+  padding: 26px 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #031027E0, #031027F8);
+  border: 1.5px solid #00D8E844;
+  box-shadow: 0 12px 30px #03102780, inset 0 1px 0 #64F4FF26;
 }
 
 .reviewCardTop {
@@ -281,17 +341,29 @@
 }
 
 .stars {
-  display: flex;
-  gap: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #00D8E816;
+  border: 1px solid #00D8E833;
+}
+
+.quoteGlyph {
+  font-family: Georgia, serif;
+  font-size: 3.8rem;
+  line-height: 0.55;
+  color: #00D8E840;
+  user-select: none;
 }
 
 .reviewText {
-  margin: 0;
-  color: var(--white, #fff);
-  font-size: 0.98rem;
+  margin: auto 0;
+  color: #E8EDF2;
+  font-size: 1.04rem;
   font-weight: 500;
-  line-height: 1.62;
-  min-height: 92px;
+  line-height: 1.72;
 }
 
 .person {
@@ -299,48 +371,68 @@
   align-items: center;
   gap: 14px;
   margin-top: 4px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 18px;
+  border-top: 1px solid #8796A82E;
 }
 
 .avatar {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #22f2f0, #1a9fb4);
-  color: #06223d;
-  font-size: 1.05rem;
+  background: linear-gradient(135deg, #00D8E8, #008C9E);
+  color: #061A3A;
+  font-size: 1.12rem;
   font-weight: 800;
+  box-shadow: 0 0 0 3px #00D8E828;
 }
 
-.person b {
+.personMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.personMeta b {
   display: block;
-  color: var(--white, #fff);
-  font-size: 0.96rem;
+  color: #FFFFFF;
+  font-size: 1.02rem;
+  font-weight: 700;
 }
 
-.person small {
-  display: flex;
+.personMeta small {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 2px;
-  color: #9db2c9;
-  font-size: 0.8rem;
+  gap: 6px;
+  margin-top: 4px;
+  color: #8796A8;
+  font-size: 0.82rem;
 }
 
-.person small svg {
-  color: var(--teal, #00f5e9);
+.verifiedDot {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00D8E826;
+  color: #00D8E8;
 }
 
-/* Slider Controls & Dots */
+.slideCounter {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #00D8E8;
+  letter-spacing: 0.5px;
+}
+
+/* Slider Footer */
 .sliderFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 20px;
+  margin-top: 4px;
 }
 
 .dots {
@@ -355,14 +447,14 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.25);
+  background: #8796A84D;
   cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease;
+  transition: width 0.22s ease, background 0.22s ease;
 }
 
 .dotActive {
-  width: 22px;
-  background: var(--teal, #00f5e9);
+  width: 24px;
+  background: #00D8E8;
 }
 
 .arrows {
@@ -373,21 +465,21 @@
 .arrowBtn {
   display: inline-grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--white, #fff);
-  font-size: 1rem;
+  background: #031027;
+  border: 1px solid #00D8E844;
+  color: #E8EDF2;
+  font-size: 1.05rem;
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .arrowBtn:hover {
-  background: rgba(28, 244, 240, 0.14);
-  border-color: rgba(28, 244, 240, 0.5);
-  color: var(--teal, #00f5e9);
+  background: #00D8E8;
+  border-color: #00D8E8;
+  color: #061A3A;
 }
 
 /* ---------- 5. TABLETS AND PHONES ---------- */
@@ -403,6 +495,9 @@
   }
   .cardsGrid {
     grid-template-columns: 1fr;
+  }
+  .reviewPanel {
+    padding: 24px 20px;
   }
 }
 

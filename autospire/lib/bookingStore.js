@@ -2,7 +2,7 @@ import { bookings as sampleBookings } from "@/lib/myBookingsData";
 
 /* Saves bookings in the browser (localStorage). A real backend replaces this later.
    The first time, the sample bookings are loaded so the page is not empty. */
-const KEY = "autospire.bookings.v1";
+const KEY = "Karevo.bookings.v1";
 
 export function loadBookings() {
   try {

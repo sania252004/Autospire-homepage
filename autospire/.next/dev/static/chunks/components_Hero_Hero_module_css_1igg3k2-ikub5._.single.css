@@ -1,9 +1,9 @@
 /* [project]/components/Hero/Hero.module.css [app-client] (css) */
 .Hero-module__PgAKtG__hero {
-  --brand-teal: #00f5e9;
-  background: linear-gradient(90deg,#011631 30%,#011631b8 58%,#01163140 100%), url("/images/hero.jpg") right center/cover no-repeat,
-  radial-gradient(900px 520px at 85% 35%,#0fb5c455,transparent 62%),
-  radial-gradient(700px 400px at 0% 100%,#1d54d433,transparent 60%),var(--navy);
+  --brand-teal: #00d8e8;
+  background: linear-gradient(90deg,#031027 30%,#031027b8 58%,#03102740 100%), url("/images/hero.jpg") right center/cover no-repeat,
+  radial-gradient(900px 520px at 85% 35%,#008c9e55,transparent 62%),
+  radial-gradient(700px 400px at 0% 100%,#00d8e833,transparent 60%),var(--navy);
   padding: 54px 0 0;
 }
 
@@ -35,8 +35,8 @@
 
 .Hero-module__PgAKtG__actionCard {
   text-align: left;
-  background: linear-gradient(#0d2a52e6, #0a2342e6);
-  border: 1.5px solid #1cf4f040;
+  background: linear-gradient(#061a3ae6, #031027e6);
+  border: 1.5px solid #00d8e840;
   border-radius: 16px;
   align-items: flex-start;
   gap: 14px;
@@ -54,7 +54,7 @@
   width: 46px;
   height: 46px;
   color: var(--brand-teal);
-  background: #1cf4f01f;
+  background: #00d8e81f;
   border-radius: 12px;
   flex: none;
   place-items: center;
@@ -87,16 +87,16 @@
 .Hero-module__PgAKtG__actionCard.Hero-module__PgAKtG__active {
   background: var(--brand-teal);
   border-color: var(--brand-teal);
-  box-shadow: 0 0 28px #00f5e955;
+  box-shadow: 0 0 28px #00d8e855;
 }
 
 .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardIcon {
-  color: #011631;
-  background: #01163122;
+  color: #061a3a;
+  background: #061a3a22;
 }
 
 .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardTag, .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardBody b, .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardBody small {
-  color: #011631;
+  color: #061a3a;
 }
 
 .Hero-module__PgAKtG__searchBox {
@@ -105,13 +105,13 @@
   border-radius: 16px;
   max-width: 960px;
   padding: 18px;
-  box-shadow: 0 20px 60px #0007;
+  box-shadow: 0 20px 60px #03102788;
 }
 
 .Hero-module__PgAKtG__explainer {
-  color: #064e49;
-  background: #e6fbf9;
-  border: 1px solid #b6f3ee;
+  color: #061a3a;
+  background: #e8edf2;
+  border: 1px solid #00d8e8;
   border-radius: 10px;
   align-items: flex-start;
   gap: 10px;
@@ -139,8 +139,8 @@
   width: 100%;
   min-height: 90px;
   color: var(--navy);
-  background: #f4f8fb;
-  border: 1.5px solid #dbe5ef;
+  background: #e8edf2;
+  border: 1.5px solid #8796a866;
   border-radius: 12px;
   margin-top: 12px;
   padding: 12px 14px;
@@ -148,12 +148,12 @@
 }
 
 .Hero-module__PgAKtG__problem:focus {
-  border-color: #00b8ae;
+  border-color: #008c9e;
   outline: none;
 }
 
 .Hero-module__PgAKtG__problem::placeholder {
-  color: #7b8aa0;
+  color: #8796a8;
 }
 
 .Hero-module__PgAKtG__actionRow {
@@ -166,16 +166,22 @@
 }
 
 .Hero-module__PgAKtG__formError {
-  color: #b91c1c;
+  color: #061a3a;
   flex: 1;
   min-width: 200px;
   font-size: .9rem;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.Hero-module__PgAKtG__formError:not(:empty):before {
+  content: "! ";
+  color: #008c9e;
+  font-weight: 800;
 }
 
 .Hero-module__PgAKtG__searchButton.Hero-module__PgAKtG__searchButton {
   background: var(--brand-teal);
-  color: #011631;
+  color: #061a3a;
   height: 54px;
   padding: 0 36px;
   font-size: 1.05rem;
@@ -183,11 +189,11 @@
 }
 
 .Hero-module__PgAKtG__searchButton.Hero-module__PgAKtG__searchButton:hover {
-  filter: brightness(.93);
+  background: #64f4ff;
 }
 
 .Hero-module__PgAKtG__journey {
-  border-top: 1px dashed #cfd9e4;
+  border-top: 1px dashed #8796a866;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-top: 16px;
@@ -197,7 +203,7 @@
 }
 
 .Hero-module__PgAKtG__journey li {
-  color: #33455c;
+  color: #061a3a;
   align-items: center;
   gap: 10px;
   font-size: .82rem;
@@ -208,7 +214,7 @@
 
 .Hero-module__PgAKtG__stepNum {
   color: #fff;
-  background: #00c2b8;
+  background: #008c9e;
   border-radius: 50%;
   flex: none;
   place-items: center;
@@ -220,25 +226,27 @@
 }
 
 .Hero-module__PgAKtG__trustRow {
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
   align-items: center;
-  gap: 28px 56px;
-  margin-top: 10px;
-  padding: 38px 0 44px;
-  display: flex;
+  width: 100%;
+  max-width: 1180px;
+  margin-top: 14px;
+  padding: 42px 0 48px;
+  display: grid;
 }
 
 .Hero-module__PgAKtG__trustPoint {
   color: var(--white);
   white-space: nowrap;
   border-left: 1px solid #ffffff2a;
+  justify-content: flex-start;
   align-items: center;
-  gap: 16px;
-  padding-left: 56px;
-  font-size: .94rem;
+  gap: 11px;
+  padding: 0 12px;
+  font-size: .9rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.25;
   display: flex;
 }
 
@@ -247,12 +255,25 @@
   padding-left: 0;
 }
 
+.Hero-module__PgAKtG__trustPoint:last-child {
+  padding-right: 0;
+}
+
 .Hero-module__PgAKtG__trustPoint svg {
   color: var(--teal);
   flex: none;
+  width: 32px;
+  height: 32px;
 }
 
-@media (max-width: 1080px) {
+.Hero-module__PgAKtG__ukFlag {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+@media (max-width: 768px) {
   .Hero-module__PgAKtG__actionCards {
     grid-template-columns: 1fr;
   }
@@ -262,11 +283,16 @@
   }
 
   .Hero-module__PgAKtG__trustRow {
-    gap: 22px 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0;
   }
 
   .Hero-module__PgAKtG__trustPoint {
-    padding-left: 32px;
+    padding: 0 8px;
+  }
+
+  .Hero-module__PgAKtG__trustPoint:nth-child(odd) {
+    border-left: 0;
   }
 }
 
@@ -296,30 +322,23 @@
   }
 
   .Hero-module__PgAKtG__trustRow {
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    display: grid;
+    gap: 18px 0;
   }
 
-  .Hero-module__PgAKtG__trustPoint, .Hero-module__PgAKtG__trustPoint:first-child {
+  .Hero-module__PgAKtG__trustPoint {
     white-space: normal;
-    border-left: 0;
-    padding-left: 0;
+    justify-content: flex-start;
   }
 
   .Hero-module__PgAKtG__trustPoint svg {
     width: 32px;
     height: 32px;
   }
-
-  .Hero-module__PgAKtG__trustPoint:last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 .Hero-module__PgAKtG__photoBox {
-  background: #f9fbfd;
-  border: 1.5px dashed #b9c9da;
+  background: #e8edf2;
+  border: 1.5px dashed #8796a8;
   border-radius: 12px;
   margin-top: 12px;
   padding: 12px 14px;
@@ -334,7 +353,7 @@
 }
 
 .Hero-module__PgAKtG__photoHead small {
-  color: #5b6b80;
+  color: #8796a8;
 }
 
 .Hero-module__PgAKtG__photoThumbs {
@@ -344,7 +363,7 @@
 }
 
 .Hero-module__PgAKtG__thumb {
-  border: 1px solid #dbe5ef;
+  border: 1px solid #8796a855;
   border-radius: 10px;
   width: 84px;
   height: 84px;
@@ -361,7 +380,7 @@
 
 .Hero-module__PgAKtG__thumb button {
   color: #fff;
-  background: #011631cc;
+  background: #061a3acc;
   border-radius: 50%;
   place-items: center;
   width: 22px;
@@ -373,10 +392,10 @@
 }
 
 .Hero-module__PgAKtG__addPhoto {
-  color: #0a8f80;
+  color: #008c9e;
   cursor: pointer;
   text-align: center;
-  border: 1.5px dashed #0a9d96;
+  border: 1.5px dashed #008c9e;
   border-radius: 10px;
   align-content: center;
   place-items: center;
@@ -389,7 +408,7 @@
 }
 
 .Hero-module__PgAKtG__addPhoto:hover {
-  background: #e6fbf9;
+  background: #00d8e822;
 }
 
 .Hero-module__PgAKtG__vehiclePicker {
@@ -406,16 +425,16 @@
 }
 
 .Hero-module__PgAKtG__savedLabel {
-  color: #475569;
+  color: #061a3a;
   font-size: .9rem;
 }
 
 .Hero-module__PgAKtG__savedLabel b {
-  color: #0f7680;
+  color: #008c9e;
 }
 
 .Hero-module__PgAKtG__linkBtn {
-  color: #0f56a3;
+  color: #061a3a;
   font: inherit;
   cursor: pointer;
   background: none;
@@ -427,7 +446,7 @@
 }
 
 .Hero-module__PgAKtG__linkBtn:hover {
-  color: #0f7680;
+  color: #008c9e;
 }
 
 .Hero-module__PgAKtG__savedGrid {
@@ -439,7 +458,7 @@
 .Hero-module__PgAKtG__savedCard {
   cursor: pointer;
   background: #fff;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #8796a866;
   border-radius: 14px;
   justify-content: space-between;
   align-items: center;
@@ -450,12 +469,12 @@
 }
 
 .Hero-module__PgAKtG__savedCard:hover {
-  border-color: #14b8a6;
+  border-color: #008c9e;
 }
 
 .Hero-module__PgAKtG__savedCardActive {
-  background: #f0fdfa;
-  border: 1.8px solid #14b8a6;
+  background: #e8edf2;
+  border: 1.8px solid #00d8e8;
 }
 
 .Hero-module__PgAKtG__savedCardLeft {
@@ -466,19 +485,19 @@
 }
 
 .Hero-module__PgAKtG__savedCardLeft svg {
-  color: #0f56a3;
+  color: #061a3a;
   flex: none;
 }
 
 .Hero-module__PgAKtG__savedCardLeft b {
-  color: #0d2240;
+  color: #061a3a;
   font-size: .95rem;
   line-height: 1.25;
   display: block;
 }
 
 .Hero-module__PgAKtG__savedCardLeft small {
-  color: #64748b;
+  color: #8796a8;
   font-size: .82rem;
   display: block;
 }
@@ -491,8 +510,8 @@
 }
 
 .Hero-module__PgAKtG__checkBadge {
-  color: #fff;
-  background: #38a169;
+  color: #061a3a;
+  background: #00d8e8;
   border-radius: 50%;
   place-items: center;
   width: 22px;
@@ -501,7 +520,7 @@
 }
 
 .Hero-module__PgAKtG__removeBtn {
-  color: #94a3b8;
+  color: #8796a8;
   cursor: pointer;
   background: none;
   border: 0;
@@ -515,8 +534,8 @@
 }
 
 .Hero-module__PgAKtG__removeBtn:hover {
-  color: #dc2626;
-  background: #fee2e2;
+  color: #061a3a;
+  background: #e8edf2;
 }
 
 .Hero-module__PgAKtG__pickerGrid {
@@ -526,8 +545,8 @@
 }
 
 .Hero-module__PgAKtG__addBox {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #e8edf2;
+  border: 1px solid #8796a833;
   border-radius: 14px;
   padding: 14px;
 }
@@ -543,9 +562,9 @@
 .Hero-module__PgAKtG__plateInput {
   min-width: 200px;
   font: inherit;
-  color: #0d2240;
+  color: #061a3a;
   background: #fff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #8796a866;
   border-radius: 10px;
   flex: 1;
   padding: 11px 14px;
@@ -556,7 +575,7 @@
   color: #fff;
   font: inherit;
   cursor: pointer;
-  background: #0f7680;
+  background: #061a3a;
   border: 0;
   border-radius: 10px;
   padding: 11px 18px;
@@ -565,14 +584,20 @@
 }
 
 .Hero-module__PgAKtG__saveVehicleBtn:hover {
-  background: #0c6068;
+  background: #008c9e;
 }
 
 .Hero-module__PgAKtG__pickerError {
-  color: #dc2626;
+  color: #061a3a;
   margin: 8px 0 0;
   font-size: .85rem;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.Hero-module__PgAKtG__pickerError:before {
+  content: "! ";
+  color: #008c9e;
+  font-weight: 800;
 }
 
 @media (max-width: 760px) {

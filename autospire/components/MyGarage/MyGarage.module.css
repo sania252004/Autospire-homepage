@@ -7,18 +7,18 @@
 /* ---------- 1. BANNER AND PAGE ---------- */
 .banner {
   padding: 32px 40px;
-  background: #0c2d5b;
-  color: #fff;
+  background: #061A3A;
+  color: #FFFFFF;
 }
 .banner h1 {
   margin: 0 0 4px;
-  color: #fff;
+  color: #FFFFFF;
   font-size: 2.5rem;
   font-weight: 800;
 }
 .banner p {
   margin: 0;
-  color: #fff;
+  color: #FFFFFF;
   font-size: 1.05rem;
 }
 
@@ -43,10 +43,10 @@
   align-items: center;
   gap: 14px;
   padding: 18px 20px;
-  background: #fff;
-  border: 1px solid #e8eef5;
+  background: #FFFFFF;
+  border: 1px solid #8796A833;
   border-radius: 16px;
-  box-shadow: 0 4px 16px #0a2a5214;
+  box-shadow: 0 4px 16px #061A3A14;
 }
 .statIcon {
   display: grid;
@@ -55,28 +55,28 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #e6f7f6;
-  color: #0a9d96;
+  background: #E8EDF2;
+  color: #008C9E;
 }
 .favStatIcon {
-  background: #fff1f2;
-  color: #e11d48;
+  background: #061A3A;
+  color: #00D8E8;
 }
 .stat b {
   display: block;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.7rem;
   line-height: 1.1;
 }
 .stat small {
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
   font-size: 0.88rem;
 }
 
-/* ---------- 3. AMAZON-STYLE YOUR FAVOURITES LIST ---------- */
+/* ---------- 3. YOUR FAVOURITES LIST ---------- */
 .favPanel {
-  background: linear-gradient(180deg, #fffafb 0%, #ffffff 100%);
-  border: 1px solid #fecdd3;
+  background: linear-gradient(180deg, #E8EDF2 0%, #FFFFFF 100%);
+  border: 1px solid #00D8E8;
 }
 
 .favHeader {
@@ -87,7 +87,7 @@
   gap: 14px;
   padding-bottom: 16px;
   margin-bottom: 16px;
-  border-bottom: 1px solid #ffe4e6;
+  border-bottom: 1px solid #E8EDF2;
 }
 
 .favHeaderLeft {
@@ -103,8 +103,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #ffe4e6;
-  color: #e11d48;
+  background: #061A3A;
+  color: #00D8E8;
   font-size: 1.35rem;
   line-height: 1;
 }
@@ -118,7 +118,7 @@
 
 .favTitleRow h2 {
   margin: 0;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.4rem;
   font-weight: 800;
 }
@@ -126,8 +126,8 @@
 .favCountPill {
   padding: 2px 10px;
   border-radius: 999px;
-  background: #ffe4e6;
-  color: #be123c;
+  background: #E8EDF2;
+  color: #061A3A;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -135,17 +135,17 @@
 .browseLink {
   padding: 8px 14px;
   border-radius: 10px;
-  border: 1.5px solid #fecdd3;
-  background: #fff;
-  color: #be123c;
+  border: 1.5px solid #8796A866;
+  background: #FFFFFF;
+  color: #061A3A;
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 .browseLink:hover {
-  background: #fff1f2;
-  border-color: #f43f5e;
+  background: #E8EDF2;
+  border-color: #00D8E8;
 }
 
 .favEmpty {
@@ -154,8 +154,8 @@
   gap: 14px;
   padding: 20px;
   border-radius: 14px;
-  border: 1.5px dashed #fecdd3;
-  background: #fff;
+  border: 1.5px dashed #00D8E8;
+  background: #FFFFFF;
 }
 .favEmptyHeart {
   display: grid;
@@ -164,23 +164,23 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #fff1f2;
-  color: #e11d48;
+  background: #061A3A;
+  color: #00D8E8;
   font-size: 1.4rem;
 }
 .favEmpty b {
   display: block;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1rem;
   margin-bottom: 2px;
 }
 .favEmpty p {
   margin: 0;
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
   font-size: 0.9rem;
 }
 
-/* Horizontal Wish-List Rows */
+/* Horizontal list rows */
 .favList {
   display: grid;
   gap: 12px;
@@ -193,13 +193,13 @@
   align-items: center;
   padding: 14px;
   border-radius: 14px;
-  background: #fff;
-  border: 1px solid #e8eef5;
+  background: #FFFFFF;
+  border: 1px solid #8796A833;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .favRow:hover {
-  border-color: #fda4af;
-  box-shadow: 0 6px 20px rgba(10, 35, 66, 0.06);
+  border-color: #00D8E8;
+  box-shadow: 0 6px 20px rgba(6, 26, 58, 0.08);
 }
 
 .favThumb {
@@ -215,8 +215,8 @@
   left: 8px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: #fde68a;
-  color: #7a5300;
+  background: #00D8E8;
+  color: #061A3A;
   font-size: 0.68rem;
   font-weight: 800;
 }
@@ -235,15 +235,15 @@
 }
 .favTitleLine h3 {
   margin: 0;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.12rem;
   font-weight: 800;
 }
 .favBookedTag {
   padding: 2px 9px;
   border-radius: 999px;
-  background: #e6f7f6;
-  color: #0a8f80;
+  background: #061A3A;
+  color: #00D8E8;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -253,7 +253,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 18px;
-  color: #2a3b52;
+  color: #061A3A;
   font-size: 0.85rem;
 }
 .favMeta span {
@@ -262,13 +262,13 @@
   gap: 5px;
 }
 .favMeta b {
-  color: #c77f00;
+  color: #008C9E;
 }
 .favSlot svg {
-  color: #0f56a3;
+  color: #061A3A;
 }
 .favSlot b {
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-weight: 700;
 }
 
@@ -280,8 +280,8 @@
 .favChips span {
   padding: 2px 9px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
+  background: #E8EDF2;
+  color: #061A3A;
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -292,7 +292,7 @@
   align-items: flex-end;
   gap: 10px;
   padding-left: 16px;
-  border-left: 1px solid #eef2f6;
+  border-left: 1px solid #E8EDF2;
 }
 
 .favPrice {
@@ -300,11 +300,11 @@
 }
 .favPrice small {
   display: block;
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
   font-size: 0.76rem;
 }
 .favPrice b {
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.25rem;
   font-weight: 800;
 }
@@ -318,30 +318,30 @@
 .favBookBtn {
   padding: 9px 16px;
   border-radius: 10px;
-  background: #0a9d96;
-  color: #fff;
+  background: #00D8E8;
+  color: #061A3A;
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 .favBookBtn:hover {
-  filter: brightness(1.07);
+  background: #64F4FF;
 }
 
 .favQuoteBtn {
   padding: 8px 14px;
   border-radius: 10px;
-  border: 1.5px solid #0f56a3;
-  background: #fff;
-  color: #0f56a3;
+  border: 1.5px solid #061A3A;
+  background: #FFFFFF;
+  color: #061A3A;
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 .favQuoteBtn:hover {
-  background: #eef5fb;
+  background: #E8EDF2;
 }
 
 .favIconBtn {
@@ -350,13 +350,13 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1.5px solid #cbd5e1;
-  background: #fff;
-  color: var(--ink, #0d2240);
+  border: 1.5px solid #8796A866;
+  background: #FFFFFF;
+  color: var(--ink, #061A3A);
 }
 .favIconBtn:hover {
-  border-color: #0a9d96;
-  color: #0a9d96;
+  border-color: #008C9E;
+  color: #008C9E;
 }
 
 .favRemoveBtn {
@@ -365,22 +365,22 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1.5px solid #fecdd3;
-  background: #fff1f2;
-  color: #be123c;
+  border: 1.5px solid #8796A866;
+  background: #FFFFFF;
+  color: #061A3A;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
 }
 .favRemoveBtn:hover {
-  background: #ffe4e6;
+  background: #E8EDF2;
 }
 
 .favSaveLink {
   padding: 0;
   border: 0;
   background: none;
-  color: #0a8f80;
+  color: #008C9E;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -393,10 +393,10 @@
 /* ---------- 4. SECTIONS ---------- */
 .section {
   padding: 22px 24px;
-  background: #fff;
-  border: 1px solid #e8eef5;
+  background: #FFFFFF;
+  border: 1px solid #8796A833;
   border-radius: 16px;
-  box-shadow: 0 4px 16px #0a2a5214;
+  box-shadow: 0 4px 16px #061A3A14;
 }
 .sectionHead {
   display: flex;
@@ -408,18 +408,18 @@
 }
 .sectionHead h2 {
   margin: 0;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.4rem;
   font-weight: 800;
 }
 .sub {
   margin: 2px 0 0;
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
 }
 .empty {
   margin: 0;
   padding: 18px 0;
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
 }
 
 /* search box */
@@ -429,13 +429,13 @@
   gap: 10px;
   width: min(380px, 100%);
   padding: 0 14px;
-  background: #f4f8fb;
-  border: 1.5px solid #dbe5ef;
+  background: #E8EDF2;
+  border: 1.5px solid #8796A855;
   border-radius: 12px;
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
 }
 .search:focus-within {
-  border-color: #0a9d96;
+  border-color: #008C9E;
 }
 .search input {
   flex: 1;
@@ -444,7 +444,7 @@
   background: none;
   border: 0;
   outline: 0;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font: inherit;
 }
 
@@ -459,17 +459,17 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #e3eaf2;
+  background: #FFFFFF;
+  border: 1px solid #8796A840;
   border-radius: 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .card:hover {
-  border-color: #14c8b8;
-  box-shadow: 0 8px 24px #0a2a5214;
+  border-color: #00D8E8;
+  box-shadow: 0 8px 24px #061A3A14;
 }
 .cardFavourite {
-  border-color: #fecdd3;
+  border-color: #00D8E8;
 }
 
 .photo {
@@ -489,13 +489,13 @@
 }
 .premium {
   left: 10px;
-  background: #fde68a;
-  color: #7a5300;
+  background: #00D8E8;
+  color: #061A3A;
 }
 .used {
   right: 10px;
-  background: #0a9d96;
-  color: #fff;
+  background: #061A3A;
+  color: #FFFFFF;
 }
 
 .favBtn {
@@ -508,8 +508,8 @@
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(10, 35, 66, 0.85);
-  color: #fff;
+  background: rgba(6, 26, 58, 0.85);
+  color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -518,12 +518,12 @@
 }
 .favBtn:hover {
   transform: scale(1.04);
-  border-color: #f43f5e;
+  border-color: #00D8E8;
 }
 .favBtnActive {
-  background: #fff1f2;
-  border-color: #f43f5e;
-  color: #be123c;
+  background: #00D8E8;
+  border-color: #00D8E8;
+  color: #061A3A;
 }
 .heartIcon {
   font-size: 1rem;
@@ -546,7 +546,7 @@
 }
 .nameRow h3 {
   margin: 0;
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.1rem;
   line-height: 1.3;
 }
@@ -555,10 +555,10 @@
   align-items: center;
   gap: 4px;
   padding: 2px 9px;
-  border: 1px solid #14c8b8;
+  border: 1px solid #008C9E;
   border-radius: 999px;
-  background: #14e8cf1f;
-  color: #0a8f80;
+  background: #00D8E81F;
+  color: #061A3A;
   font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
@@ -568,7 +568,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  color: #2a3b52;
+  color: #061A3A;
   font-size: 0.86rem;
 }
 .meta span {
@@ -577,7 +577,7 @@
   gap: 5px;
 }
 .meta b {
-  color: #c77f00;
+  color: #008C9E;
 }
 
 .chips {
@@ -588,8 +588,8 @@
 .chips span {
   padding: 3px 10px;
   border-radius: 999px;
-  background: #eef3f8;
-  color: #1f3350;
+  background: #E8EDF2;
+  color: #061A3A;
   font-size: 0.74rem;
   font-weight: 600;
 }
@@ -600,7 +600,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: #2a3b52;
+  color: #061A3A;
   font-size: 0.86rem;
 }
 .facts li {
@@ -610,17 +610,17 @@
 }
 .facts svg {
   flex: none;
-  color: #0f56a3;
+  color: #008C9E;
 }
 
 .price {
   margin-top: auto;
   padding-top: 4px;
-  color: var(--muted, #5a6b82);
+  color: var(--muted, #8796A8);
   font-size: 0.9rem;
 }
 .price b {
-  color: var(--ink, #0d2240);
+  color: var(--ink, #061A3A);
   font-size: 1.25rem;
 }
 
@@ -641,34 +641,35 @@
   white-space: nowrap;
 }
 .primary {
-  background: #0a9d96;
-  border: 1.5px solid #0a9d96;
-  color: #fff;
+  background: #00D8E8;
+  border: 1.5px solid #00D8E8;
+  color: #061A3A;
 }
 .primary:hover {
-  filter: brightness(1.08);
+  background: #64F4FF;
+  border-color: #64F4FF;
 }
 .outline {
-  background: #fff;
-  border: 1.5px solid #0f56a3;
-  color: #0f56a3;
+  background: #FFFFFF;
+  border: 1.5px solid #061A3A;
+  color: #061A3A;
 }
 .outline:hover {
-  background: #eef5fb;
+  background: #E8EDF2;
 }
 .callBtn {
   display: grid;
   place-items: center;
   flex: none;
   width: 42px;
-  border: 1.5px solid #c5d3e2;
+  border: 1.5px solid #8796A866;
   border-radius: 10px;
-  background: #fff;
-  color: var(--ink, #0d2240);
+  background: #FFFFFF;
+  color: var(--ink, #061A3A);
 }
 .callBtn:hover {
-  border-color: #0a9d96;
-  color: #0a9d96;
+  border-color: #008C9E;
+  color: #008C9E;
 }
 
 .saveBtn,
@@ -683,10 +684,10 @@
   cursor: pointer;
 }
 .saveBtn {
-  color: #0a8f80;
+  color: #008C9E;
 }
 .linkBtn {
-  color: #b91c1c;
+  color: #061A3A;
 }
 .saveBtn:hover,
 .linkBtn:hover {
@@ -709,7 +710,7 @@
     padding-left: 0;
     padding-top: 12px;
     border-left: 0;
-    border-top: 1px solid #eef2f6;
+    border-top: 1px solid #E8EDF2;
   }
   .favPrice {
     text-align: left;

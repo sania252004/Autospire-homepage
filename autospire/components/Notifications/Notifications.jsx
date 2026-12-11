@@ -20,8 +20,8 @@ export default function Notifications() {
   useEffect(() => {
     const refresh = () => setList(loadNotifications());
     refresh();
-    window.addEventListener("autospire-notifications", refresh);
-    return () => window.removeEventListener("autospire-notifications", refresh);
+    window.addEventListener("Karevo-notifications", refresh);
+    return () => window.removeEventListener("Karevo-notifications", refresh);
   }, []);
 
   const unread = list.filter((n) => !n.read).length;

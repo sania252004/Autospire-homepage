@@ -1,7 +1,7 @@
 /* [project]/components/Logo/Logo.module.css [app-client] (css) */
 .Logo-module__MSOgda__logo {
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   display: inline-flex;
 }
 
@@ -10,11 +10,15 @@
 }
 
 .Logo-module__MSOgda__name {
-  letter-spacing: -.5px;
-  color: #fff;
-  font-size: 40px;
-  font-weight: 500;
+  letter-spacing: .14em;
+  color: #e8edf2;
+  font-size: 1.7rem;
+  font-weight: 600;
   line-height: 1;
+}
+
+.Logo-module__MSOgda__accent {
+  color: #00d8e8;
 }
 
 /*# sourceMappingURL=components_Logo_Logo_module_css_1igg3k2-ikub5._.single.css.map*/

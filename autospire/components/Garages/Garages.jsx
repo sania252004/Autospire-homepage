@@ -3,13 +3,14 @@ import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import Slider from "@/components/Slider/Slider";
 import CompareModal from "./CompareModal";
-import { garages } from "@/lib/data";
+import LoginModal from "@/components/LoginModal/LoginModal";
+import { garages, savedVehicles, vehicleLabel } from "@/lib/data";
+import { useAuth } from "@/lib/authStore";
 import styles from "./Garages.module.css";
 import { useRouter } from "next/navigation";
 
 const MAX_COMPARE = 3;
 
-/* ---------- ONE GARAGE CARD ---------- */
 function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle }) {
   const photo = `url(/images/garage-${photoNumber}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
   const shownBrands = garage.brands.slice(0, 3);
@@ -17,10 +18,12 @@ function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle })
 
   return (
     <article className={`${styles.card} ${selected ? styles.cardSelected : ""}`}>
-
-      {/* photo, Premium tag and the Compare tick box */}
       <div className={styles.photoWrap}>
-        <div className={styles.photo} style={{ backgroundImage: photo }} />
+        <div
+          className={styles.photo}
+          style={{ backgroundImage: photo, cursor: "pointer" }}
+          onClick={onOpen}
+        />
         {garage.premium && <span className={styles.premium}>Premium</span>}
         <button
           type="button"
@@ -33,7 +36,6 @@ function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle })
         </button>
       </div>
 
-      {/* details (click to open the full profile) */}
       <button className={styles.openArea} onClick={onOpen} aria-label={`Open ${garage.name} profile`}>
         <span className={styles.nameRow}>
           <b>{garage.name}</b>
@@ -69,7 +71,6 @@ function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle })
         <span className={styles.price}>from AED {garage.from}<small>starting price</small></span>
       </button>
 
-      {/* View Garage and Book */}
       <div className={styles.cardActions}>
         <button type="button" className={styles.viewBtn} onClick={onOpen}>View Garage</button>
         <button type="button" className={styles.bookBtn} onClick={onBook}>Book</button>
@@ -78,15 +79,14 @@ function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle })
   );
 }
 
-/* ---------- THE WHOLE SECTION ---------- */
-// open   = opens a garage pop-up (from page.jsx)
-// note   = message after a search
-// goTab  = switches the Hero tab and scrolls up (from page.jsx)
 export default function Garages({ open, note, goTab }) {
   const router = useRouter();
+  const { user } = useAuth();
   const [selectedIds, setSelectedIds] = useState([]);
   const [showCompare, setShowCompare] = useState(false);
   const [limitMessage, setLimitMessage] = useState("");
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [pendingGarageId, setPendingGarageId] = useState(null);
 
   const selected = garages.filter((g) => selectedIds.includes(g.id));
 
@@ -101,6 +101,22 @@ export default function Garages({ open, note, goTab }) {
     }
   }
 
+  function goToSingleGarageBook(garageId) {
+    const primary = savedVehicles.find((v) => v.primary) || savedVehicles[0];
+    const params = new URLSearchParams({ garage: String(garageId) });
+    if (primary) params.set("vehicle", vehicleLabel(primary));
+    router.push(`/book?${params.toString()}`);
+  }
+
+  function handleBook(garageId) {
+    if (!user) {
+      setPendingGarageId(garageId);
+      setLoginOpen(true);
+      return;
+    }
+    goToSingleGarageBook(garageId);
+  }
+
   function scrollToFirstGarage(event) {
     event.preventDefault();
     const row = event.currentTarget.closest("section")?.querySelector("[data-track]");
@@ -110,8 +126,6 @@ export default function Garages({ open, note, goTab }) {
   return (
     <section id="garages" className={styles.section}>
       <div className={`wrap ${styles.layout}`}>
-
-        {/* LEFT SIDE */}
         <div className={styles.intro}>
           <h2>Featured Garages</h2>
           <p>Top-rated workshops,<br />verified for your peace of mind.</p>
@@ -122,7 +136,6 @@ export default function Garages({ open, note, goTab }) {
 
           {note && <p className={styles.note}>{note}</p>}
 
-          {/* COMPARE BOX */}
           <div className={styles.compareBox}>
             <b>Compare garages ({selected.length}/{MAX_COMPARE})</b>
             {selected.length === 0 && <p className={styles.compareHint}>Tick “Compare” on up to 3 garages to see them side by side.</p>}
@@ -148,7 +161,6 @@ export default function Garages({ open, note, goTab }) {
           </div>
         </div>
 
-        {/* RIGHT SIDE: cards */}
         <Slider variant="garages" label="garages">
           {garages.map((garage, index) => (
             <GarageCard
@@ -156,7 +168,7 @@ export default function Garages({ open, note, goTab }) {
               garage={garage}
               photoNumber={index + 1}
               onOpen={() => open(garage.id)}
-              onBook={() => router.push(`/book?garage=${garage.id}`)}
+              onBook={() => handleBook(garage.id)}
               selected={selectedIds.includes(garage.id)}
               onToggle={() => toggle(garage.id)}
             />
@@ -167,6 +179,18 @@ export default function Garages({ open, note, goTab }) {
       {showCompare && selected.length >= 2 && (
         <CompareModal list={selected} onClose={() => setShowCompare(false)} goTab={goTab} />
       )}
+
+      <LoginModal
+        open={loginOpen}
+        onClose={() => {
+          setLoginOpen(false);
+          if (pendingGarageId && user) {
+            const id = pendingGarageId;
+            setPendingGarageId(null);
+            goToSingleGarageBook(id);
+          }
+        }}
+      />
     </section>
   );
 }

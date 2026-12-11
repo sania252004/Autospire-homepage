@@ -1,10 +1,9 @@
 /* ---------- 1. COLOUR AND BACKGROUND ---------- */
-/* --brand-teal = the bright teal used for the headline, active card and button.
-   Change this ONE value to recolour all three. */
-.hero{--brand-teal:#00f5e9;padding:54px 0 0;background:
-  linear-gradient(90deg,#011631 30%,#011631b8 58%,#01163140 100%), url(/images/hero.jpg) right center/cover no-repeat,
-  radial-gradient(900px 520px at 85% 35%,#0fb5c455,transparent 62%),
-  radial-gradient(700px 400px at 0% 100%,#1d54d433,transparent 60%),var(--navy)}
+/* --brand-teal = Electric Turquoise, used for the headline, active card and button. */
+.hero{--brand-teal:#00D8E8;padding:54px 0 0;background:
+  linear-gradient(90deg,#031027 30%,#031027B8 58%,#03102740 100%), url(/images/hero.jpg) right center/cover no-repeat,
+  radial-gradient(900px 520px at 85% 35%,#008C9E55,transparent 62%),
+  radial-gradient(700px 400px at 0% 100%,#00D8E833,transparent 60%),var(--navy)}
 
 /* ---------- 2. HEADLINE ---------- */
 .hero h1{font-size:clamp(2.2rem,4.3vw,3.7rem);font-weight:800;letter-spacing:-1.2px;line-height:1.06}
@@ -13,299 +12,150 @@
 
 /* ---------- 3. THE THREE MAIN ACTION CARDS ---------- */
 .actionCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin-bottom:16px}
-.actionCard{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#0d2a52e6,#0a2342e6);border:1.5px solid #1cf4f040;transition:.2s;text-align:left}
+.actionCard{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#061A3AE6,#031027E6);border:1.5px solid #00D8E840;transition:.2s;text-align:left}
 .actionCard:hover{border-color:var(--brand-teal);transform:translateY(-2px)}
-.cardIcon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:#1cf4f01f;color:var(--brand-teal)}
+.cardIcon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:#00D8E81F;color:var(--brand-teal)}
 .cardBody{display:grid;gap:2px}
 .cardTag{font-size:.68rem;font-weight:800;letter-spacing:.8px;color:var(--brand-teal)}
 .cardBody b{font-size:1.08rem;color:var(--white)}
 .cardBody small{font-size:.82rem;color:var(--slate);line-height:1.35}
 
-/* the open card: solid bright teal */
-.actionCard.active{background:var(--brand-teal);border-color:var(--brand-teal);box-shadow:0 0 28px #00f5e955}
-.active .cardIcon{background:#01163122;color:#011631}
-.active .cardTag,.active .cardBody b,.active .cardBody small{color:#011631}
+/* the open card: solid Electric Turquoise */
+.actionCard.active{background:var(--brand-teal);border-color:var(--brand-teal);box-shadow:0 0 28px #00D8E855}
+.active .cardIcon{background:#061A3A22;color:#061A3A}
+.active .cardTag,.active .cardBody b,.active .cardBody small{color:#061A3A}
 
 /* ---------- 4. THE WHITE BOX ---------- */
-.searchBox{background:var(--white);border-radius:16px;padding:18px;color:var(--navy);box-shadow:0 20px 60px #0007;max-width:960px}
+.searchBox{background:var(--white);border-radius:16px;padding:18px;color:var(--navy);box-shadow:0 20px 60px #03102788;max-width:960px}
 
 /* sentence at the top that explains the open journey */
-.explainer{display:flex;align-items:flex-start;gap:10px;background:#e6fbf9;border:1px solid #b6f3ee;color:#064e49;border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:600;margin-bottom:14px;line-height:1.4}
+.explainer{display:flex;align-items:flex-start;gap:10px;background:#E8EDF2;border:1px solid #00D8E8;color:#061A3A;border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:600;margin-bottom:14px;line-height:1.4}
 .explainer svg{flex:none;margin-top:1px}
 
 /* service + location */
 .fieldsRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* quotation: problem description */
-.problem{width:100%;min-height:90px;resize:vertical;border:1.5px solid #dbe5ef;background:#f4f8fb;border-radius:12px;padding:12px 14px;color:var(--navy);margin-top:12px;font-size:.98rem}
-.problem:focus{outline:none;border-color:#00b8ae}
-.problem::placeholder{color:#7b8aa0}
+.problem{width:100%;min-height:90px;resize:vertical;border:1.5px solid #8796A866;background:#E8EDF2;border-radius:12px;padding:12px 14px;color:var(--navy);margin-top:12px;font-size:.98rem}
+.problem:focus{outline:none;border-color:#008C9E}
+.problem::placeholder{color:#8796A8}
 
 /* error message + main button */
 .actionRow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;flex-wrap:wrap}
-.formError{color:#b91c1c;font-weight:600;font-size:.9rem;flex:1;min-width:200px}
-.searchButton.searchButton{height:54px;padding:0 36px;font-size:1.05rem;font-weight:700;background:var(--brand-teal);color:#011631}
-.searchButton.searchButton:hover{filter:brightness(.93)}
+.formError{color:#061A3A;font-weight:700;font-size:.9rem;flex:1;min-width:200px}
+.formError:not(:empty)::before{content:"! ";font-weight:800;color:#008C9E}
+.searchButton.searchButton{height:54px;padding:0 36px;font-size:1.05rem;font-weight:700;background:var(--brand-teal);color:#061A3A}
+.searchButton.searchButton:hover{background:#64F4FF}
 
 /* the 4 steps of the open journey */
-.journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed #cfd9e4}
-.journey li{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:#33455c;line-height:1.25}
-.stepNum{width:28px;height:28px;border-radius:50%;background:#00c2b8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
+.journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed #8796A866}
+.journey li{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:#061A3A;line-height:1.25}
+.stepNum{width:28px;height:28px;border-radius:50%;background:#008C9E;color:#FFFFFF;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
 
 /* ---------- 5. THE 5 TRUST POINTS ---------- */
-.trustRow {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 28px 56px;
-  padding: 38px 0 44px;
-  margin-top: 10px;
+/* five items on one single row, matching the width of the white box above */
+.trustRow{
+  display:grid;
+  grid-template-columns:repeat(5,auto);
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  max-width:1180px;
+  padding:42px 0 48px;
+  margin-top:14px;
 }
 
-.trustPoint {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-left: 56px;
-  border-left: 1px solid #ffffff2a;
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--white);
-  line-height: 1.3;
-  white-space: nowrap;
+.trustPoint{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:11px;
+  padding:0 12px;
+  border-left:1px solid #FFFFFF2A;
+  font-size:0.9rem;
+  font-weight:500;
+  color:var(--white);
+  line-height:1.25;
+  white-space:nowrap;
 }
-
-.trustPoint:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.trustPoint svg {
-  color: var(--teal);
-  flex: none;
-}
+.trustPoint:first-child{border-left:0;padding-left:0}
+.trustPoint:last-child{padding-right:0}
+.trustPoint svg{color:var(--teal);flex:none;width:32px;height:32px}
+.ukFlag{flex:none;width:32px;height:32px;display:block}
 
 /* ---------- 6. TABLETS ---------- */
-@media (max-width: 1080px) {
-  .actionCards { grid-template-columns: 1fr; }
-  .journey { grid-template-columns: 1fr 1fr; }
-  .trustRow { gap: 22px 32px; }
-  .trustPoint { padding-left: 32px; }
+@media (max-width:768px){
+  .actionCards{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr 1fr}
+  .trustRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0}
+  .trustPoint{padding:0 8px}
+  .trustPoint:nth-child(odd){border-left:0}
 }
 
 /* ---------- 7. PHONES ---------- */
-@media (max-width: 640px) {
-  .hero { padding-top: 34px; }
-  .hero h1 br, .subtitle br { display: none; }
-  .subtitle { font-size: 1.02rem; }
-  .fieldsRow, .journey { grid-template-columns: 1fr; }
-  .searchBox { padding: 14px; }
-  .searchButton.searchButton { width: 100%; }
-  .trustRow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .trustPoint,
-  .trustPoint:first-child { padding-left: 0; border-left: 0; white-space: normal; }
-  .trustPoint svg { width: 32px; height: 32px; }
-  .trustPoint:last-child { grid-column: 1 / -1; }
+@media (max-width:640px){
+  .hero{padding-top:34px}
+  .hero h1 br,.subtitle br{display:none}
+  .subtitle{font-size:1.02rem}
+  .fieldsRow,.journey{grid-template-columns:1fr}
+  .searchBox{padding:14px}
+  .searchButton.searchButton{width:100%}
+  .trustRow{gap:18px 0}
+  .trustPoint{justify-content:flex-start;white-space:normal}
+  .trustPoint svg{width:32px;height:32px}
 }
 
 /* photos of the problem (Quotation tab) */
-.photoBox{margin-top:12px;padding:12px 14px;border:1.5px dashed #b9c9da;border-radius:12px;background:#f9fbfd}
+.photoBox{margin-top:12px;padding:12px 14px;border:1.5px dashed #8796A8;border-radius:12px;background:#E8EDF2}
 .photoHead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;color:var(--navy)}
-.photoHead small{color:#5b6b80}
+.photoHead small{color:#8796A8}
 .photoThumbs{display:flex;flex-wrap:wrap;gap:10px}
-.thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid #dbe5ef}
+.thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid #8796A855}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#011631cc;color:#fff;display:grid;place-items:center}
-.addPhoto{display:grid;place-items:center;align-content:center;gap:2px;width:84px;height:84px;border:1.5px dashed #0a9d96;border-radius:10px;color:#0a8f80;font-size:.74rem;font-weight:700;cursor:pointer;text-align:center}
-.addPhoto:hover{background:#e6fbf9}
+.thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#061A3ACC;color:#FFFFFF;display:grid;place-items:center}
+.addPhoto{display:grid;place-items:center;align-content:center;gap:2px;width:84px;height:84px;border:1.5px dashed #008C9E;border-radius:10px;color:#008C9E;font-size:.74rem;font-weight:700;cursor:pointer;text-align:center}
+.addPhoto:hover{background:#00D8E822}
 
-/* ---------- VEHICLE PICKER (LOGGED-IN & LOGGED-OUT) ---------- */
-.vehiclePicker {
-  margin-bottom: 14px;
-}
+/* ---------- VEHICLE PICKER ---------- */
+.vehiclePicker{margin-bottom:14px}
 
-.savedHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
+.savedHeader{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.savedLabel{font-size:.9rem;color:#061A3A}
+.savedLabel b{color:#008C9E}
 
-.savedLabel {
-  font-size: 0.9rem;
-  color: #475569;
-}
+.linkBtn{background:none;border:0;padding:0;color:#061A3A;font:inherit;font-size:.9rem;font-weight:600;text-decoration:underline;cursor:pointer}
+.linkBtn:hover{color:#008C9E}
 
-.savedLabel b {
-  color: #0f7680;
-}
+.savedGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 
-.linkBtn {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: #0f56a3;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: underline;
-  cursor: pointer;
-}
+.savedCard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#FFFFFF;border:1.5px solid #8796A866;border-radius:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.savedCard:hover{border-color:#008C9E}
+.savedCardActive{background:#E8EDF2;border:1.8px solid #00D8E8}
 
-.linkBtn:hover {
-  color: #0f7680;
-}
+.savedCardLeft{display:flex;align-items:center;gap:11px;min-width:0}
+.savedCardLeft svg{color:#061A3A;flex:none}
+.savedCardLeft b{display:block;color:#061A3A;font-size:.95rem;line-height:1.25}
+.savedCardLeft small{display:block;color:#8796A8;font-size:.82rem}
 
-.savedGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
+.savedCardRight{display:flex;align-items:center;gap:6px;flex:none}
+.checkBadge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#00D8E8;color:#061A3A}
 
-.savedCard {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 13px 15px;
-  background: #fff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 14px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
+.removeBtn{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:#8796A8;cursor:pointer;transition:background .15s ease,color .15s ease}
+.removeBtn:hover{background:#E8EDF2;color:#061A3A}
 
-.savedCard:hover {
-  border-color: #14b8a6;
-}
+.pickerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 
-.savedCardActive {
-  background: #f0fdfa;
-  border: 1.8px solid #14b8a6;
-}
+.addBox{padding:14px;background:#E8EDF2;border:1px solid #8796A833;border-radius:14px}
+.addBottomRow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 
-.savedCardLeft {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 0;
-}
+.plateInput{flex:1;min-width:200px;padding:11px 14px;background:#FFFFFF;border:1px solid #8796A866;border-radius:10px;font:inherit;font-size:.92rem;color:#061A3A}
 
-.savedCardLeft svg {
-  color: #0f56a3;
-  flex: none;
-}
+.saveVehicleBtn{padding:11px 18px;background:#061A3A;border:0;border-radius:10px;color:#FFFFFF;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.saveVehicleBtn:hover{background:#008C9E}
 
-.savedCardLeft b {
-  display: block;
-  color: #0d2240;
-  font-size: 0.95rem;
-  line-height: 1.25;
-}
+.pickerError{margin:8px 0 0;color:#061A3A;font-size:.85rem;font-weight:700}
+.pickerError::before{content:"! ";color:#008C9E;font-weight:800}
 
-.savedCardLeft small {
-  display: block;
-  color: #64748b;
-  font-size: 0.82rem;
-}
-
-.savedCardRight {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-}
-
-.checkBadge {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #38a169;
-  color: #fff;
-}
-
-.removeBtn {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #94a3b8;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.removeBtn:hover {
-  background: #fee2e2;
-  color: #dc2626;
-}
-
-.pickerGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.addBox {
-  padding: 14px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-}
-
-.addBottomRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-
-.plateInput {
-  flex: 1;
-  min-width: 200px;
-  padding: 11px 14px;
-  background: #fff;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 0.92rem;
-  color: #0d2240;
-}
-
-.saveVehicleBtn {
-  padding: 11px 18px;
-  background: #0f7680;
-  border: 0;
-  border-radius: 10px;
-  color: #fff;
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.saveVehicleBtn:hover {
-  background: #0c6068;
-}
-
-.pickerError {
-  margin: 8px 0 0;
-  color: #dc2626;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-@media (max-width: 760px) {
-  .pickerGrid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width:760px){
+  .pickerGrid{grid-template-columns:1fr}
 }

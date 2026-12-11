@@ -4,7 +4,7 @@ import Icon from "@/components/Icon/Icon";
 import { reviews } from "@/lib/data";
 import styles from "./HowItWorks.module.css";
 
-/* ---------- INLINE STEP & TOGGLE ICONS (guaranteed to render) ---------- */
+/* ---------- INLINE STEP & TOGGLE ICONS ---------- */
 function StepIcon({ name, size = 20, sw = 1.8 }) {
   const paths = {
     edit: (
@@ -117,7 +117,7 @@ const GARAGE_STEPS = [
   },
 ];
 
-export default function HowItWorks() {
+function HowItWorks() {
   const [audience, setAudience] = useState("clients");
   const [slide, setSlide] = useState(0);
 
@@ -132,8 +132,13 @@ export default function HowItWorks() {
     <section id="how" className={styles.section}>
       <div className="wrap">
         <div className={styles.splitGrid}>
-          {/* ---------- LEFT SIDE: HOW IT WORKS ---------- */}
+          {/* ---------- LEFT SIDE: ABOUT + HOW IT WORKS ---------- */}
           <div className={styles.leftCol}>
+            <div className={styles.aboutBanner}>
+              <p>
+                <b>Karevo</b> is a British-owned automotive services marketplace that makes car care in the UAE simpler and more transparent. Whether you need routine servicing, brake repairs, AC work or an RTA pre-inspection, you can explore verified garages, compare prices and ratings, and book with confidence. Choose a fixed-price service and book your slot instantly, or describe the problem and let garages compete for the job.{" "}              </p>
+            </div>
+
             <header className={styles.head}>
               <h2>How It Works</h2>
               <p>Your service journey made simple, clear, and secure</p>
@@ -191,29 +196,33 @@ export default function HowItWorks() {
                 </a>
               )}
             </div>
-
-            <p className={styles.disclaimer}>
-              <b>Karevo</b> is an intermediary technology platform. All service guarantees, pricing, and warranties are provided solely and directly by independent licensed workshops in the UAE.
-            </p>
           </div>
 
-          {/* ---------- RIGHT SIDE: CUSTOMER REVIEWS SLIDER ---------- */}
+          {/* ---------- RIGHT SIDE: CUSTOMER REVIEWS PANEL ---------- */}
           <aside id="reviews" className={styles.rightCol}>
             <div className={styles.reviewPanel}>
-              <div className={styles.reviewHead}>
+              <div className={styles.reviewTopBar}>
                 <span className={styles.tag}>CUSTOMER REVIEWS</span>
-                <h3>
-                  What drivers say about <span className={styles.highlight}>Karevo</span>
-                </h3>
-                <p>Real feedback from UAE drivers booking verified workshops.</p>
+                <div className={styles.ratingPill}>
+                  <Icon name="star" size={14} fill="#00D8E8" sw={0} />
+                  <b>4.9</b>
+                  <span>/ 5 ({totalReviews} reviews)</span>
+                </div>
               </div>
 
-              {/* Active Slide Card */}
+              <div className={styles.reviewHead}>
+                <h3>
+                  What customers say about <span className={styles.highlight}>Karevo</span>
+                </h3>
+                <p>Real feedback from UAE customers booked via verified workshops.</p>
+              </div>
+
+             {/* Single Full-Length Editorial Review Card */}
               <div className={styles.reviewCard}>
                 <div className={styles.reviewCardTop}>
                   <span className={styles.stars} role="img" aria-label="5 out of 5 stars">
                     {[1, 2, 3, 4, 5].map((n) => (
-                      <Icon key={n} name="star" size={15} fill="#f5a623" sw={0} />
+                      <Icon key={n} name="star" size={17} fill="#00D8E8" sw={0} />
                     ))}
                   </span>
                 </div>
@@ -222,12 +231,18 @@ export default function HowItWorks() {
 
                 <div className={styles.person}>
                   <span className={styles.avatar}>{currentReview.name[0]}</span>
-                  <div>
+                  <div className={styles.personMeta}>
                     <b>{currentReview.name}</b>
                     <small>
-                      <Icon name="check" size={12} sw={3} /> Karevo customer
+                      <span className={styles.verifiedDot}>
+                        <Icon name="check" size={11} sw={3} />
+                      </span>
+                      Verified UAE Customer
                     </small>
                   </div>
+                  <span className={styles.slideCounter}>
+                    {String(slide + 1).padStart(2, "0")} / {String(totalReviews).padStart(2, "0")}
+                  </span>
                 </div>
               </div>
 
@@ -271,3 +286,6 @@ export default function HowItWorks() {
     </section>
   );
 }
+
+export { HowItWorks };
+export default HowItWorks;

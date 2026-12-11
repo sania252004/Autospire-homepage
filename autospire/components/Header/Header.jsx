@@ -8,19 +8,15 @@ import { services, emirates } from "@/lib/data";
 import styles from "./Header.module.css";
 import { useAuth, logout, getFirstName } from "@/lib/authStore";
 
-// Default home = "/" so #top, #services, #garages, #how, #enquiry work from any page
 export default function Header({ emirate, setEmirate, openService, goTab, home = "/" }) {
   const { user } = useAuth();
 
-  // Mobile menu: open or closed
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobileMenu = () => setMobileOpen(false);
 
-  // Account dropdown: open or closed
   const [accountOpen, setAccountOpen] = useState(false);
   const closeAccount = () => setAccountOpen(false);
 
-  // Login pop-up: open or closed
   const [loginOpen, setLoginOpen] = useState(false);
 
   function handleServiceClick(serviceId) {
@@ -34,12 +30,8 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
   function handleTabClick(tabId) {
     if (typeof goTab === "function") {
       goTab(tabId);
-    } else if (tabId === "garage") {
-      window.location.href = "/garages";
-    } else if (tabId === "quote") {
-      window.location.href = "/my-quotes";
     } else {
-      window.location.href = "/#top";
+      window.location.href = "/#hero-box";
     }
   }
 
@@ -96,6 +88,11 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
             Compare Quotes
           </button>
 
+          {/* BLOG */}
+          <a href="" target="_blank" rel="noopener noreferrer">
+            Blog
+          </a>
+
           {/* SUPPORT */}
           <div className={styles.dropdown}>
             <a href={`${home}#enquiry`}>
@@ -141,7 +138,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
             </button>
           )}
 
-          {/* LOGGED OUT: Login button opens the pop-up */}
+          {/* LOGGED OUT: Login button */}
           {!user && (
             <button
               type="button"
@@ -152,7 +149,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
             </button>
           )}
 
-          {/* LOGGED IN: first name with a dropdown menu */}
+          {/* LOGGED IN: first name with dropdown menu */}
           {user && (
             <div className={styles.account} onMouseLeave={closeAccount}>
               <button
@@ -251,7 +248,6 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
         </div>
       )}
 
-      {/* LOGIN POP-UP (shows only when loginOpen is true) */}
       <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
     </header>
   );

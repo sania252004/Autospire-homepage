@@ -6,25 +6,29 @@ import styles from "./LoginModal.module.css";
 
 const DEMO_CODE = "1234"; // TODO: remove when real SMS is connected
 
-// open    = true shows the pop-up, false hides it
-// onClose = function that closes the pop-up
 export default function LoginModal({ open, onClose }) {
   const [step, setStep] = useState("phone"); // "phone" = step 1, "code" = step 2
   const [mobile, setMobile] = useState("");
   const [keepLoggedIn, setKeepLoggedIn] = useState(true);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
+  const [notRegistered, setNotRegistered] = useState(false);
 
-  // pop-up is closed, so show nothing
   if (!open) return null;
 
-  // close the pop-up and start again from step 1 next time
   function close() {
     setStep("phone");
     setCode("");
     setError("");
+    setNotRegistered(false);
     onClose();
   }
+
+  // Build /register URL carrying the current page path + query so user returns here after signing up
+  const registerHref =
+    typeof window !== "undefined"
+      ? `/register?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`
+      : "/register";
 
   // STEP 1: user clicks "Send OTP"
   function sendOtp(event) {
@@ -33,6 +37,7 @@ export default function LoginModal({ open, onClose }) {
       return setError("Please enter a valid mobile number.");
     }
     setError("");
+    setNotRegistered(false);
     setStep("code");
   }
 
@@ -43,16 +48,16 @@ export default function LoginModal({ open, onClose }) {
     if (code !== DEMO_CODE) return setError("That code is not correct. Please try again.");
 
     const result = await loginUser({ phone: mobile, remember: keepLoggedIn });
-    if (!result.ok) return setError(result.error);
+    if (!result.ok) {
+      setNotRegistered(true);
+      return setError(result.error || "No Karevo account found for this number.");
+    }
 
-    close(); // logged in, so the header now shows the user's name
+    close();
   }
 
   return createPortal(
-    // clicking the dark area closes the pop-up
     <div className={styles.overlay} onClick={close}>
-
-      {/* the box (clicks inside it must NOT close the pop-up) */}
       <div className={styles.box} onClick={(event) => event.stopPropagation()}>
         <button type="button" className={styles.close} onClick={close} aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -64,7 +69,7 @@ export default function LoginModal({ open, onClose }) {
         {step === "phone" && (
           <>
             <h2>Welcome back</h2>
-            <p className={styles.sub}>Log in to manage your vehicles, quotes and bookings.</p>
+            <p className={styles.sub}>Log in or create an account to manage your vehicles, quotes and bookings.</p>
 
             <form onSubmit={sendOtp}>
               {error && <p className={styles.alert} role="alert">{error}</p>}
@@ -95,7 +100,7 @@ export default function LoginModal({ open, onClose }) {
             </form>
 
             <p className={styles.footer}>
-              New to Karevo? <a href="/register">Create an account</a>
+              New to Karevo? <a href={registerHref}>Create an account</a>
             </p>
           </>
         )}
@@ -109,7 +114,25 @@ export default function LoginModal({ open, onClose }) {
             </p>
 
             <form onSubmit={verify}>
-              {error && <p className={styles.alert} role="alert">{error}</p>}
+              {error && (
+                <div className={styles.alert} role="alert">
+                  <p style={{ margin: 0 }}>{error}</p>
+                  {notRegistered && (
+                    <a
+                      href={registerHref}
+                      style={{
+                        display: "inline-block",
+                        marginTop: "8px",
+                        fontWeight: 800,
+                        textDecoration: "underline",
+                        color: "inherit",
+                      }}
+                    >
+                      Register a new account with {mobile} →
+                    </a>
+                  )}
+                </div>
+              )}
 
               <label>Enter the 4-digit code</label>
               <input
@@ -124,11 +147,16 @@ export default function LoginModal({ open, onClose }) {
                 onChange={(event) => {
                   setCode(event.target.value.replace(/\D/g, "").slice(0, 4));
                   setError("");
+                  setNotRegistered(false);
                 }}
               />
 
               <div className={styles.row}>
-                <button type="button" className={styles.linkButton} onClick={() => { setStep("phone"); setCode(""); setError(""); }}>
+                <button
+                  type="button"
+                  className={styles.linkButton}
+                  onClick={() => { setStep("phone"); setCode(""); setError(""); setNotRegistered(false); }}
+                >
                   Change number
                 </button>
                 <button type="button" className={styles.linkButton} onClick={() => setCode("")}>
@@ -138,10 +166,13 @@ export default function LoginModal({ open, onClose }) {
 
               <button type="submit" className={styles.button}>Verify</button>
             </form>
+
+            <p className={styles.footer}>
+              Don&apos;t have an account? <a href={registerHref}>Sign up now</a>
+            </p>
           </>
         )}
       </div>
-
     </div>,
     document.body
   );

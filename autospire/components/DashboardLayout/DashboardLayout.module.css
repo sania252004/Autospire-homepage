@@ -1,10 +1,10 @@
 .layout{
-  --ink:#0d2240;        /* dark text */
-  --muted:#5a6b82;      /* grey text (labels, small text) */
-  --line:#e4eaf1;       /* thin divider lines */
-  --blue:#0f56a3;       /* links and blue icons */
-  --teal-dark:#14a8b8;  /* teal used on the light background */
-  --page:#edf2f7;       /* light grey page background */
+  --ink:#061A3A;        /* dark text */
+  --muted:#8796A8;      /* secondary text (labels, small text) */
+  --line:#E8EDF2;       /* thin divider lines */
+  --blue:#061A3A;       /* links and icons on light pages */
+  --teal-dark:#008C9E;  /* turquoise used on the light background */
+  --page:#E8EDF2;       /* light page background */
 
   min-height:100vh;
   background:var(--page);
@@ -17,3 +17,289 @@
 
 /* tablets and phones: the menu moves above the content */
 @media(max-width:900px){.body{grid-template-columns:1fr}}
+
+/* ---------- GUEST SIGN-IN GATE (DARK GLASSMORPHISM) ---------- */
+.gateShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #031027;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(0, 216, 232, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(0, 140, 158, 0.22) 0%, transparent 48%),
+    linear-gradient(rgba(0, 216, 232, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 216, 232, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.gateMain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 52px 0 72px;
+  position: relative;
+  z-index: 1;
+}
+
+.gateCard {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(6, 26, 58, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 216, 232, 0.28);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Left frosted navy brand column */
+.gateLeft {
+  background: linear-gradient(
+    145deg,
+    rgba(3, 16, 39, 0.72) 0%,
+    rgba(6, 26, 58, 0.45) 100%
+  );
+  color: #FFFFFF;
+  padding: 44px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #00D8E8;
+  background: rgba(0, 216, 232, 0.12);
+  border: 1px solid rgba(0, 216, 232, 0.35);
+  border-radius: 999px;
+  padding: 5px 13px;
+}
+
+.gateLeft h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.gateDesc {
+  margin: 0;
+  color: #E8EDF2;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  max-width: 48ch;
+}
+
+.savedContext {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(0, 216, 232, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 216, 232, 0.32);
+  display: grid;
+  gap: 8px;
+}
+
+.contextBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #00D8E8;
+}
+
+.contextDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: #FFFFFF;
+}
+
+.contextDetails span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.perksList {
+  list-style: none;
+  padding: 8px 0 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.perksList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.perkIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 216, 232, 0.14);
+  border: 1px solid rgba(0, 216, 232, 0.22);
+  color: #00D8E8;
+  flex: none;
+  margin-top: 2px;
+}
+
+.perksList b {
+  display: block;
+  font-size: 0.92rem;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+
+.perksList small {
+  display: block;
+  font-size: 0.82rem;
+  color: #8796A8;
+  line-height: 1.4;
+}
+
+/* Right frosted glass action panel */
+.gateRight {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(0, 216, 232, 0.22);
+}
+
+.lockBadge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 216, 232, 0.14);
+  border: 1px solid rgba(0, 216, 232, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 216, 232, 0.15);
+  color: #00D8E8;
+  margin-bottom: 18px;
+}
+
+.gateRight h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.rightSub {
+  margin: 0 0 26px;
+  color: #8796A8;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 32ch;
+}
+
+.actionStack {
+  width: 100%;
+  max-width: 310px;
+  display: grid;
+  gap: 12px;
+}
+
+.primaryBtn,
+.outlineBtn {
+  width: 100%;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.16s ease;
+}
+
+.primaryBtn {
+  background: #00D8E8;
+  color: #061A3A;
+  border: 1.5px solid #00D8E8;
+  box-shadow: 0 8px 24px rgba(0, 216, 232, 0.28);
+}
+
+.primaryBtn:hover {
+  background: #64F4FF;
+  border-color: #64F4FF;
+}
+
+.outlineBtn {
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(0, 216, 232, 0.45);
+}
+
+.outlineBtn:hover {
+  border-color: #00D8E8;
+  background: rgba(0, 216, 232, 0.12);
+  color: #00D8E8;
+}
+
+.gateFooterLinks {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 310px;
+}
+
+.backHomeBtn {
+  background: none;
+  border: 0;
+  color: #00D8E8;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.backHomeBtn:hover {
+  color: #64F4FF;
+}
+
+@media (max-width: 860px) {
+  .gateCard {
+    grid-template-columns: 1fr;
+  }
+  .gateRight {
+    border-left: 0;
+    border-top: 1px solid rgba(0, 216, 232, 0.22);
+  }
+  .gateLeft,
+  .gateRight {
+    padding: 32px 24px;
+  }
+  .gateMain {
+    padding: 28px 0 48px;
+  }
+}

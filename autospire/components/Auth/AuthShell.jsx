@@ -17,7 +17,7 @@ export default function AuthShell({ title, subtitle, footer, children }) {
       <span className={`${styles.orb} ${styles.orbC}`} aria-hidden="true" />
 
       <div className={styles.top}>
-        <a href="/" aria-label="Autospire home"><Logo size={40} /></a>
+        <a href="/" aria-label="Karevo home"><Logo size={40} /></a>
         <a href="/" className={styles.back}>← Back to home</a>
       </div>
 

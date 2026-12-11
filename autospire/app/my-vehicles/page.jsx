@@ -1,7 +1,7 @@
 import DashboardLayout from "@/components/DashboardLayout/DashboardLayout";
 import MyVehicles from "@/components/MyVehicles/MyVehicles";
 
-export const metadata = { title: "My Vehicles — Autospire" };
+export const metadata = { title: "My Vehicles — Karevo" };
 
 export default function MyVehiclesPage() {
   return (

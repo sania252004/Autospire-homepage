@@ -2,7 +2,7 @@
 export const BRAND = "Karevo";           // name next to the logo
 export const PHONE = "+971 4 000 0000";     // phone number shown on the page
 export const TEL = "tel:+97140000000";      // same number, no spaces (used when someone taps to call)
-export const EMAIL = "hello@karevo.ae";
+export const EMAIL = "hello@karevo.ko";
 export const ADDRESS = "Dubai, United Arab Emirates";
 
 // opening hours shown in the Enquiry section
@@ -123,14 +123,38 @@ export const garages = [
     brands: ["Hyundai", "Kia", "Nissan", "Honda"], specialities: ["Budget servicing", "Brakes"],
     included: ["Oil & filter change", "Brake inspection"] },
 ];
-/* ---------- 5. REVIEWS (SAMPLES: replace with real customer reviews) ---------- */
+/* ---------- 5. REVIEWS ---------- */
 export const reviews = [
-  { name: "Ahmed K.",  text: "Karevo makes it so easy to compare garages and book car services. Highly recommended!" },
-  { name: "Fatima R.", text: "Got three quotes within an hour and saved nearly 30% on my brake job. The photo updates were a great touch." },
-  { name: "Rahul M.",  text: "Battery died at my office in Business Bay. A car technician arrived in 25 minutes. Brilliant service." },
-  { name: "Sarah L.",  text: "Clear fixed prices and no surprises at the end. I booked my annual service in under two minutes." },
-  { name: "Omar A.",   text: "The RTA pre-inspection saved me a failed test. They fixed everything and took the car through for me." },
-  { name: "Priya S.",  text: "I love having my whole service history in one place. Easy to compare garages and trust the reviews." },
+  {
+    name: "Ahmed K.",
+    car: "Toyota Land Cruiser · Major Service",
+    text: "Karevo makes it effortless to compare verified garages across Dubai and book with full transparency. I saw the exact fixed price upfront and confirmed my slot in minutes without a single phone call.",
+  },
+  {
+    name: "Fatima R.",
+    car: "Mercedes-Benz GLC · Brake Replacement",
+    text: "Received three itemized quotes from Al Quoz and Dubai Marina workshops within an hour and saved nearly 30% over the agency. The real-time photo updates during the job were brilliant.",
+  },
+  {
+    name: "Rahul M.",
+    car: "BMW 5 Series · Urgent Battery",
+    text: "Battery died at my office in Business Bay before a meeting. A verified technician arrived in 25 minutes, tested the alternator on the spot, and got me back on the road.",
+  },
+  {
+    name: "Sarah L.",
+    car: "Range Rover Evoque · Annual Service",
+    text: "Clear fixed prices and zero surprise add-ons at handover. I booked my annual service with pickup and drop-off from Jumeirah in under two minutes.",
+  },
+  {
+    name: "Omar A.",
+    car: "Nissan Patrol · RTA Pre-Inspection",
+    text: "The RTA pre-inspection saved me a failed renewal test. They spotted worn suspension bushes early, sent a clear breakdown, and took the car through passing for me.",
+  },
+  {
+    name: "Priya S.",
+    car: "Audi Q5 · AC & Diagnostics",
+    text: "Love having my entire service history, digital invoices, and warranty details in one dashboard. Comparing genuine reviews and turnaround times side by side removes all guesswork.",
+  },
 ];
 
 /* ---------- 6. HOW IT WORKS: the 4 steps ----------

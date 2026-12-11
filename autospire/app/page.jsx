@@ -8,44 +8,31 @@ import HowItWorks from "@/components/HowItWorks/HowItWorks";
 import Enquiry from "@/components/Enquiry/Enquiry";
 import Footer from "@/components/Footer/Footer";
 import ServiceModal from "@/components/ServiceModal/ServiceModal";
-import GarageModal from "@/components/GarageModal/GarageModal";
-import { services, garages, savedVehicles, vehicleLabel } from "@/lib/data";
+import { services, savedVehicles, vehicleLabel } from "@/lib/data";
 import { useRouter } from "next/navigation";
 import { saveQuoteDraft } from "@/lib/quoteDraft";
 
-// Smoothly scrolls to the section with this id.
 function scrollToSection(id) {
   setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 30);
 }
 
 export default function Page() {
-  /* ---------- choices shared by the Hero search and the Enquiry form ---------- */
   const router = useRouter();
   const [emirate, setEmirate] = useState("Dubai");
   const [service, setService] = useState("");
 
-  // the saved (primary) vehicle is pre-selected, so returning customers don't re-enter it
   const [vehicle, setVehicle] = useState(() => {
     const primary = savedVehicles.find((v) => v.primary) || savedVehicles[0];
     return primary ? vehicleLabel(primary) : "";
   });
 
-  // written description of the problem (Request Quotations tab)
   const [problem, setProblem] = useState("");
-
-  /* ---------- which Hero tab is open: "book" | "quote" | "garage" ---------- */
   const [tab, setTab] = useState("book");
 
-  /* ---------- pop-ups ---------- */
   const [openServiceId, setOpenServiceId] = useState(null);
-  const [openGarageId, setOpenGarageId] = useState(null);
   const openService = services.find((s) => s.id === openServiceId);
-  const openGarage = garages.find((g) => g.id === openGarageId);
 
-  /* ---------- message shown above the garages after a search ---------- */
-  const [garageNote, setGarageNote] = useState("");
-
-  /* ---------- car noise recording and video (Request Quotations tab only) ---------- */
+  const [garageNote] = useState("");
   const [issue, setIssue] = useState({ audio: null, video: null });
   const [photos, setPhotos] = useState([]);
 
@@ -53,17 +40,18 @@ export default function Page() {
     setTab(tabId);
     if (serviceTitle) setService(serviceTitle);
     setOpenServiceId(null);
-    setOpenGarageId(null);
-    scrollToSection("top");
+    scrollToSection("hero-box");
   }
 
-  // Runs when the Hero main button is clicked
+  function openGarageDetails(garageId) {
+    router.push(`/garage-details/${garageId}`);
+  }
+
   function handleSearch() {
     const params = new URLSearchParams({ emirate });
     if (vehicle) params.set("vehicle", vehicle);
     if (service) params.set("service", service);
 
-    // Request Quotations tab: start the quotation journey
     if (tab === "quote") {
       if (problem) params.set("problem", problem);
       if (issue.audio) params.set("noise", "1");
@@ -73,13 +61,11 @@ export default function Page() {
       return;
     }
 
-    // Book a Service tab: start the booking journey
     if (tab === "book") {
       router.push(`/book?${params.toString()}`);
       return;
     }
 
-    // "garage" tab: open the Find a Garage page
     router.push(`/garages?${params.toString()}`);
   }
 
@@ -99,7 +85,7 @@ export default function Page() {
           onPhotosChange={setPhotos}
         />
         <Services open={setOpenServiceId} />
-        <Garages open={setOpenGarageId} note={garageNote} goTab={goToTab} />
+        <Garages open={openGarageDetails} note={garageNote} goTab={goToTab} />
         <HowItWorks />
         <Enquiry
           vehicle={vehicle} setVehicle={setVehicle}
@@ -111,7 +97,6 @@ export default function Page() {
       <Footer />
 
       {openService && <ServiceModal service={openService} onClose={() => setOpenServiceId(null)} goTab={goToTab} />}
-      {openGarage && <GarageModal garage={openGarage} onClose={() => setOpenGarageId(null)} goTab={goToTab} />}
     </>
   );
 }

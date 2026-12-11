@@ -8,12 +8,70 @@ import PhotoUpload from "./PhotoUpload";
 import { services, emirates, bookJourney, quoteJourney, garageJourney } from "@/lib/data";
 import styles from "./Hero.module.css";
 
-/* ---------- THE THREE MAIN ACTIONS ----------
-   tag         = small label on the card
-   desc        = one line under the title
-   explainer   = the sentence shown at the top of the white box
-   buttonText  = text on the teal button
-   steps       = the 4 steps shown at the bottom of the white box */
+/* ---------- FULL-COLOR UK UNION JACK FLAG BADGE ---------- */
+function UkFlag({ size = 32 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      className={styles.ukFlag}
+    >
+      <defs>
+        <clipPath id="ukFlagClip">
+          <rect x="1.5" y="5.5" width="29" height="21" rx="4" />
+        </clipPath>
+      </defs>
+
+      <g clipPath="url(#ukFlagClip)">
+        {/* Royal Blue Field */}
+        <rect x="1.5" y="5.5" width="29" height="21" fill="#012169" />
+
+        {/* White Diagonal Saltire */}
+        <path
+          d="M1.5 5.5 L30.5 26.5 M30.5 5.5 L1.5 26.5"
+          stroke="#FFFFFF"
+          strokeWidth="4.2"
+        />
+
+        {/* Red Diagonal Saltire */}
+        <path
+          d="M1.5 5.5 L30.5 26.5 M30.5 5.5 L1.5 26.5"
+          stroke="#C8102E"
+          strokeWidth="2.1"
+        />
+
+        {/* White Cross of St George */}
+        <path
+          d="M16 5.5 V26.5 M1.5 16 H30.5"
+          stroke="#FFFFFF"
+          strokeWidth="6.4"
+        />
+
+        {/* Red Cross of St George */}
+        <path
+          d="M16 5.5 V26.5 M1.5 16 H30.5"
+          stroke="#C8102E"
+          strokeWidth="3.8"
+        />
+      </g>
+
+      {/* Crisp rounded border */}
+      <rect
+        x="1.5"
+        y="5.5"
+        width="29"
+        height="21"
+        rx="4"
+        fill="none"
+        stroke="#FFFFFF44"
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
 const TABS = [
   {
     id: "book", icon: "calendar", label: "Book a Service",
@@ -38,25 +96,23 @@ const TABS = [
   },
 ];
 
-/* ---------- THE 5 TRUST POINTS UNDER THE SEARCH BOX ---------- */
 const TRUST_POINTS = [
+  { icon: "uk",          line1: "British Owned",   line2: "" },
   { icon: "rta",         line1: "Verified",       line2: "Garages" },
   { icon: "scale",       line1: "Compare",        line2: "Prices" },
   { icon: "diagnostics", line1: "Book Instantly", line2: "" },
   { icon: "headset",     line1: "24/7 Support",   line2: "" },
-  { icon: "check",       line1: "British Owned",   line2: "" },
 ];
 
-/* ---------- THE HERO ---------- */
 export default function Hero({
   tab, setTab,
   vehicle, setVehicle,
   service, setService,
   emirate, setEmirate,
-  problem, setProblem,   // the written description (Quotation tab)
-  onSearch,              // runs when the main button is clicked
-  onIssueChange,         // receives the recorded noise / uploaded video
-  onPhotosChange,        // receives the photos of the problem (Quotation tab)
+  problem, setProblem,
+  onSearch,
+  onIssueChange,
+  onPhotosChange,
 }) {
   const [error, setError] = useState("");
   const activeTab = TABS.find((t) => t.id === tab);
@@ -95,7 +151,12 @@ export default function Hero({
         <p className={styles.subtitle}>Compare garages, get competitive quotes<br />and book with confidence.</p>
 
         {/* THE THREE MAIN ACTIONS */}
-        <div className={styles.actionCards} role="tablist">
+        <div
+          id="hero-box"
+          className={styles.actionCards}
+          role="tablist"
+          style={{ scrollMarginTop: "92px" }}
+        >
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -114,11 +175,10 @@ export default function Hero({
           ))}
         </div>
 
-        {/* THE WHITE BOX (changes with the open action) */}
+        {/* THE WHITE BOX */}
         <div className={styles.searchBox}>
           <p className={styles.explainer}><Icon name="info" size={20} sw={1.8} /> {activeTab.explainer}</p>
 
-          {/* vehicle: saved vehicle pre-selected, or make / model / year */}
           <VehiclePicker onChange={setVehicle} />
 
           <div className={styles.fieldsRow}>
@@ -126,7 +186,6 @@ export default function Hero({
             <Dropdown icon="pin" placeholder="Select Location" value={emirate} onChange={setEmirate} options={emirates} format={(e) => `${e}, UAE`} />
           </div>
 
-          {/* QUOTATION ONLY: describe the problem + photos + record noise / upload video */}
           {tab === "quote" && (
             <>
               <textarea
@@ -148,7 +207,6 @@ export default function Hero({
             </button>
           </div>
 
-          {/* HOW THIS JOURNEY WORKS */}
           <ol className={styles.journey}>
             {activeTab.steps.map((text, i) => (
               <li key={text}><span className={styles.stepNum}>{i + 1}</span>{text}</li>
@@ -160,7 +218,11 @@ export default function Hero({
         <div className={styles.trustRow}>
           {TRUST_POINTS.map((point) => (
             <div key={point.line1} className={styles.trustPoint}>
-              <Icon name={point.icon} size={42} sw={1.4} />
+              {point.icon === "uk" ? (
+                <UkFlag size={32} />
+              ) : (
+                <Icon name={point.icon} size={32} sw={1.4} />
+              )}
               <span>
                 {point.line1}
                 {point.line2 && <><br />{point.line2}</>}

@@ -72,7 +72,7 @@ export default function RegisterForm() {
       setBusy(false);
       return;
     }
-    addNotification({ title: "Welcome to Autospire", text: "Add your vehicle to get service reminders and quick booking.", href: "/my-vehicles" });
+    addNotification({ title: "Welcome to Karevo", text: "Add your vehicle to get service reminders and quick booking.", href: "/my-vehicles" });
     router.push(next);
   }
 

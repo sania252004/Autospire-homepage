@@ -1,32 +1,34 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon/Icon";
+import LoginModal from "@/components/LoginModal/LoginModal";
 import { garages, emirates, services, savedVehicles, vehicleLabel, carModels, carMakes, carYears } from "@/lib/data";
 import { priceFor, hasFixedPrice, COLLECTION_FEE, VAT, TIMES, garagePhone } from "@/lib/bookData";
 import { money } from "@/lib/quotesData";
 import { addBooking, newBookingId } from "@/lib/bookingStore";
+import { useAuth } from "@/lib/authStore";
 import styles from "./BookService.module.css";
 import { addNotification } from "@/lib/notificationStore";
 
 const STEPS = ["Service", "Garage", "Time slot", "Confirm"];
 const STAGE_INDEX = { details: 0, garage: 1, slot: 2, review: 3, done: 3 };
 
-/* "2023 Mercedes-Benz GLC" -> "Mercedes-Benz" */
 const makeOf = (vehicle) => carMakes.find((m) => vehicle.includes(m)) || "";
 
 export default function BookService() {
+  const router = useRouter();
   const params = useSearchParams();
+  const { user } = useAuth();
   const primary = savedVehicles.find((v) => v.primary) || savedVehicles[0];
   const saved = savedVehicles.map(vehicleLabel);
 
-  /* values that may arrive from the homepage or a garage's Book button */
   const startVehicle = params.get("vehicle") || (primary ? vehicleLabel(primary) : "");
   const startService = params.get("service") || "";
   const startGarage = Number(params.get("garage")) || null;
 
   const [vehicle, setVehicle] = useState(startVehicle);
-  const [adding, setAdding] = useState(false);                 // "another vehicle" picker open
+  const [adding, setAdding] = useState(false);
   const [nv, setNv] = useState({ make: "", model: "", year: "" });
   const [service, setService] = useState(startService);
   const [emirate, setEmirate] = useState(params.get("emirate") || "Dubai");
@@ -37,8 +39,8 @@ export default function BookService() {
   const [collection, setCollection] = useState(false);
   const [error, setError] = useState("");
   const [bookingId, setBookingId] = useState("");
+  const [loginOpen, setLoginOpen] = useState(false);
 
-  /* skip ahead when the homepage already sent the vehicle and service */
   const [stage, setStage] = useState(() => {
     if (startVehicle && hasFixedPrice(startService)) {
       const pre = garages.find((g) => g.id === startGarage && g.offers.includes(startService));
@@ -47,7 +49,6 @@ export default function BookService() {
     return "details";
   });
 
-  /* the next 7 days (made after the page loads so the date is the customer's own) */
   useEffect(() => {
     const now = new Date();
     const list = [];
@@ -64,27 +65,26 @@ export default function BookService() {
   }, []);
 
   const garage = garages.find((g) => g.id === garageId);
+  const lockedGarage = startGarage ? garages.find((g) => g.id === startGarage) : null;
   const quoteOnly = service && !hasFixedPrice(service);
 
-  /* garages that offer this service: same emirate first, then nearest */
-  const list = garages
-    .filter((g) => g.offers.includes(service))
-    .sort((a, b) => (b.emirate === emirate) - (a.emirate === emirate) || a.distanceKm - b.distanceKm);
+  const list = lockedGarage
+    ? [lockedGarage]
+    : garages
+        .filter((g) => g.offers.includes(service))
+        .sort((a, b) => (b.emirate === emirate) - (a.emirate === emirate) || a.distanceKm - b.distanceKm);
 
-  /* price breakdown */
   const base = garage && hasFixedPrice(service) ? priceFor(garage, service) : 0;
   const fee = garage && collection && garage.collection ? COLLECTION_FEE : 0;
   const subtotal = base + fee;
   const vat = Math.round(subtotal * VAT);
   const total = subtotal + vat;
 
-  /* a slot is unavailable if it already passed today, or the garage is already booked (sample rule) */
   function slotOff(d, t, index) {
     if (d.today && t.hour <= new Date().getHours() + 1) return true;
     return (garage.id + d.i * 3 + index) % 4 === 0;
   }
 
-  /* ---------- actions ---------- */
   function pickVehicle(value) {
     setError("");
     if (value === "__new") { setAdding(true); setVehicle(""); return; }
@@ -103,6 +103,11 @@ export default function BookService() {
     if (!vehicle) return setError("Please select your vehicle (make, model and year).");
     if (!service) return setError("Please select a service.");
     setError("");
+    if (lockedGarage) {
+      setGarageId(lockedGarage.id);
+      setStage("slot");
+      return;
+    }
     const pre = garages.find((g) => g.id === garageId && g.offers.includes(service));
     setStage(pre ? "slot" : "garage");
   }
@@ -123,6 +128,11 @@ export default function BookService() {
   }
 
   function confirm() {
+    if (!user) {
+      setError("Please log in or create an account first to complete your booking.");
+      setLoginOpen(true);
+      return;
+    }
     const id = newBookingId();
     addBooking({
       id, type: "book", service, vehicle,
@@ -138,14 +148,29 @@ export default function BookService() {
 
   function restart() {
     setService("");
-    setGarageId(null);
+    if (!lockedGarage) setGarageId(null);
     setDay(null);
     setTime("");
     setCollection(false);
     setStage("details");
   }
 
-  const quoteLink = `/my-quotes?${new URLSearchParams({ vehicle, service, emirate }).toString()}`;
+  const availableServices = lockedGarage
+    ? services.filter((s) => lockedGarage.offers.includes(s.title))
+    : services;
+
+  const quoteLink = `/my-quotes?${new URLSearchParams({
+    ...(lockedGarage ? { garage: String(lockedGarage.id) } : {}),
+    vehicle,
+    service,
+    emirate,
+  }).toString()}`;
+
+  const registerHref =
+    typeof window !== "undefined"
+      ? `/register?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`
+      : "/register";
+
   const vehicleOptions = vehicle && !saved.includes(vehicle) && !adding ? [...saved, vehicle] : saved;
   const stageIndex = STAGE_INDEX[stage];
 
@@ -153,12 +178,14 @@ export default function BookService() {
     <>
       <section className={styles.banner}>
         <h1>Book a Service</h1>
-        <p>Fixed prices, no surprises. Pick a garage and a time and you're booked.</p>
+        <p>
+          {lockedGarage
+            ? `Booking directly with ${lockedGarage.name}. Pick your service and time slot.`
+            : "Fixed prices, no surprises. Pick a garage and a time and you're booked."}
+        </p>
       </section>
 
       <div className={styles.page}>
-
-        {/* PROGRESS */}
         <ol className={styles.progress}>
           {STEPS.map((label, i) => (
             <li key={label} className={i <= stageIndex ? styles.progressDone : ""}><span>{i + 1}</span>{label}</li>
@@ -182,13 +209,13 @@ export default function BookService() {
               <label className={styles.field}>Service
                 <select value={service} onChange={(e) => { setService(e.target.value); setError(""); }}>
                   <option value="">Select service</option>
-                  {services.map((s) => (
+                  {availableServices.map((s) => (
                     <option key={s.id} value={s.title}>{s.title}{hasFixedPrice(s.title) ? "" : " (by quotation)"}</option>
                   ))}
                 </select>
               </label>
               <label className={styles.field}>Location
-                <select value={emirate} onChange={(e) => setEmirate(e.target.value)}>
+                <select value={emirate} onChange={(e) => setEmirate(e.target.value)} disabled={Boolean(lockedGarage)}>
                   {emirates.map((e) => <option key={e} value={e}>{e}, UAE</option>)}
                 </select>
               </label>
@@ -222,14 +249,18 @@ export default function BookService() {
                 <Icon name="scale" size={24} sw={1.6} />
                 <div>
                   <b>{service} is priced by quotation</b>
-                  <p>The cost depends on what the garage finds, so we can't show a fixed price. Request quotes and 3 garages will compete for the job.</p>
+                  <p>The cost depends on what the garage finds, so we can't show a fixed price. Request a quotation directly.</p>
                 </div>
-                <a href={quoteLink} className={styles.primaryBtn}>Request quotations</a>
+                <a href={quoteLink} className={styles.primaryBtn}>Request quotation</a>
               </div>
             )}
 
             {error && <p className={styles.error} role="alert">{error}</p>}
-            {!quoteOnly && <button className={styles.primaryBtn} onClick={toGarages}>See garages & fixed prices</button>}
+            {!quoteOnly && (
+              <button className={styles.primaryBtn} onClick={toGarages}>
+                {lockedGarage ? "Choose date & time" : "See garages & fixed prices"}
+              </button>
+            )}
           </section>
         )}
 
@@ -250,7 +281,13 @@ export default function BookService() {
               const make = makeOf(vehicle);
               const supports = make && g.brands.includes(make);
               return (
-                <article key={g.id} className={styles.garageCard}>
+                <article
+                  key={g.id}
+                  className={styles.garageCard}
+                  onClick={() => router.push(`/garage-details/${g.id}`)}
+                  style={{ cursor: "pointer" }}
+                  title={`View ${g.name} details`}
+                >
                   <div className={styles.gMain}>
                     <div className={styles.gName}>
                       <b>{g.name}</b>
@@ -267,17 +304,28 @@ export default function BookService() {
                       <span><Icon name="clock" size={16} sw={1.7} /> {g.completion}</span>
                       <span><Icon name="car" size={16} sw={1.7} /> {g.collection ? "Pickup & drop-off" : "Visit garage"}</span>
                     </div>
-                    {make && (
-                      <span className={supports ? styles.chipOk : styles.chipWarn}>
-                        {supports ? `Specialises in ${make}` : `${make} not in this garage's listed brands`}
+                    <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap", marginTop: "6px" }}>
+                      {make && (
+                        <span className={supports ? styles.chipOk : styles.chipWarn}>
+                          {supports ? `Specialises in ${make}` : `${make} not in this garage's listed brands`}
+                        </span>
+                      )}
+                      <span style={{ color: "#008C9E", fontSize: "0.84rem", fontWeight: 700, textDecoration: "underline" }}>
+                        View garage details →
                       </span>
-                    )}
+                    </div>
                   </div>
-                  <div className={styles.gPrice}>
+                  <div className={styles.gPrice} onClick={(e) => e.stopPropagation()}>
                     <small>Fixed price</small>
                     <b>{money(priceFor(g, service))}</b>
                     <small>+ 5% VAT</small>
-                    <button className={styles.primaryBtn} onClick={() => chooseGarage(g.id)}>Select garage</button>
+                    <button
+                      type="button"
+                      className={styles.primaryBtn}
+                      onClick={() => chooseGarage(g.id)}
+                    >
+                      Select garage
+                    </button>
                   </div>
                 </article>
               );
@@ -290,7 +338,9 @@ export default function BookService() {
           <section className={styles.card}>
             <div className={styles.cardHead}>
               <h3>Pick a time at {garage.name}</h3>
-              <button className={styles.linkBtn} onClick={() => setStage("garage")}>← Change garage</button>
+              <button className={styles.linkBtn} onClick={() => setStage(lockedGarage ? "details" : "garage")}>
+                {lockedGarage ? "← Change service" : "← Change garage"}
+              </button>
             </div>
 
             <h4 className={styles.label}>Date</h4>
@@ -355,8 +405,55 @@ export default function BookService() {
               <div className={styles.totalRow}><dt>Total</dt><dd>{money(total)}</dd></div>
             </dl>
 
-            <p className={styles.hint}>You can reschedule or cancel from My Bookings.</p>
-            <button className={styles.primaryBtn} onClick={confirm}>Confirm booking</button>
+            {!user ? (
+              <div
+                style={{
+                  marginTop: "16px",
+                  padding: "16px 18px",
+                  borderRadius: "14px",
+                  background: "#E8EDF2",
+                  border: "1.5px solid #00D8E8",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "14px",
+                  flexWrap: "wrap",
+                }}
+              >
+                <div>
+                  <b style={{ display: "block", color: "#061A3A", fontSize: "0.98rem" }}>
+                    Log in or create an account to confirm your booking
+                  </b>
+                  <small style={{ color: "#8796A8", fontSize: "0.85rem" }}>
+                    Your selected service, garage, and time slot are saved.
+                  </small>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <button
+                    type="button"
+                    className={styles.primaryBtn}
+                    onClick={() => setLoginOpen(true)}
+                  >
+                    Log in
+                  </button>
+                  <a
+                    href={registerHref}
+                    className={styles.outlineBtn}
+                    style={{ textDecoration: "none" }}
+                  >
+                    Sign up
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <>
+                {error && <p className={styles.error} role="alert">{error}</p>}
+                <p className={styles.hint}>You can reschedule or cancel from My Bookings.</p>
+                <button className={styles.primaryBtn} onClick={confirm}>
+                  Confirm booking
+                </button>
+              </>
+            )}
           </section>
         )}
 
@@ -378,8 +475,9 @@ export default function BookService() {
             </div>
           </section>
         )}
-
       </div>
+
+      <LoginModal open={loginOpen} onClose={() => { setLoginOpen(false); setError(""); }} />
     </>
   );
 }

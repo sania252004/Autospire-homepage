@@ -1,13 +1,31 @@
-/* ---------- 1. Dark blurred overlay behind the box ---------- */
-.overlay{position:fixed;inset:0;z-index:100;background:#020a18d9;backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;overflow-y:auto}
+/* ==========================================================
+   MODAL & DETAIL VIEW — KAREVO V1.0
+   ========================================================== */
 
-/* ---------- 2. The box (560px wide; "wide" is 760px) ---------- */
-.modal{position:relative;width:min(560px,100%);background:linear-gradient(160deg,#0d2a52,#0a1d3d);border:1px solid #14e8cf55;border-radius:20px;padding:34px;box-shadow:0 30px 80px #000a;max-height:92vh;overflow-y:auto}
+/* ---------- 1. Dark blurred overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:100;background:#031027D9;backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;overflow-y:auto}
+
+/* ---------- 2. The box ---------- */
+.modal{position:relative;width:min(560px,100%);background:linear-gradient(160deg,#061A3A,#031027);border:1px solid #00D8E855;border-radius:20px;padding:34px;box-shadow:0 30px 80px #031027cc;max-height:92vh;overflow-y:auto;color:#FFFFFF}
 .modal.wide{width:min(760px,100%);padding:0;overflow:hidden auto}
 
-/* ---------- 3. The round × button (top right) ---------- */
-.closeButton{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#06142bcc;color:var(--white);border:1px solid #ffffff44;z-index:2}
-.closeButton:hover{background:var(--teal);color:var(--navy)}
+/* ---------- 3. The round × button ---------- */
+.closeButton{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#031027CC;color:#FFFFFF;border:1px solid #8796A866;z-index:2}
+.closeButton:hover{background:#00D8E8;border-color:#00D8E8;color:#061A3A}
 
 /* ---------- 4. Phones ---------- */
 @media(max-width:640px){.modal{padding:26px 20px}}
+
+/* ---------- 5. Modal Content ---------- */
+.content{display:grid;gap:14px}
+.content h3{font-size:1.7rem;color:#FFFFFF}
+
+.iconBox{width:78px;height:78px;border-radius:20px;display:grid;place-items:center;color:#00D8E8;background:#00D8E818;border:1px solid #00D8E855}
+
+.description{color:#E8EDF2;line-height:1.65}
+
+.points{display:grid;gap:8px}
+.points li{display:flex;gap:10px;align-items:center;color:#FFFFFF;font-size:.95rem}
+.points svg{color:#00D8E8;flex:none}
+
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}

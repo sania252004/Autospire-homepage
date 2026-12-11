@@ -16,7 +16,6 @@ const STAGES = [
   { id: "booked", label: "Service Booked" },
 ];
 
-/* "47h 12m" or "9m 05s" */
 function countdown(ms) {
   if (ms <= 0) return "Expired";
   const s = Math.floor(ms / 1000);
@@ -27,8 +26,8 @@ function countdown(ms) {
 
 export default function MyQuotes() {
   const params = useSearchParams();
+  const singleGarageId = params.get("garage");
 
-  /* ---------- the request (filled in from the homepage, or sample defaults) ---------- */
   const primary = savedVehicles.find((v) => v.primary) || savedVehicles[0];
   const request = {
     vehicle:
@@ -41,11 +40,22 @@ export default function MyQuotes() {
     video: params.get("video") === "1",
   };
 
+  const activeSampleQuotes = singleGarageId
+    ? (() => {
+        const match = sampleQuotes.filter((q) => String(q.garageId) === String(singleGarageId));
+        if (match.length > 0) return match;
+        const g = garages.find((x) => String(x.id) === String(singleGarageId));
+        if (!g) return sampleQuotes;
+        return [{ ...sampleQuotes[0], garageId: g.id }];
+      })()
+    : sampleQuotes;
+
   const [stage, setStage] = useState("sent");
-  const [arrivedAt, setArrivedAt] = useState(null); // time the quotes arrived
-  const [now, setNow] = useState(Date.now()); // ticks every second for the countdowns
+  const [arrivedAt, setArrivedAt] = useState(null);
+  const [now, setNow] = useState(Date.now());
   const [toast, setToast] = useState("");
-  const [chosen, setChosen] = useState(null); // the quote the customer picked
+  const [selectedGarageId, setSelectedGarageId] = useState(null);
+  const [chosen, setChosen] = useState(null);
   const [slot, setSlot] = useState("");
   const [collection, setCollection] = useState(true);
   const [bookingId, setBookingId] = useState("");
@@ -56,14 +66,12 @@ export default function MyQuotes() {
     setPhotos(loadQuoteDraft().photos || []);
   }, []);
 
-  /* quotes arrive a few seconds after the request is sent (simulated) */
   useEffect(() => {
     if (stage !== "sent") return;
     const timer = setTimeout(receiveQuotes, 5000);
     return () => clearTimeout(timer);
   }, [stage]);
 
-  /* one clock for all countdowns */
   useEffect(() => {
     const tick = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(tick);
@@ -73,21 +81,27 @@ export default function MyQuotes() {
     setArrivedAt(Date.now());
     setNow(Date.now());
     setStage("compare");
-    setToast("3 new quotations received");
-    addNotification({ title: "3 new quotations received", text: `For your ${request.vehicle} (${request.service})`, href: "/my-quotes" });
+    const countLabel = activeSampleQuotes.length === 1
+      ? "1 new quotation received"
+      : `${activeSampleQuotes.length} new quotations received`;
+    setToast(countLabel);
+    addNotification({
+      title: countLabel,
+      text: `For your ${request.vehicle} (${request.service})`,
+      href: "/my-quotes",
+    });
     setTimeout(() => setToast(""), 4000);
   }
 
-  /* build the quotes with garage details */
-  const quotes = sampleQuotes.map((q) => ({
+  const quotes = activeSampleQuotes.map((q) => ({
     ...q,
     garage: garages.find((g) => g.id === q.garageId),
     price: priceOf(q),
     left: arrivedAt ? arrivedAt + q.validHours * 3600000 - now : 0,
   }));
-  const lowest = Math.min(...quotes.map((q) => q.price.total));
 
   function choose(quote) {
+    setSelectedGarageId(quote.garageId);
     setChosen(quote);
     setSlot(quote.garage.nextSlot);
     setStage("slot");
@@ -99,19 +113,23 @@ export default function MyQuotes() {
     setBookingId(id);
     addBooking({
       id,
-      type: "quote", 
+      type: "quote",
       service: request.service,
       vehicle: request.vehicle,
       garage: chosen.garage.name,
       garageId: chosen.garage.id,
       area: chosen.garage.area,
       date: slot,
-      price: money(chosen.price.total),
+      price: `Starting from ${money(chosen.price.total)}`,
       status: "confirmed",
       step: 1,
       phone: `+97140000${String(chosen.garage.id).padStart(3, "0")}`,
     });
-    addNotification({ title: "Booking confirmed", text: `${chosen.garage.name} · ${slot}`, href: "/my-bookings" });
+    addNotification({
+      title: "Booking confirmed",
+      text: `${chosen.garage.name} · ${slot}`,
+      href: "/my-bookings",
+    });
     setTrackStep(0);
     setStage("booked");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -128,9 +146,11 @@ export default function MyQuotes() {
   return (
     <>
       <section className={styles.banner}>
-        <h1>My Quotes</h1>
+        <h1>Quotes</h1>
         <p>
-          Compare competing quotations, choose your garage and track the job.
+          {singleGarageId
+            ? "Review your itemised quotation from your selected garage."
+            : "Compare competing quotations, choose your garage and track the job."}
         </p>
       </section>
 
@@ -141,7 +161,6 @@ export default function MyQuotes() {
           </div>
         )}
 
-        {/* PROGRESS BAR */}
         <ol className={styles.progress}>
           {STAGES.map((s, i) => (
             <li
@@ -154,11 +173,10 @@ export default function MyQuotes() {
           ))}
         </ol>
 
-        {/* THE REQUEST (always visible) */}
         <section className={styles.card}>
           <div className={styles.cardHead}>
             <h3>Your request</h3>
-            <a href="/#top" className={styles.link}>
+            <a href="/#hero-box" className={styles.link}>
               Change request
             </a>
           </div>
@@ -210,18 +228,22 @@ export default function MyQuotes() {
           )}
         </section>
 
-        {/* STAGE 1: REQUEST SENT TO 3 GARAGES */}
         {stage === "sent" && (
           <section className={styles.card}>
             <div className={styles.cardHead}>
-              <h3>Sending your request to suitable garages…</h3>
+              <h3>
+                {singleGarageId
+                  ? "Sending your request to your selected garage…"
+                  : "Sending your request to suitable garages…"}
+              </h3>
               <button className={styles.link} onClick={receiveQuotes}>
                 Skip wait (demo)
               </button>
             </div>
             <ul className={styles.sentList}>
-              {sampleQuotes.map((q) => {
+              {activeSampleQuotes.map((q) => {
                 const g = garages.find((x) => x.id === q.garageId);
+                if (!g) return null;
                 return (
                   <li key={g.id}>
                     <span className={styles.pulse} />
@@ -237,32 +259,37 @@ export default function MyQuotes() {
               })}
             </ul>
             <p className={styles.hint}>
-              You'll be notified as soon as the quotations arrive. Each one is
-              itemised: parts, labour, VAT and extra charges.
+              Labour and VAT costs are fixed. Parts prices start from the quoted estimate depending on final inspection.
             </p>
           </section>
         )}
 
-        {/* STAGE 2: COMPARE QUOTES */}
         {stage === "compare" && (
           <>
-            <h2 className={styles.title}>Quotation Comparison</h2>
+            <h2 className={styles.title}>
+              {singleGarageId ? "Garage Quotation" : "Quotation Comparison"}
+            </h2>
             <p className={styles.sub}>
-              quotes for your {request.vehicle} ({request.service})
+              Fixed labour &amp; VAT · Parts starting from estimate for your {request.vehicle} ({request.service})
             </p>
 
             <div className={styles.quoteGrid}>
               {quotes.map((q) => {
                 const expired = q.left <= 0;
+                const isSelected = selectedGarageId === q.garageId;
+                const isDimmed = selectedGarageId !== null && !isSelected;
+
                 return (
                   <article
                     key={q.garageId}
-                    className={`${styles.quote} ${q.price.total === lowest ? styles.best : ""} ${expired ? styles.expired : ""}`}
+                    onClick={() => !expired && setSelectedGarageId(q.garageId)}
+                    className={`${styles.quote} ${isSelected ? styles.best : ""} ${isDimmed ? styles.dimmed : ""} ${expired ? styles.expired : ""}`}
+                    style={{
+                      cursor: expired ? "default" : "pointer",
+                      transition: "opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+                      ...(isDimmed ? { opacity: 0.58 } : {}),
+                    }}
                   >
-                    {q.price.total === lowest && (
-                      <div className={styles.bestTag}>Best Value</div>
-                    )}
-
                     <div className={styles.quoteHead}>
                       <b>{q.garage.name}</b>
                       <span className={styles.stars}>
@@ -273,11 +300,11 @@ export default function MyQuotes() {
 
                     <dl className={styles.lines}>
                       <div>
-                        <dt>Parts</dt>
+                        <dt>Parts (from)</dt>
                         <dd>{money(q.parts)}</dd>
                       </div>
                       <div>
-                        <dt>Labour</dt>
+                        <dt>Labour (fixed)</dt>
                         <dd>{money(q.labour)}</dd>
                       </div>
                       {q.extras.map((e) => (
@@ -287,7 +314,7 @@ export default function MyQuotes() {
                         </div>
                       ))}
                       <div>
-                        <dt>VAT (5%)</dt>
+                        <dt>VAT (5% fixed)</dt>
                         <dd>{money(q.price.vat)}</dd>
                       </div>
                     </dl>
@@ -318,14 +345,22 @@ export default function MyQuotes() {
                     </div>
 
                     <div className={styles.total}>
-                      <span>Total</span>
+                      <span>
+                        Starting from
+                        <small style={{ display: "block", fontSize: "0.72rem", fontWeight: 500, color: "#8796A8" }}>
+                          Fixed labour &amp; VAT · parts variable
+                        </small>
+                      </span>
                       <b>{money(q.price.total)}</b>
                     </div>
 
                     <button
                       className={styles.chooseBtn}
                       disabled={expired}
-                      onClick={() => choose(q)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        choose(q);
+                      }}
                     >
                       Choose this garage
                     </button>
@@ -336,7 +371,6 @@ export default function MyQuotes() {
           </>
         )}
 
-        {/* STAGE 3: CHOOSE A SLOT */}
         {stage === "slot" && chosen && (
           <section className={styles.card}>
             <div className={styles.cardHead}>
@@ -376,7 +410,7 @@ export default function MyQuotes() {
 
             <div className={styles.summary}>
               <div>
-                <span>Quotation total (incl. 5% VAT)</span>
+                <span>Starting from (fixed labour &amp; 5% VAT)</span>
                 <b>{money(chosen.price.total)}</b>
               </div>
               <div>
@@ -395,7 +429,6 @@ export default function MyQuotes() {
           </section>
         )}
 
-        {/* STAGE 4: Service Booked */}
         {stage === "booked" && chosen && (
           <section className={styles.card}>
             <div className={styles.success}>
@@ -409,7 +442,9 @@ export default function MyQuotes() {
                     : ""}
                 </p>
               </div>
-              <b className={styles.successTotal}>{money(chosen.price.total)}</b>
+              <b className={styles.successTotal}>
+                Starting from {money(chosen.price.total)}
+              </b>
             </div>
 
             <h4 className={styles.label}>Job tracking</h4>

@@ -27,21 +27,21 @@
 }
 
 .Slider-module__3P10xq__arr {
-  background: var(--navy);
-  width: 44px;
-  height: 44px;
-  color: var(--teal);
-  border: 1.5px solid var(--teal);
+  color: #00d8e8;
+  background: #061a3a;
+  border: 1.5px solid #00d8e8;
   border-radius: 50%;
   flex: none;
   place-items: center;
+  width: 44px;
+  height: 44px;
   transition: all .2s;
   display: grid;
 }
 
 .Slider-module__3P10xq__arr:hover {
-  background: var(--teal);
-  color: var(--navy);
+  color: #061a3a;
+  background: #00d8e8;
 }
 
 .Slider-module__3P10xq__services .Slider-module__3P10xq__track, .Slider-module__3P10xq__garages .Slider-module__3P10xq__track {
@@ -95,15 +95,16 @@
 }
 
 .Slider-module__3P10xq__garages .Slider-module__3P10xq__arr {
-  color: var(--navy);
+  color: #061a3a;
   box-shadow: none;
   background: #fff;
-  border-color: #0a234233;
+  border-color: #8796a866;
 }
 
 .Slider-module__3P10xq__garages .Slider-module__3P10xq__arr:hover {
-  background: var(--navy);
-  color: var(--teal);
+  color: #00d8e8;
+  background: #061a3a;
+  border-color: #00d8e8;
 }
 
 .Slider-module__3P10xq__reviews {

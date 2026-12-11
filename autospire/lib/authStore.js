@@ -3,9 +3,9 @@
 // Replace the functions below with calls to a real backend later.
 import { useEffect, useState } from "react";
 
-const USERS_KEY = "autospire-users";
-const SESSION_KEY = "autospire-session";
-const AUTH_EVENT = "autospire-auth";   // tells the header / login pages that login changed
+const USERS_KEY = "Karevo-users";
+const SESSION_KEY = "Karevo-session";
+const AUTH_EVENT = "Karevo-auth";   // tells the header / login pages that login changed
 
 // true = logging in with a new number creates the account automatically (easy testing)
 // false = the number must be registered first

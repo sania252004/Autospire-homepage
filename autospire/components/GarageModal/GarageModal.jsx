@@ -34,7 +34,7 @@ export default function GarageModal({ garage, onClose, goTab }) {
           <div className={styles.fact}><Icon name="rta" size={20} sw={1.6} /><span><small>Warranty</small><b>{garage.warranty}</b></span></div>
           <div className={styles.fact}><Icon name="car" size={20} sw={1.6} /><span><small>Collection & delivery</small><b>{garage.collection ? "Available" : "Not available"}</b></span></div>
           <div className={styles.fact}><Icon name="clock" size={20} sw={1.6} /><span><small>Estimated completion</small><b>{garage.completion}</b></span></div>
-          <div className={styles.fact}><Icon name="check" size={20} sw={1.8} /><span><small>Completed through Autospire</small><b>{garage.jobs.toLocaleString()} jobs</b></span></div>
+          <div className={styles.fact}><Icon name="check" size={20} sw={1.8} /><span><small>Completed through Karevo</small><b>{garage.jobs.toLocaleString()} jobs</b></span></div>
         </div>
 
         {/* SPECIALITIES AND BRANDS */}

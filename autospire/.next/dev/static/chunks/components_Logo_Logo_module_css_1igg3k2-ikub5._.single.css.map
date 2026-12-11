@@ -2,5 +2,5 @@
   "version": 3,
   "sources": [],
   "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/components/Logo/Logo.module.css"],"sourcesContent":[".logo {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 16px;\r\n}\r\n\r\n.logo svg {\r\n  flex-shrink: 0;\r\n}\r\n\r\n.name {\r\n  font-size: 40px;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: -0.5px;\r\n  color: #ffffff;\r\n}"],"names":[],"mappings":"AAAA;;;;;;AAMA;;;;AAIA"}}]
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/components/Logo/Logo.module.css"],"sourcesContent":[".logo{display:inline-flex;align-items:center;gap:14px}\r\n.logo svg{flex-shrink:0}\r\n\r\n.name{font-size:1.7rem;font-weight:600;letter-spacing:.14em;line-height:1;color:#E8EDF2}\r\n.accent{color:#00D8E8}"],"names":[],"mappings":"AAAA;;;;;;AACA;;;;AAEA;;;;;;;;AACA"}}]
 }
