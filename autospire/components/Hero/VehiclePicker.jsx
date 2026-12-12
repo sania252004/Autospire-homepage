@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Icon from "@/components/Icon/Icon";
 import Dropdown from "@/components/Dropdown/Dropdown";
-import { carMakes, carModels, carYears } from "@/lib/data";
+import { carMakes, carModels, carYears, savedVehicles } from "@/lib/data";
 import { useAuth } from "@/lib/authStore";
 import styles from "./Hero.module.css";
 
@@ -22,6 +22,22 @@ function parseVehicle(text) {
 function formatVehicle(v) {
   if (!v || !v.year || !v.make || !v.model) return "";
   return `${v.year} ${v.make} ${v.model}`;
+}
+
+function normalizeVehicles(list) {
+  return (list || [])
+    .filter((v) => !v.archived)
+    .slice(0, MAX_VEHICLES)
+    .map((v, i) => ({
+      id: v.id || `v-${i}`,
+      year: String(v.year || ""),
+      make: v.make || "",
+      model: v.model || "",
+      reg:
+        v.reg ||
+        v.plate ||
+        `${v.plateEmirate || v.emirate || "Dubai"} • ${v.plateNumber || "Private"}`,
+    }));
 }
 
 export default function VehiclePicker({ value = "", onChange }) {
@@ -50,24 +66,20 @@ export default function VehiclePicker({ value = "", onChange }) {
       return;
     }
 
-    const storageKey = `karevo_saved_vehicles_${user.id || user.email || "user"}`;
+    const storageKey = `karevo_saved_vehicles_${user.id || user.email || user.phone || "user"}`;
     let initial = [];
     try {
       const raw = window.localStorage.getItem(storageKey);
       if (raw) {
         const list = JSON.parse(raw);
-        if (Array.isArray(list)) initial = list.slice(0, MAX_VEHICLES);
+        if (Array.isArray(list)) initial = normalizeVehicles(list);
       } else if (Array.isArray(user.vehicles) && user.vehicles.length > 0) {
-        initial = user.vehicles.slice(0, MAX_VEHICLES).map((v, i) => ({
-          id: v.id || `v-${i}`,
-          year: String(v.year || ""),
-          make: v.make || "",
-          model: v.model || "",
-          reg: v.reg || `${v.plateEmirate || "Dubai"} • ${v.plateNumber || "Private"}`,
-        }));
+        initial = normalizeVehicles(user.vehicles);
+      } else if (Array.isArray(savedVehicles) && savedVehicles.length > 0) {
+        initial = normalizeVehicles(savedVehicles);
       }
     } catch {
-      initial = [];
+      initial = normalizeVehicles(savedVehicles);
     }
 
     setSavedList(initial);
@@ -85,7 +97,7 @@ export default function VehiclePicker({ value = "", onChange }) {
     const capped = nextList.slice(0, MAX_VEHICLES);
     setSavedList(capped);
     if (!user) return;
-    const storageKey = `karevo_saved_vehicles_${user.id || user.email || "user"}`;
+    const storageKey = `karevo_saved_vehicles_${user.id || user.email || user.phone || "user"}`;
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(capped));
     } catch {}
