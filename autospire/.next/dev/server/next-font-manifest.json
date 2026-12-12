@@ -1,9 +1,21 @@
 {
   "app": {
-    "[project]/app/book/page": [
+    "[project]/app/account/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
-    "[project]/app/garage-details/[id]/page": [
+    "[project]/app/help/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/my-bookings/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/my-garage/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/my-vehicles/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/notifications/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
     "[project]/app/page": [
