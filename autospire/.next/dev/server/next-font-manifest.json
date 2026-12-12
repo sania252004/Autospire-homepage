@@ -3,6 +3,18 @@
     "[project]/app/account/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
+    "[project]/app/blog/[slug]/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/blog/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/book/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/garage-details/[id]/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
     "[project]/app/help/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
@@ -12,6 +24,9 @@
     "[project]/app/my-garage/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
+    "[project]/app/my-quotes/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
     "[project]/app/my-vehicles/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
@@ -19,6 +34,9 @@
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ],
     "[project]/app/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ],
+    "[project]/app/payment/page": [
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
     ]
   },

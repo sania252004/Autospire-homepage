@@ -89,7 +89,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
           </button>
 
           {/* BLOG */}
-          <a href="" target="_blank" rel="noopener noreferrer">
+          <a href="/blog" target="_blank" rel="noopener noreferrer">
             Blog
           </a>
 
@@ -210,9 +210,8 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
           >
             Compare Quotes
           </button>
-
+          <a href="/blog" onClick={closeMobileMenu}>Blog</a>
           <a href={`${home}#enquiry`} onClick={closeMobileMenu}>Support</a>
-
           {user ? (
             <>
               <a href="/account" onClick={closeMobileMenu} className="btn">My Account</a>

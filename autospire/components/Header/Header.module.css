@@ -7,12 +7,18 @@
 /* ---------- 1. The bar (sticks to the top while scrolling) ---------- */
 .header{position:sticky;top:0;z-index:60;background:#061A3AEE;backdrop-filter:blur(12px);border-bottom:1px solid #00D8E81F}
 
-/* three columns: logo | menu (centred on the page) | account area */
+/* three columns: logo | menu (centred, nudged slightly left) | account area */
 .bar.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;height:84px;max-width:none;padding:0 clamp(16px,3.3vw,48px)}
-.bar.bar>:first-child{grid-column:1;justify-self:start}
+.bar.bar>:first-child{
+  grid-column:1;
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  transform:translateY(2px);
+}
 
 /* ---------- 2. Desktop menu ---------- */
-.nav{grid-column:2;justify-self:center;display:flex;gap:30px;align-items:center;font-weight:600;font-size:.95rem}
+.nav{grid-column:2;justify-self:center;transform:translateX(-24px);display:flex;gap:30px;align-items:center;font-weight:600;font-size:.95rem}
 .nav>button,.dropdown>a{display:inline-flex;gap:5px;align-items:center;padding:30px 0;font-weight:600}
 .nav>a:hover,.nav>button:hover,.dropdown:hover>a{color:var(--teal)}
 

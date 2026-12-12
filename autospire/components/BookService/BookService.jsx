@@ -6,10 +6,9 @@ import LoginModal from "@/components/LoginModal/LoginModal";
 import { garages, emirates, services, savedVehicles, vehicleLabel, carModels, carMakes, carYears } from "@/lib/data";
 import { priceFor, hasFixedPrice, COLLECTION_FEE, VAT, TIMES, garagePhone } from "@/lib/bookData";
 import { money } from "@/lib/quotesData";
-import { addBooking, newBookingId } from "@/lib/bookingStore";
+import { newBookingId } from "@/lib/bookingStore";
 import { useAuth } from "@/lib/authStore";
 import styles from "./BookService.module.css";
-import { addNotification } from "@/lib/notificationStore";
 
 const STEPS = ["Service", "Garage", "Time slot", "Confirm"];
 const STAGE_INDEX = { details: 0, garage: 1, slot: 2, review: 3, done: 3 };
@@ -37,8 +36,20 @@ export default function BookService() {
   const [day, setDay] = useState(null);
   const [time, setTime] = useState("");
   const [collection, setCollection] = useState(false);
+
+  // Full pickup & delivery address state
+  const [address, setAddress] = useState({
+    emirate: params.get("emirate") || "Dubai",
+    area: "",
+    street: "",
+    building: "",
+    flat: "",
+    landmark: "",
+    phone: "",
+    notes: "",
+  });
+
   const [error, setError] = useState("");
-  const [bookingId, setBookingId] = useState("");
   const [loginOpen, setLoginOpen] = useState(false);
 
   const [stage, setStage] = useState(() => {
@@ -48,6 +59,12 @@ export default function BookService() {
     }
     return "details";
   });
+
+  useEffect(() => {
+    if (user?.phone && !address.phone) {
+      setAddress((prev) => ({ ...prev, phone: user.phone }));
+    }
+  }, [user]);
 
   useEffect(() => {
     const now = new Date();
@@ -80,6 +97,19 @@ export default function BookService() {
   const vat = Math.round(subtotal * VAT);
   const total = subtotal + vat;
 
+  const formattedAddress = collection
+    ? [
+        address.flat && `Unit/Flat ${address.flat}`,
+        address.building,
+        address.street,
+        address.area,
+        address.emirate,
+        address.landmark && `(Near ${address.landmark})`,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : "";
+
   function slotOff(d, t, index) {
     if (d.today && t.hour <= new Date().getHours() + 1) return true;
     return (garage.id + d.i * 3 + index) % 4 === 0;
@@ -97,6 +127,11 @@ export default function BookService() {
     if (key === "make") next.model = "";
     setNv(next);
     setVehicle(next.make && next.model && next.year ? `${next.year} ${next.make} ${next.model}` : "");
+  }
+
+  function updateAddress(field, value) {
+    setError("");
+    setAddress((prev) => ({ ...prev, [field]: value }));
   }
 
   function toGarages() {
@@ -123,36 +158,54 @@ export default function BookService() {
 
   function toReview() {
     if (!day || !time) return setError("Please choose a date and a time.");
+    if (collection && garage?.collection) {
+      if (!address.area.trim() || !address.building.trim() || !address.street.trim()) {
+        return setError("Please enter your full pickup & delivery address (Area, Street, and Building/Villa).");
+      }
+      if (!address.phone.trim() || address.phone.replace(/\D/g, "").length < 9) {
+        return setError("Please enter a valid contact mobile number for vehicle pickup.");
+      }
+    }
     setError("");
     setStage("review");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function confirm() {
+  function proceedToPayment() {
     if (!user) {
       setError("Please log in or create an account first to complete your booking.");
       setLoginOpen(true);
       return;
     }
-    const id = newBookingId();
-    addBooking({
-      id, type: "book", service, vehicle,
-      garage: garage.name, garageId: garage.id, area: garage.area,
-      date: `${day.full}, ${time}`, price: money(total),
-      status: "confirmed", step: 1, phone: garagePhone(garage),
-    });
-    addNotification({ title: "Booking confirmed", text: `${service} at ${garage.name} · ${day.full}, ${time}`, href: "/my-bookings" });
-    setBookingId(id);
-    setStage("done");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
 
-  function restart() {
-    setService("");
-    if (!lockedGarage) setGarageId(null);
-    setDay(null);
-    setTime("");
-    setCollection(false);
-    setStage("details");
+    const pendingBooking = {
+      id: newBookingId(),
+      type: "book",
+      service,
+      vehicle,
+      garage: garage.name,
+      garageId: garage.id,
+      area: garage.area,
+      date: `${day.full}, ${time}`,
+      warranty: garage.warranty,
+      completion: garage.completion,
+      collection: fee > 0,
+      pickupAddress: formattedAddress,
+      pickupPhone: address.phone.trim(),
+      pickupNotes: address.notes.trim(),
+      baseAmount: base,
+      collectionFee: fee,
+      vatAmount: vat,
+      totalAmount: total,
+      price: money(total),
+      phone: garagePhone(garage),
+    };
+
+    try {
+      window.sessionStorage.setItem("karevo_pending_booking", JSON.stringify(pendingBooking));
+    } catch {}
+
+    router.push("/payment");
   }
 
   const availableServices = lockedGarage
@@ -215,7 +268,7 @@ export default function BookService() {
                 </select>
               </label>
               <label className={styles.field}>Location
-                <select value={emirate} onChange={(e) => setEmirate(e.target.value)} disabled={Boolean(lockedGarage)}>
+                <select value={emirate} onChange={(e) => { setEmirate(e.target.value); updateAddress("emirate", e.target.value); }} disabled={Boolean(lockedGarage)}>
                   {emirates.map((e) => <option key={e} value={e}>{e}, UAE</option>)}
                 </select>
               </label>
@@ -333,7 +386,7 @@ export default function BookService() {
           </>
         )}
 
-        {/* STEP 3: DATE AND TIME */}
+        {/* STEP 3: DATE, TIME & PICKUP ADDRESS */}
         {stage === "slot" && garage && (
           <section className={styles.card}>
             <div className={styles.cardHead}>
@@ -369,10 +422,121 @@ export default function BookService() {
             )}
 
             {garage.collection && (
-              <label className={styles.check}>
-                <input type="checkbox" checked={collection} onChange={(e) => setCollection(e.target.checked)} />
-                Collect and deliver my vehicle (+ {money(COLLECTION_FEE)})
-              </label>
+              <>
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={collection}
+                    onChange={(e) => {
+                      setCollection(e.target.checked);
+                      setError("");
+                    }}
+                  />
+                  Collect and deliver my vehicle (+ {money(COLLECTION_FEE)})
+                </label>
+
+                {collection && (
+                  <div
+                    style={{
+                      marginTop: "14px",
+                      marginBottom: "18px",
+                      padding: "20px",
+                      borderRadius: "16px",
+                      background: "#F4F7FA",
+                      border: "1.5px solid #00D8E866",
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px", color: "#061A3A" }}>
+                      <Icon name="pin" size={18} sw={2} />
+                      <b style={{ fontSize: "0.98rem" }}>Pickup &amp; Delivery Full Address</b>
+                    </div>
+
+                    <div className={styles.formGrid}>
+                      <label className={styles.field}>
+                        Emirate *
+                        <select
+                          value={address.emirate}
+                          onChange={(e) => updateAddress("emirate", e.target.value)}
+                        >
+                          {emirates.map((e) => (
+                            <option key={e} value={e}>{e}, UAE</option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className={styles.field}>
+                        Area / Community *
+                        <input
+                          type="text"
+                          placeholder="e.g. Dubai Marina, JLT, Al Barsha"
+                          value={address.area}
+                          onChange={(e) => updateAddress("area", e.target.value)}
+                        />
+                      </label>
+
+                      <label className={styles.field}>
+                        Street Name / Number *
+                        <input
+                          type="text"
+                          placeholder="e.g. Al Marsa Street, Street 4"
+                          value={address.street}
+                          onChange={(e) => updateAddress("street", e.target.value)}
+                        />
+                      </label>
+
+                      <label className={styles.field}>
+                        Building / Villa Name *
+                        <input
+                          type="text"
+                          placeholder="e.g. Marina Crown Tower / Villa 12"
+                          value={address.building}
+                          onChange={(e) => updateAddress("building", e.target.value)}
+                        />
+                      </label>
+
+                      <label className={styles.field}>
+                        Apartment / Office No.
+                        <input
+                          type="text"
+                          placeholder="e.g. Apt 1402"
+                          value={address.flat}
+                          onChange={(e) => updateAddress("flat", e.target.value)}
+                        />
+                      </label>
+
+                      <label className={styles.field}>
+                        Nearest Landmark
+                        <input
+                          type="text"
+                          placeholder="e.g. Opposite DMCC Metro Station"
+                          value={address.landmark}
+                          onChange={(e) => updateAddress("landmark", e.target.value)}
+                        />
+                      </label>
+
+                      <label className={styles.field}>
+                        Contact Mobile Number *
+                        <input
+                          type="tel"
+                          placeholder="e.g. 050 123 4567"
+                          value={address.phone}
+                          onChange={(e) => updateAddress("phone", e.target.value)}
+                        />
+                      </label>
+
+                      <label className={styles.field}>
+                        Driver / Parking Instructions
+                        <input
+                          type="text"
+                          placeholder="e.g. Parked in Basement B2, Slot 45"
+                          value={address.notes}
+                          onChange={(e) => updateAddress("notes", e.target.value)}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
 
             {error && <p className={styles.error} role="alert">{error}</p>}
@@ -395,12 +559,18 @@ export default function BookService() {
               <div><dt>Date and time</dt><dd>{day.full}, {time}</dd></div>
               <div><dt>Warranty</dt><dd>{garage.warranty}</dd></div>
               <div><dt>Estimated completion</dt><dd>{garage.completion}</dd></div>
-              <div><dt>Collection & delivery</dt><dd>{fee > 0 ? "Yes" : "No"}</dd></div>
+              <div><dt>Collection &amp; delivery</dt><dd>{fee > 0 ? "Yes" : "No"}</dd></div>
+              {fee > 0 && formattedAddress && (
+                <div><dt>Pickup &amp; delivery address</dt><dd>{formattedAddress}</dd></div>
+              )}
+              {fee > 0 && address.phone && (
+                <div><dt>Pickup contact</dt><dd>{address.phone}</dd></div>
+              )}
             </dl>
 
             <dl className={styles.breakdown}>
               <div><dt>{service} (fixed price)</dt><dd>{money(base)}</dd></div>
-              {fee > 0 && <div><dt>Pickup & delivery</dt><dd>{money(fee)}</dd></div>}
+              {fee > 0 && <div><dt>Pickup &amp; delivery</dt><dd>{money(fee)}</dd></div>}
               <div><dt>VAT (5%)</dt><dd>{money(vat)}</dd></div>
               <div className={styles.totalRow}><dt>Total</dt><dd>{money(total)}</dd></div>
             </dl>
@@ -448,31 +618,12 @@ export default function BookService() {
             ) : (
               <>
                 {error && <p className={styles.error} role="alert">{error}</p>}
-                <p className={styles.hint}>You can reschedule or cancel from My Bookings.</p>
-                <button className={styles.primaryBtn} onClick={confirm}>
+                <p className={styles.hint}>Proceed to choose Card, UPI, or Pay at Garage.</p>
+                <button className={styles.primaryBtn} onClick={proceedToPayment}>
                   Confirm booking
                 </button>
               </>
             )}
-          </section>
-        )}
-
-        {/* DONE */}
-        {stage === "done" && garage && (
-          <section className={styles.card}>
-            <div className={styles.success}>
-              <Icon name="check" size={30} sw={2.6} />
-              <div>
-                <h3>Booking confirmed</h3>
-                <p>{bookingId} · {service} · {garage.name} · {day.full}, {time}</p>
-              </div>
-              <b className={styles.successTotal}>{money(total)}</b>
-            </div>
-            <p className={styles.hint}>Your {vehicle} is booked. Follow its status, reschedule or contact the garage from My Bookings.</p>
-            <div className={styles.actions}>
-              <a href="/my-bookings" className={styles.primaryBtn}>View in My Bookings</a>
-              <button className={styles.outlineBtn} onClick={restart}>Book another service</button>
-            </div>
           </section>
         )}
       </div>
