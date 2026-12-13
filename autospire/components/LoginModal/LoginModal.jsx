@@ -1,36 +1,55 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { loginUser } from "@/lib/authStore";
 import styles from "./LoginModal.module.css";
 
-const DEMO_CODE = "1234"; // TODO: remove when real SMS is connected
+const DEMO_CODE = "123456"; // TODO: remove when real SMS is connected
 
-export default function LoginModal({ open, onClose }) {
-  const [step, setStep] = useState("phone"); // "phone" = step 1, "code" = step 2
+export default function LoginModal({
+  open,
+  onClose,
+  onSuccess,
+  redirectTo,
+  savedContext = null,
+}) {
+  const [mounted, setMounted] = useState(false);
+  const [step, setStep] = useState("phone"); // "phone" | "code"
   const [mobile, setMobile] = useState("");
   const [keepLoggedIn, setKeepLoggedIn] = useState(true);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [notRegistered, setNotRegistered] = useState(false);
 
-  if (!open) return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      setStep("phone");
+      setCode("");
+      setError("");
+      setNotRegistered(false);
+    }
+  }, [open]);
+
+  if (!mounted || !open) return null;
 
   function close() {
     setStep("phone");
     setCode("");
     setError("");
     setNotRegistered(false);
-    onClose();
+    onClose?.();
   }
 
-  // Build /register URL carrying the current page path + query so user returns here after signing up
-  const registerHref =
-    typeof window !== "undefined"
-      ? `/register?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`
-      : "/register";
+  const targetPath =
+    redirectTo ||
+    (typeof window !== "undefined" ? window.location.pathname + window.location.search : "/");
 
-  // STEP 1: user clicks "Send OTP"
+  const registerHref = `/register?redirect=${encodeURIComponent(targetPath)}`;
+
   function sendOtp(event) {
     event.preventDefault();
     if (mobile.replace(/\D/g, "").length < 9) {
@@ -41,10 +60,9 @@ export default function LoginModal({ open, onClose }) {
     setStep("code");
   }
 
-  // STEP 2: user clicks "Verify"
   async function verify(event) {
     event.preventDefault();
-    if (code.length < 4) return setError("Please enter the 4-digit code.");
+    if (code.length < 6) return setError("Please enter the 6-digit code.");
     if (code !== DEMO_CODE) return setError("That code is not correct. Please try again.");
 
     const result = await loginUser({ phone: mobile, remember: keepLoggedIn });
@@ -53,19 +71,24 @@ export default function LoginModal({ open, onClose }) {
       return setError(result.error || "No Karevo account found for this number.");
     }
 
+    const callback = onSuccess;
     close();
+    callback?.();
   }
 
   return createPortal(
     <div className={styles.overlay} onClick={close}>
-      <div className={styles.box} onClick={(event) => event.stopPropagation()}>
+      <div
+        className={styles.box}
+        onClick={(event) => event.stopPropagation()}
+      >
         <button type="button" className={styles.close} onClick={close} aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
           </svg>
         </button>
 
-        {/* ---------- STEP 1: mobile number ---------- */}
+        {/* ---------- STEP 1: MOBILE NUMBER ---------- */}
         {step === "phone" && (
           <>
             <h2>Welcome back</h2>
@@ -105,7 +128,7 @@ export default function LoginModal({ open, onClose }) {
           </>
         )}
 
-        {/* ---------- STEP 2: enter the 4-digit code ---------- */}
+        {/* ---------- STEP 2: ENTER 6-DIGIT CODE ---------- */}
         {step === "code" && (
           <>
             <h2>Enter your code</h2>
@@ -134,18 +157,18 @@ export default function LoginModal({ open, onClose }) {
                 </div>
               )}
 
-              <label>Enter the 4-digit code</label>
+              <label>Enter the 6-digit code</label>
               <input
                 className={styles.codeInput}
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
-                maxLength={4}
-                placeholder="••••"
+                maxLength={6}
+                placeholder="••••••"
                 autoFocus
                 value={code}
                 onChange={(event) => {
-                  setCode(event.target.value.replace(/\D/g, "").slice(0, 4));
+                  setCode(event.target.value.replace(/\D/g, "").slice(0, 6));
                   setError("");
                   setNotRegistered(false);
                 }}

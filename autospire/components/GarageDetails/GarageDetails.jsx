@@ -14,6 +14,8 @@ export default function GarageDetails({ garageId }) {
   const { user } = useAuth();
   const [emirate, setEmirate] = useState("Dubai");
   const [loginOpen, setLoginOpen] = useState(false);
+  const [pendingRedirect, setPendingRedirect] = useState("");
+  const [quoteContext, setQuoteContext] = useState(null);
 
   // Always start at the top of the page when opening a garage's details
   useEffect(() => {
@@ -37,20 +39,35 @@ export default function GarageDetails({ garageId }) {
 
   const primary = savedVehicles.find((v) => v.primary) || savedVehicles[0];
 
+  function buildTarget(basePath) {
+    const q = new URLSearchParams({ garage: String(garage.id), emirate });
+    if (primary) q.set("vehicle", vehicleLabel(primary));
+    return `${basePath}?${q.toString()}`;
+  }
+
   function handleBookNow() {
+    const target = buildTarget("/book");
     if (!user) {
+      setQuoteContext(null);
+      setPendingRedirect(target);
       setLoginOpen(true);
       return;
     }
-    const q = new URLSearchParams({ garage: String(garage.id), emirate });
-    if (primary) q.set("vehicle", vehicleLabel(primary));
-    router.push(`/book?${q.toString()}`);
+    router.push(target);
   }
 
   function handleRequestQuote() {
-    const q = new URLSearchParams({ garage: String(garage.id), emirate });
-    if (primary) q.set("vehicle", vehicleLabel(primary));
-    router.push(`/my-quotes?${q.toString()}`);
+    const target = buildTarget("/my-quotes");
+    if (!user) {
+      setQuoteContext({
+        vehicle: primary ? vehicleLabel(primary) : "",
+        garageName: garage.name,
+      });
+      setPendingRedirect(target);
+      setLoginOpen(true);
+      return;
+    }
+    router.push(target);
   }
 
   return (
@@ -219,7 +236,18 @@ export default function GarageDetails({ garageId }) {
 
       <Footer />
 
-      <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
+      <LoginModal
+        open={loginOpen}
+        onClose={() => {
+          setLoginOpen(false);
+          setQuoteContext(null);
+        }}
+        savedContext={quoteContext}
+        redirectTo={pendingRedirect}
+        onSuccess={() => {
+          if (pendingRedirect) router.push(pendingRedirect);
+        }}
+      />
     </>
   );
 }

@@ -16,12 +16,12 @@ export const sidebarLinks = [
   { label: "My Vehicles",        icon: "car",      href: "/my-vehicles" },
   { label: "My Bookings",        icon: "calendar", href: "/my-bookings" },
   { label: "My Garages",          icon: "garage",   href: "/my-garage" },
+  { label: "My Addresses",       icon: "pin", href: "/my-addresses" },
   { label: "Quotes",          icon: "document", href: "/my-quotes" },
   { label: "Notifications",      icon: "bell",     href: "/notifications" },
   { label: "Profile & Settings", icon: "user",     href: "/account" },
   { label: "Help & Support",     icon: "headset",  href: "/help" },
 ];
-
 export const premiumBox = {
   title: "Go Premium",
   text: "Get exclusive benefits and priority support.",

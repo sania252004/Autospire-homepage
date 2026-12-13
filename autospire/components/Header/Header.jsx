@@ -167,6 +167,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
                 <a href="/account" onClick={closeAccount}>My Account</a>
                 <a href="/my-vehicles" onClick={closeAccount}>My Vehicles</a>
                 <a href="/my-bookings" onClick={closeAccount}>My Bookings</a>
+                <a href="/my-addresses" onClick={closeAccount}>My Addresses</a>
 
                 <button
                   type="button"
@@ -217,6 +218,7 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
               <a href="/account" onClick={closeMobileMenu} className="btn">My Account</a>
               <a href="/my-vehicles" onClick={closeMobileMenu}>My Vehicles</a>
               <a href="/my-bookings" onClick={closeMobileMenu}>My Bookings</a>
+              <a href="/my-addresses" onClick={closeMobileMenu}>My Addresses</a>
 
               <button
                 type="button"

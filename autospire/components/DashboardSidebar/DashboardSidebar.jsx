@@ -13,7 +13,6 @@ export default function DashboardSidebar({ activePage }) {
 
   return (
     <aside className={styles.sidebar}>
-
       {/* THE MENU ITEMS */}
       <nav className={styles.menu}>
         {sidebarLinks.map((link) => {
@@ -24,9 +23,15 @@ export default function DashboardSidebar({ activePage }) {
               activePage === "My Garages" ||
               pathname === "/my-garage" ||
               pathname?.startsWith("/my-garages"));
+          const isAddressMatch =
+            link.label === "My Addresses" &&
+            (activePage === "My Addresses" ||
+              activePage === "my-addresses" ||
+              pathname === "/my-addresses");
           const isActive =
             link.label === activePage ||
             isGarageMatch ||
+            isAddressMatch ||
             (!activePage && pathname === link.href);
 
           return (
@@ -50,7 +55,6 @@ export default function DashboardSidebar({ activePage }) {
         <p>{premiumBox.text}</p>
         <button className={styles.premiumButton}>{premiumBox.button}</button>
       </div>
-
     </aside>
   );
 }

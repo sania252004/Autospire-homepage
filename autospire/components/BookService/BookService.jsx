@@ -8,6 +8,7 @@ import { priceFor, hasFixedPrice, COLLECTION_FEE, VAT, TIMES, garagePhone } from
 import { money } from "@/lib/quotesData";
 import { newBookingId } from "@/lib/bookingStore";
 import { useAuth } from "@/lib/authStore";
+import { getSavedAddresses, saveAddresses } from "@/lib/addressStore";
 import styles from "./BookService.module.css";
 
 const STEPS = ["Service", "Garage", "Time slot", "Confirm"];
@@ -37,6 +38,11 @@ export default function BookService() {
   const [time, setTime] = useState("");
   const [collection, setCollection] = useState(false);
 
+  // Saved addresses integration
+  const [savedAddresses, setSavedAddresses] = useState([]);
+  const [selectedAddressId, setSelectedAddressId] = useState("custom");
+  const [saveForFuture, setSaveForFuture] = useState(false);
+
   // Full pickup & delivery address state
   const [address, setAddress] = useState({
     emirate: params.get("emirate") || "Dubai",
@@ -60,10 +66,37 @@ export default function BookService() {
     return "details";
   });
 
+  function applySavedAddress(addr) {
+    if (!addr) return;
+    setSelectedAddressId(addr.id);
+    setAddress({
+      emirate: addr.emirate || emirate || "Dubai",
+      area: addr.area || "",
+      street: addr.street || "",
+      building: addr.building || "",
+      flat: addr.flat || "",
+      landmark: addr.landmark || "",
+      phone: addr.phone || user?.phone || "",
+      notes: addr.notes || "",
+    });
+  }
+
+  // Load saved addresses and pre-fill default address automatically
   useEffect(() => {
-    if (user?.phone && !address.phone) {
-      setAddress((prev) => ({ ...prev, phone: user.phone }));
+    if (!user) return;
+    const list = getSavedAddresses(user);
+    setSavedAddresses(list);
+
+    if (list.length > 0) {
+      const defaultAddr = list.find((a) => a.isDefault) || list[0];
+      applySavedAddress(defaultAddr);
+    } else {
+      setSelectedAddressId("custom");
+      if (user.phone) {
+        setAddress((prev) => ({ ...prev, phone: prev.phone || user.phone }));
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   useEffect(() => {
@@ -164,6 +197,24 @@ export default function BookService() {
       }
       if (!address.phone.trim() || address.phone.replace(/\D/g, "").length < 9) {
         return setError("Please enter a valid contact mobile number for vehicle pickup.");
+      }
+
+      // Save newly entered address if user checked the save-for-future option
+      if (user && selectedAddressId === "custom" && saveForFuture) {
+        const newAddr = {
+          ...address,
+          id: `addr-${Date.now()}`,
+          label: savedAddresses.length === 0 ? "Home" : "Other",
+          pinnedAddress: [address.building, address.street, address.area, address.emirate, "UAE"]
+            .filter(Boolean)
+            .join(", "),
+          isDefault: savedAddresses.length === 0,
+        };
+        const updatedList = [...savedAddresses, newAddr];
+        setSavedAddresses(updatedList);
+        saveAddresses(user, updatedList);
+        setSelectedAddressId(newAddr.id);
+        setSaveForFuture(false);
       }
     }
     setError("");
@@ -268,7 +319,7 @@ export default function BookService() {
                 </select>
               </label>
               <label className={styles.field}>Location
-                <select value={emirate} onChange={(e) => { setEmirate(e.target.value); updateAddress("emirate", e.target.value); }} disabled={Boolean(lockedGarage)}>
+                <select value={emirate} onChange={(e) => { setEmirate(e.target.value); if (savedAddresses.length === 0) updateAddress("emirate", e.target.value); }} disabled={Boolean(lockedGarage)}>
                   {emirates.map((e) => <option key={e} value={e}>{e}, UAE</option>)}
                 </select>
               </label>
@@ -428,8 +479,13 @@ export default function BookService() {
                     type="checkbox"
                     checked={collection}
                     onChange={(e) => {
-                      setCollection(e.target.checked);
+                      const checked = e.target.checked;
+                      setCollection(checked);
                       setError("");
+                      if (checked && savedAddresses.length > 0 && selectedAddressId === "custom" && !address.area) {
+                        const def = savedAddresses.find((a) => a.isDefault) || savedAddresses[0];
+                        applySavedAddress(def);
+                      }
                     }}
                   />
                   Collect and deliver my vehicle (+ {money(COLLECTION_FEE)})
@@ -446,10 +502,118 @@ export default function BookService() {
                       border: "1.5px solid #00D8E866",
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px", color: "#061A3A" }}>
-                      <Icon name="pin" size={18} sw={2} />
-                      <b style={{ fontSize: "0.98rem" }}>Pickup &amp; Delivery Full Address</b>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                        flexWrap: "wrap",
+                        marginBottom: "14px",
+                        color: "#061A3A",
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                        <Icon name="pin" size={18} sw={2} />
+                        <b style={{ fontSize: "0.98rem" }}>Pickup &amp; Delivery Full Address</b>
+                      </div>
+
+                      {user && (
+                        <a
+                          href="/my-addresses"
+                          style={{ fontSize: "0.83rem", fontWeight: 700, color: "#008C9E", textDecoration: "none" }}
+                        >
+                          Manage Saved Addresses →
+                        </a>
+                      )}
                     </div>
+
+                    {/* SAVED ADDRESS PICKER PILLS */}
+                    {savedAddresses.length > 0 && (
+                      <div style={{ marginBottom: "16px", paddingBottom: "14px", borderBottom: "1px solid #061A3A14" }}>
+                        <div style={{ fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.4px", color: "#8796A8", marginBottom: "8px" }}>
+                          Select saved address
+                        </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                          {savedAddresses.map((addr) => {
+                            const isSelected = selectedAddressId === addr.id;
+                            return (
+                              <button
+                                key={addr.id}
+                                type="button"
+                                onClick={() => {
+                                  setError("");
+                                  applySavedAddress(addr);
+                                }}
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "8px",
+                                  padding: "8px 14px",
+                                  borderRadius: "12px",
+                                  border: isSelected ? "1.5px solid #061A3A" : "1.5px solid #D5DEE8",
+                                  background: isSelected ? "#061A3A" : "#FFFFFF",
+                                  color: isSelected ? "#FFFFFF" : "#061A3A",
+                                  font: "inherit",
+                                  fontSize: "0.84rem",
+                                  fontWeight: 700,
+                                  cursor: "pointer",
+                                }}
+                              >
+                                <span
+                                  style={{
+                                    padding: "2px 8px",
+                                    borderRadius: "999px",
+                                    background: isSelected ? "#00D8E8" : "#00D8E822",
+                                    color: isSelected ? "#061A3A" : "#008C9E",
+                                    fontSize: "0.72rem",
+                                    fontWeight: 800,
+                                  }}
+                                >
+                                  {addr.label || "Saved"}
+                                </span>
+                                <span>{addr.building}, {addr.area}</span>
+                                {addr.isDefault && <small style={{ opacity: 0.78 }}>(Default)</small>}
+                              </button>
+                            );
+                          })}
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setError("");
+                              setSelectedAddressId("custom");
+                              setAddress({
+                                emirate: emirate || "Dubai",
+                                area: "",
+                                street: "",
+                                building: "",
+                                flat: "",
+                                landmark: "",
+                                phone: user?.phone || "",
+                                notes: "",
+                              });
+                            }}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "6px",
+                              padding: "8px 14px",
+                              borderRadius: "12px",
+                              border: selectedAddressId === "custom" ? "1.5px solid #061A3A" : "1.5px solid #D5DEE8",
+                              background: selectedAddressId === "custom" ? "#061A3A" : "#FFFFFF",
+                              color: selectedAddressId === "custom" ? "#FFFFFF" : "#061A3A",
+                              font: "inherit",
+                              fontSize: "0.84rem",
+                              fontWeight: 700,
+                              cursor: "pointer",
+                            }}
+                          >
+                            + Use a different address
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                     <div className={styles.formGrid}>
                       <label className={styles.field}>
@@ -534,6 +698,29 @@ export default function BookService() {
                         />
                       </label>
                     </div>
+
+                    {user && selectedAddressId === "custom" && (
+                      <label
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "8px",
+                          marginTop: "14px",
+                          fontSize: "0.85rem",
+                          fontWeight: 700,
+                          color: "#061A3A",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={saveForFuture}
+                          onChange={(e) => setSaveForFuture(e.target.checked)}
+                          style={{ accentColor: "#008C9E", width: "16px", height: "16px" }}
+                        />
+                        Save this address to My Addresses for future bookings
+                      </label>
+                    )}
                   </div>
                 )}
               </>

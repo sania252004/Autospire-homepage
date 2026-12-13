@@ -32,6 +32,11 @@ const PAGE_COPY = {
     title: "Sign in to view your saved garages",
     desc: "Quickly rebook trusted workshops and review your past ratings and warranties.",
   },
+  "my-addresses": {
+    eyebrow: "SAVED PICKUP LOCATIONS",
+    title: "Sign in to manage your saved addresses",
+    desc: "Save your home, office, and villa locations across the UAE for one-click vehicle pickup and delivery.",
+  },
   account: {
     eyebrow: "ACCOUNT & SETTINGS",
     title: "Sign in to manage your Karevo profile",

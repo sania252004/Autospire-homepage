@@ -36,7 +36,7 @@ export default function BookShell({ emirate: startEmirate, children }) {
   }
 
   return (
-    <>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#FFFFFF" }}>
       <Header
         home="/"
         emirate={emirate}
@@ -45,12 +45,16 @@ export default function BookShell({ emirate: startEmirate, children }) {
         goTab={goTab}
       />
 
-      {/* this wrapper only brings in the page colours used by the booking screens */}
-      <div className={layoutStyles.layout}>
-        <main className={styles.main}>{children}</main>
+      <div
+        className={layoutStyles.layout}
+        style={{ background: "#FFFFFF", flex: 1, display: "block" }}
+      >
+        <main className={styles.main} style={{ background: "#FFFFFF" }}>
+          {children}
+        </main>
       </div>
 
       <Footer />
-    </>
+    </div>
   );
 }
