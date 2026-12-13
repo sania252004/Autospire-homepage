@@ -32,3 +32,7 @@
 
 .mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#031027;color:#E8EDF2;border:1px solid #00D8E844}
 .mini .list button:hover,.pill .list button:hover{color:#00D8E8}
+
+.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#031027;color:#E8EDF2;border:1px solid #00D8E844}
+.mini .list button:hover,.pill .list button:hover{color:#00D8E8}
+.mini .list button[aria-selected=true],.pill .list button[aria-selected=true]{background:#00D8E822;color:#FFFFFF;font-weight:600}

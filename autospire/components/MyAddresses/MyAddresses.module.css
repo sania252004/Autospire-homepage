@@ -1,307 +1,364 @@
-.pageWrap {
-  padding: 24px 28px 44px;
-  display: grid;
-  gap: 18px;
-  max-width: 1380px;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #0a2342;
 }
 
 .topRow {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
-}
-
-.topRow h3 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #061A3A;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 24px;
-  align-items: stretch;
-}
-
-.leftCol {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.formCard {
-  background: #FFFFFF;
-  border-radius: 20px;
-  border: 1px solid #061A3A14;
-  box-shadow: 0 12px 32px #0310270E;
-  padding: 24px;
-  display: grid;
-  gap: 16px;
-  flex: 1;
-}
-
-.mapCard {
-  background: #FFFFFF;
-  border-radius: 20px;
-  border: 1px solid #061A3A14;
-  box-shadow: 0 12px 32px #0310270E;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  height: 100%;
-}
-
-.formHeader {
-  display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #061A3A;
-  font-size: 1.1rem;
+  gap: 16px;
 }
 
-.linkBtn {
-  background: none;
-  border: 0;
-  color: #008C9E;
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Pinpoint Address Bar inside Form */
-.pinpointBox {
-  background: #F4F9FB;
-  border: 1.5px solid #00D8E888;
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: grid;
-  gap: 5px;
-}
-
-.pinpointLabel {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #008C9E;
-}
-
-.pinpointBox input {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  padding: 2px 0;
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #061A3A;
-}
-
-.pinpointBox input:focus {
-  outline: none;
-}
-
-.labelChips {
-  display: flex;
-  gap: 8px;
-}
-
-.tagBtn {
-  padding: 7px 18px;
-  border-radius: 999px;
-  border: 1.5px solid #D5DEE8;
-  background: #FFFFFF;
-  color: #061A3A;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.tagActive {
-  background: #061A3A;
-  color: #00D8E8;
-  border-color: #061A3A;
-}
-
-.formGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.field {
-  display: grid;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #061A3A;
-}
-
-.field select,
-.field input {
-  width: 100%;
-  height: 44px;
-  border: 1.5px solid #8796A855;
-  background-color: #FFFFFF;
-  border-radius: 10px;
-  padding: 0 13px;
-  color: #061A3A;
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-
-.field select {
-  appearance: none;
-  padding-right: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23061A3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px;
-}
-
-.field select:focus,
-.field input:focus {
-  outline: none;
-  border-color: #00D8E8;
-  box-shadow: 0 0 0 3px rgba(0, 216, 232, 0.16);
-}
-
-.error {
+.pageTitle {
   margin: 0;
-  color: #C8102E;
-  font-size: 0.86rem;
+  font-size: 1.65rem;
   font-weight: 700;
+  color: #0a2342;
+}
+
+.pageSub {
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+  color: #52647a;
 }
 
 .primaryBtn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  justify-self: start;
-  background: #00D8E8;
-  color: #061A3A;
-  font-weight: 800;
-  font-size: 0.94rem;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 24px;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #0f56a3;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .primaryBtn:hover {
-  background: #64F4FF;
+  background: #0a3f7a;
 }
 
-/* Saved Address Cards */
-.cardList {
+.toast {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e8f6ef;
+  border: 1px solid #a7dfc1;
+  color: #13683b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- SAVED ADDRESS CARDS ---------- */
+.savedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0a2342;
+}
+
+.cardsGrid {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
 }
 
 .addressCard {
-  background: #FFFFFF;
-  border-radius: 16px;
-  border: 1.5px solid #061A3A14;
-  padding: 18px 20px;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-
-.addressCard:hover {
-  border-color: #00D8E8;
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(10, 35, 66, 0.04);
 }
 
 .defaultCard {
-  border-color: #00D8E8;
-  background: #00D8E808;
+  border-color: #0f56a3;
+  box-shadow: 0 4px 14px rgba(15, 86, 163, 0.09);
 }
 
 .cardTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-
-.cardTitle {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  color: #061A3A;
 }
 
-.typePill {
-  background: #061A3A;
-  color: #00D8E8;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 3px 10px;
+.labelPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
   border-radius: 999px;
+  background: #eef4fb;
+  color: #0f56a3;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .defaultBadge {
-  background: #00D8E826;
-  color: #008C9E;
-  border: 1px solid #00D8E8;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-
-.cardActions {
-  display: flex;
-  gap: 10px;
-}
-
-.cardActions button {
-  background: none;
-  border: 0;
-  color: #008C9E;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 0;
-}
-
-.cardActions .deleteBtn {
-  color: #C8102E;
-}
-
-.fullLine {
-  margin: 0 0 6px;
-  font-size: 0.94rem;
-  color: #061A3A;
-  font-weight: 500;
-}
-
-.metaLine {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.82rem;
-  color: #8796A8;
-}
-
-.metaLine span {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8f6ef;
+  color: #13683b;
+  font-size: 0.76rem;
+  font-weight: 700;
 }
 
-/* ---------- REAL MAP CARD (MATCHES LEFT CARD HEIGHT) ---------- */
+.cardBuilding {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0a2342;
+}
+
+.cardLine {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #334861;
+  line-height: 1.45;
+}
+
+.cardMeta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #63768d;
+}
+
+.cardActions {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #edf2f7;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.linkBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f56a3;
+  cursor: pointer;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.deleteLink {
+  color: #c93b3b;
+  margin-left: auto;
+}
+
+/* ---------- SPLIT EDITOR (FORM + MAP) ---------- */
+.editorGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .editorGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formCard,
+.mapCard {
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(10, 35, 66, 0.04);
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.formHeader h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0a2342;
+}
+
+.cancelBtn {
+  background: none;
+  border: 1px solid #d5dfeb;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #465a73;
+  cursor: pointer;
+}
+
+.pinBanner {
+  background: #f0f7ff;
+  border: 1px solid #cbe0f8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pinBanner small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0f56a3;
+}
+
+.pinBanner b {
+  font-size: 0.92rem;
+  color: #0a2342;
+}
+
+.labelTabs {
+  display: flex;
+  gap: 8px;
+}
+
+.labelTab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #d5dfeb;
+  background: #ffffff;
+  color: #3a4f68;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.labelTabOn {
+  background: #0a2342;
+  border-color: #0a2342;
+  color: #ffffff;
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #293e57;
+}
+
+.field input,
+.field select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #cfdbe8;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  color: #0a2342;
+  background: #ffffff;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #0f56a3;
+  box-shadow: 0 0 0 3px rgba(15, 86, 163, 0.12);
+}
+
+.checkboxRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #334861;
+  cursor: pointer;
+}
+
+.errorText {
+  margin: 0;
+  color: #c93b3b;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.saveBtn {
+  width: 100%;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+  background: #0f56a3;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saveBtn:hover {
+  background: #0a3f7a;
+}
+
+/* ---------- MAP PIN PICKER ---------- */
+.mapCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .mapHeader {
   display: flex;
   align-items: center;
@@ -313,45 +370,46 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #061A3A;
 }
 
 .mapBadgeIcon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: #061A3A;
-  color: #00D8E8;
-  display: grid;
-  place-items: center;
-  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #0a2342;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .mapTitleGroup b {
   display: block;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  color: #0a2342;
 }
 
 .mapTitleGroup small {
-  color: #8796A8;
-  font-size: 0.82rem;
+  display: block;
+  font-size: 0.8rem;
+  color: #5b6e84;
 }
 
 .gpsBtn {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1.5px solid #008C9E55;
-  background: #FFFFFF;
-  color: #061A3A;
-  font-size: 0.8rem;
-  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfdbe8;
+  background: #ffffff;
+  color: #0a2342;
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .gpsBtn:hover {
-  border-color: #00D8E8;
-  background: #00D8E814;
+  background: #f4f8fc;
 }
 
 .searchWrap {
@@ -366,104 +424,89 @@
 
 .mapSearchBar input {
   width: 100%;
-  height: 44px;
-  border-radius: 12px;
-  border: 1.5px solid #D5DEE8;
-  padding: 0 36px 0 14px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: #061A3A;
+  height: 40px;
+  padding: 0 34px 0 12px;
+  border: 1px solid #cfdbe8;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  color: #0a2342;
+  outline: none;
 }
 
 .mapSearchBar input:focus {
-  outline: none;
-  border-color: #00D8E8;
+  border-color: #0f56a3;
 }
 
 .clearSearchBtn {
   position: absolute;
-  right: 10px;
+  right: 8px;
   background: none;
-  border: 0;
-  font-size: 1.25rem;
-  color: #8796A8;
+  border: none;
+  font-size: 1.2rem;
+  color: #63768d;
   cursor: pointer;
 }
 
 .suggestionsList {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
-  z-index: 500;
-  background: #FFFFFF;
-  border: 1px solid #061A3A22;
-  border-radius: 14px;
-  box-shadow: 0 16px 36px rgba(3, 16, 39, 0.18);
+  z-index: 1200;
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(10, 35, 66, 0.14);
   overflow: hidden;
-  display: grid;
 }
 
 .suggestionHint {
-  padding: 12px 14px;
+  padding: 10px 12px;
   font-size: 0.84rem;
-  color: #8796A8;
+  color: #5b6e84;
 }
 
 .suggestionItem {
+  width: 100%;
   display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 11px 14px;
-  border: 0;
-  border-bottom: 1px solid #E8EDF2;
-  background: #FFFFFF;
-  color: #061A3A;
-  font-size: 0.85rem;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid #f0f4f8;
+  background: #ffffff;
   text-align: left;
+  font-size: 0.85rem;
+  color: #0a2342;
   cursor: pointer;
 }
 
-.suggestionItem:last-child {
-  border-bottom: 0;
-}
-
 .suggestionItem:hover {
-  background: #F4F9FB;
-}
-
-.suggestionItem svg {
-  color: #008C9E;
-  flex: none;
-  margin-top: 2px;
+  background: #f2f7fd;
 }
 
 .mapFrameWrap {
   position: relative;
   width: 100%;
-  flex: 1;
+  height: 360px;
   min-height: 360px;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1.5px solid #D5DEE8;
-  background: #DDE6EE;
-  z-index: 1;
+  border: 1px solid #d5dfeb;
+  background: #eef3f8;
 }
 
 .leafletCanvas {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
 }
 
-/* Fixed Uber-style Center Pin */
 .centerPinOverlay {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -100%);
-  z-index: 400;
+  z-index: 500;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -471,82 +514,70 @@
 }
 
 .pinTooltip {
-  background: #061A3A;
-  color: #00D8E8;
-  font-size: 0.72rem;
-  font-weight: 800;
+  margin-bottom: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(3, 16, 39, 0.35);
-  margin-bottom: 5px;
+  background: #0a2342;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
   white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(10, 35, 66, 0.25);
 }
 
 .pinHead {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #061A3A;
-  border: 3px solid #00D8E8;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 14px rgba(3, 16, 39, 0.35);
+  background: #0f56a3;
+  border: 3px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(10, 35, 66, 0.35);
 }
 
 .pinCore {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #00D8E8;
+  background: #ffffff;
 }
 
 .pinStem {
   width: 3px;
-  height: 12px;
-  background: #061A3A;
+  height: 10px;
+  background: #0a2342;
 }
 
 .pinShadow {
   width: 12px;
   height: 4px;
   border-radius: 50%;
-  background: rgba(3, 16, 39, 0.35);
+  background: rgba(10, 35, 66, 0.35);
 }
 
 .pinnedFooter {
-  background: #F4F7FA;
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: grid;
-  gap: 4px;
+  background: #f7fafe;
+  border: 1px solid #e1e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .pinnedTop {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 0.74rem;
-  color: #8796A8;
+  justify-content: space-between;
+  font-size: 0.72rem;
   font-weight: 700;
+  color: #5b6e84;
 }
 
 .pinnedFooter b {
   font-size: 0.88rem;
-  color: #061A3A;
+  color: #0a2342;
   line-height: 1.4;
-}
-
-@media (max-width: 1024px) {
-  .pageWrap {
-    padding: 18px 16px 32px;
-  }
-  .layout {
-    grid-template-columns: 1fr;
-  }
-  .mapCard {
-    height: auto;
-  }
-  .formGrid {
-    grid-template-columns: 1fr;
-  }
 }

@@ -2,9 +2,11 @@
 import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import Dropdown from "@/components/Dropdown/Dropdown";
+import LoginModal from "@/components/LoginModal/LoginModal";
 import IssueCapture from "./IssueCapture";
 import VehiclePicker from "./VehiclePicker";
 import PhotoUpload from "./PhotoUpload";
+import { useAuth } from "@/lib/authStore";
 import { services, emirates, bookJourney, quoteJourney, garageJourney } from "@/lib/data";
 import styles from "./Hero.module.css";
 
@@ -114,7 +116,9 @@ export default function Hero({
   onIssueChange,
   onPhotosChange,
 }) {
+  const { user } = useAuth();
   const [error, setError] = useState("");
+  const [loginOpen, setLoginOpen] = useState(false);
   const activeTab = TABS.find((t) => t.id === tab);
   const serviceNames = services.map((s) => s.title);
 
@@ -137,6 +141,12 @@ export default function Hero({
       return;
     }
     setError("");
+
+    if (tab === "quote" && !user) {
+      setLoginOpen(true);
+      return;
+    }
+
     onSearch();
   }
 
@@ -232,6 +242,12 @@ export default function Hero({
         </div>
 
       </div>
+
+      <LoginModal
+        open={loginOpen}
+        onClose={() => setLoginOpen(false)}
+        onSuccess={() => onSearch()}
+      />
     </section>
   );
 }

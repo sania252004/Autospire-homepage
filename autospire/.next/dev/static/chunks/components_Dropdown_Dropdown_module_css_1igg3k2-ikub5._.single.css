@@ -146,4 +146,10 @@
   color: #00d8e8;
 }
 
+.Dropdown-module__WZUUUq__mini .Dropdown-module__WZUUUq__list button[aria-selected="true"], .Dropdown-module__WZUUUq__pill .Dropdown-module__WZUUUq__list button[aria-selected="true"] {
+  color: #fff;
+  background: #00d8e822;
+  font-weight: 600;
+}
+
 /*# sourceMappingURL=components_Dropdown_Dropdown_module_css_1igg3k2-ikub5._.single.css.map*/

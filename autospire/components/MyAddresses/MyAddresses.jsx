@@ -13,9 +13,10 @@ import {
 import styles from "./MyAddresses.module.css";
 
 const EMPTY_FORM = {
+  id: null,
   label: "Home",
   emirate: "Dubai",
-  area: "",
+  area: "Dubai Marina",
   street: "",
   building: "",
   flat: "",
@@ -25,19 +26,20 @@ const EMPTY_FORM = {
   pinnedAddress: "Dubai Marina, Dubai, UAE",
   lat: 25.0805,
   lng: 55.1403,
+  isDefault: false,
 };
 
 export default function MyAddresses() {
   const { user } = useAuth();
   const [addresses, setAddresses] = useState([]);
-  const [adding, setAdding] = useState(false);
-  const [editingId, setEditingId] = useState(null);
+  const [editing, setEditing] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState("");
+  const [toast, setToast] = useState("");
 
   useEffect(() => {
-    if (!user) return;
-    const list = getSavedAddresses(user);
+    const activeUser = user || { id: "guest" };
+    const list = getSavedAddresses(activeUser);
     setAddresses(list);
     if (list.length > 0) {
       const def = list.find((a) => a.isDefault) || list[0];
@@ -49,10 +51,20 @@ export default function MyAddresses() {
           def.pinnedAddress || `${def.building}, ${def.area}, ${def.emirate}, UAE`,
       }));
     } else {
-      setAdding(true);
-      setForm((prev) => ({ ...prev, phone: user.phone || "" }));
+      setEditing(true);
+      setForm((prev) => ({ ...prev, phone: activeUser.phone || "" }));
     }
   }, [user]);
+
+  function notify(msg) {
+    setToast(msg);
+    setTimeout(() => setToast(""), 2500);
+  }
+
+  function persist(nextList) {
+    setAddresses(nextList);
+    saveAddresses(user || { id: "guest" }, nextList);
+  }
 
   function updateField(key, val) {
     setError("");
@@ -61,6 +73,7 @@ export default function MyAddresses() {
       if (key === "emirate" && EMIRATE_COORDS[val]) {
         next.lat = EMIRATE_COORDS[val].lat;
         next.lng = EMIRATE_COORDS[val].lng;
+        next.pinnedAddress = `${val}, UAE`;
       }
       return next;
     });
@@ -68,43 +81,65 @@ export default function MyAddresses() {
 
   function handleMapLocationPicked(picked) {
     setError("");
-    if (!adding) setAdding(true);
+    if (!editing) setAddingNewFromMap(picked);
+    else {
+      setForm((prev) => ({
+        ...prev,
+        emirate: picked.emirate || prev.emirate,
+        area: picked.clearStale ? (picked.area || "") : (picked.area || prev.area),
+        street: picked.clearStale ? (picked.street || "") : (picked.street || prev.street),
+        building: picked.clearStale ? (picked.building || "") : (picked.building || prev.building),
+        landmark: picked.clearStale ? (picked.landmark || "") : (picked.landmark || prev.landmark),
+        pinnedAddress: picked.pinnedAddress || prev.pinnedAddress,
+        lat: picked.lat,
+        lng: picked.lng,
+      }));
+    }
+  }
 
-    setForm((prev) => ({
-      ...prev,
-      emirate: picked.emirate || prev.emirate,
-      area: picked.clearStale ? (picked.area || "") : (picked.area || prev.area),
-      street: picked.clearStale ? (picked.street || "") : (picked.street || prev.street),
-      building: picked.clearStale ? (picked.building || "") : (picked.building || prev.building),
-      landmark: picked.clearStale ? (picked.landmark || "") : (picked.landmark || prev.landmark),
-      pinnedAddress: picked.pinnedAddress || prev.pinnedAddress,
+  function setAddingNewFromMap(picked) {
+    setEditing(true);
+    setForm({
+      ...EMPTY_FORM,
+      phone: user?.phone || "",
+      emirate: picked.emirate || "Dubai",
+      area: picked.area || "",
+      street: picked.street || "",
+      building: picked.building || "",
+      landmark: picked.landmark || "",
+      pinnedAddress: picked.pinnedAddress || "Dubai, UAE",
       lat: picked.lat,
       lng: picked.lng,
-    }));
+      isDefault: addresses.length === 0,
+    });
   }
 
   function startNew() {
-    setEditingId(null);
-    setForm({ ...EMPTY_FORM, phone: user?.phone || "" });
+    setForm({
+      ...EMPTY_FORM,
+      phone: user?.phone || "",
+      isDefault: addresses.length === 0,
+    });
     setError("");
-    setAdding(true);
+    setEditing(true);
   }
 
   function startEdit(addr) {
-    setEditingId(addr.id);
-    setForm({ ...EMPTY_FORM, ...addr });
+    setForm({
+      ...EMPTY_FORM,
+      ...addr,
+      phone: addr.phone || addr.mobile || "",
+    });
     setError("");
-    setAdding(true);
+    setEditing(true);
   }
 
   function handleSave(e) {
     e.preventDefault();
-    if (!form.area.trim() || !form.street.trim() || !form.building.trim()) {
-      return setError("Please fill in Area / Community, Street Name, and Building / Villa.");
-    }
-    if (!form.phone.trim()) {
-      return setError("Please enter a contact mobile number.");
-    }
+    if (!form.area.trim()) return setError("Please enter the Area / Community.");
+    if (!form.street.trim()) return setError("Please enter the Street Name or Number.");
+    if (!form.building.trim()) return setError("Please enter the Building or Villa Name.");
+    if (!form.phone.trim()) return setError("Please enter a contact mobile number.");
 
     const finalPinned =
       form.pinnedAddress?.trim() ||
@@ -112,32 +147,43 @@ export default function MyAddresses() {
         .filter(Boolean)
         .join(", ");
 
+    const isNew = !form.id;
+    const record = {
+      ...form,
+      id: form.id || `addr-${Date.now()}`,
+      area: form.area.trim(),
+      street: form.street.trim(),
+      building: form.building.trim(),
+      flat: (form.flat || "").trim(),
+      landmark: (form.landmark || "").trim(),
+      phone: form.phone.trim(),
+      notes: (form.notes || "").trim(),
+      pinnedAddress: finalPinned,
+    };
+
     let updated;
-    if (editingId) {
-      updated = addresses.map((a) =>
-        a.id === editingId ? { ...a, ...form, pinnedAddress: finalPinned } : a
-      );
+    if (isNew) {
+      const makeDefault = record.isDefault || addresses.length === 0;
+      updated = [
+        ...(makeDefault ? addresses.map((a) => ({ ...a, isDefault: false })) : addresses),
+        { ...record, isDefault: makeDefault },
+      ];
     } else {
-      const newAddr = {
-        ...form,
-        id: `addr-${Date.now()}`,
-        pinnedAddress: finalPinned,
-        isDefault: addresses.length === 0,
-      };
-      updated = [...addresses, newAddr];
+      updated = addresses.map((a) => {
+        if (a.id === record.id) return record;
+        return record.isDefault ? { ...a, isDefault: false } : a;
+      });
     }
 
-    setAddresses(updated);
-    saveAddresses(user, updated);
-    setAdding(false);
-    setEditingId(null);
+    persist(updated);
+    setEditing(false);
     setError("");
+    notify(isNew ? "Address saved." : "Address updated.");
   }
 
   function setDefault(id) {
     const updated = addresses.map((a) => ({ ...a, isDefault: a.id === id }));
-    setAddresses(updated);
-    saveAddresses(user, updated);
+    persist(updated);
     const chosen = updated.find((a) => a.id === id);
     if (chosen) {
       setForm((prev) => ({
@@ -147,6 +193,7 @@ export default function MyAddresses() {
         pinnedAddress: chosen.pinnedAddress || prev.pinnedAddress,
       }));
     }
+    notify("Default pickup address updated.");
   }
 
   function deleteAddress(id) {
@@ -154,255 +201,256 @@ export default function MyAddresses() {
     if (filtered.length > 0 && !filtered.some((a) => a.isDefault)) {
       filtered[0].isDefault = true;
     }
-    setAddresses(filtered);
-    saveAddresses(user, filtered);
-    if (filtered.length === 0) setAdding(true);
+    persist(filtered);
+    if (filtered.length === 0) {
+      setForm({ ...EMPTY_FORM, phone: user?.phone || "", isDefault: true });
+      setEditing(true);
+    }
+    notify("Address removed.");
   }
 
   return (
     <DashboardLayout activePage="my-addresses">
-      <div className={styles.pageWrap}>
+      <div className={styles.page}>
         <div className={styles.topRow}>
-          <h3>Saved Locations ({addresses.length})</h3>
-          {!adding && (
+          <div>
+            <h1 className={styles.pageTitle}>My Addresses</h1>
+            <p className={styles.pageSub}>
+              Save your UAE pickup &amp; delivery locations for doorstep car servicing and recovery.
+            </p>
+          </div>
+
+          {!editing && (
             <button type="button" className={styles.primaryBtn} onClick={startNew}>
               + Add New Address
             </button>
           )}
         </div>
 
-        <div className={styles.layout}>
-          {/* LEFT COLUMN: ADDRESS FORM & SAVED CARDS */}
-          <div className={styles.leftCol}>
-            {adding && (
-              <form onSubmit={handleSave} className={styles.formCard}>
-                <div className={styles.formHeader}>
-                  <b>{editingId ? "Edit Address" : "Add Pickup & Delivery Address"}</b>
-                  {addresses.length > 0 && (
+        {toast && <div className={styles.toast}>{toast}</div>}
+
+        {/* SAVED ADDRESS CARDS */}
+        {addresses.length > 0 && (
+          <section className={styles.savedSection}>
+            <h2 className={styles.sectionHeading}>Saved Locations ({addresses.length})</h2>
+            <div className={styles.cardsGrid}>
+              {addresses.map((addr) => (
+                <article
+                  key={addr.id}
+                  className={`${styles.addressCard} ${addr.isDefault ? styles.defaultCard : ""}`}
+                  onClick={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      lat: addr.lat || prev.lat,
+                      lng: addr.lng || prev.lng,
+                      pinnedAddress:
+                        addr.pinnedAddress ||
+                        `${addr.building}, ${addr.area}, ${addr.emirate}, UAE`,
+                    }))
+                  }
+                >
+                  <div className={styles.cardTop}>
+                    <span className={styles.labelPill}>{addr.label || "Home"}</span>
+                    {addr.isDefault && <span className={styles.defaultBadge}>✓ Default</span>}
+                  </div>
+
+                  <h3 className={styles.cardBuilding}>
+                    {addr.building}
+                    {addr.flat ? `, ${addr.flat}` : ""}
+                  </h3>
+                  <p className={styles.cardLine}>
+                    {addr.street}, {addr.area}, {addr.emirate}, UAE
+                  </p>
+                  {addr.landmark && (
+                    <p className={styles.cardMeta}>Landmark: {addr.landmark}</p>
+                  )}
+                  <p className={styles.cardMeta}>Mobile: {addr.phone || addr.mobile}</p>
+
+                  <div className={styles.cardActions} onClick={(e) => e.stopPropagation()}>
+                    {!addr.isDefault && (
+                      <button
+                        type="button"
+                        className={styles.linkBtn}
+                        onClick={() => setDefault(addr.id)}
+                      >
+                        Set as Default
+                      </button>
+                    )}
                     <button
                       type="button"
                       className={styles.linkBtn}
-                      onClick={() => {
-                        setAdding(false);
-                        setEditingId(null);
-                        setError("");
-                      }}
+                      onClick={() => startEdit(addr)}
                     >
-                      Cancel
+                      Edit
                     </button>
-                  )}
-                </div>
-
-                {/* Pinpoint Address Box Synced with Map */}
-                <div className={styles.pinpointBox}>
-                  <div className={styles.pinpointLabel}>
-                    <Icon name="pin" size={15} sw={2.2} />
-                    <span>Pinpoint Address (from map)</span>
-                  </div>
-                  <input
-                    type="text"
-                    value={form.pinnedAddress}
-                    onChange={(e) => updateField("pinnedAddress", e.target.value)}
-                    placeholder="Move the pin on the map or search a location..."
-                  />
-                </div>
-
-                {/* Address Type Chips */}
-                <div className={styles.labelChips}>
-                  {["Home", "Work", "Other"].map((tag) => (
                     <button
-                      key={tag}
                       type="button"
-                      onClick={() => updateField("label", tag)}
-                      className={`${styles.tagBtn} ${form.label === tag ? styles.tagActive : ""}`}
+                      className={`${styles.linkBtn} ${styles.deleteLink}`}
+                      onClick={() => deleteAddress(addr.id)}
                     >
-                      {tag}
+                      Delete
                     </button>
-                  ))}
-                </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
-                <div className={styles.formGrid}>
-                  <label className={styles.field}>
-                    Emirate *
-                    <select
-                      value={form.emirate}
-                      onChange={(e) => updateField("emirate", e.target.value)}
-                    >
-                      {emirates.map((em) => (
-                        <option key={em} value={em}>
-                          {em}, UAE
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label className={styles.field}>
-                    Area / Community *
-                    <input
-                      type="text"
-                      placeholder="e.g. Dubai Marina, JLT"
-                      value={form.area}
-                      onChange={(e) => updateField("area", e.target.value)}
-                    />
-                  </label>
-
-                  <label className={styles.field}>
-                    Street Name / Number *
-                    <input
-                      type="text"
-                      placeholder="e.g. Al Marsa Street"
-                      value={form.street}
-                      onChange={(e) => updateField("street", e.target.value)}
-                    />
-                  </label>
-
-                  <label className={styles.field}>
-                    Building / Villa Name *
-                    <input
-                      type="text"
-                      placeholder="e.g. Marina Crown Tower"
-                      value={form.building}
-                      onChange={(e) => updateField("building", e.target.value)}
-                    />
-                  </label>
-
-                  <label className={styles.field}>
-                    Apartment / Office No.
-                    <input
-                      type="text"
-                      placeholder="e.g. Apt 1402"
-                      value={form.flat}
-                      onChange={(e) => updateField("flat", e.target.value)}
-                    />
-                  </label>
-
-                  <label className={styles.field}>
-                    Nearest Landmark
-                    <input
-                      type="text"
-                      placeholder="e.g. Opposite Metro Station"
-                      value={form.landmark}
-                      onChange={(e) => updateField("landmark", e.target.value)}
-                    />
-                  </label>
-
-                  <label className={styles.field}>
-                    Contact Mobile *
-                    <input
-                      type="tel"
-                      placeholder="e.g. 050 123 4567"
-                      value={form.phone}
-                      onChange={(e) => updateField("phone", e.target.value)}
-                    />
-                  </label>
-
-                  <label className={styles.field}>
-                    Parking / Driver Notes
-                    <input
-                      type="text"
-                      placeholder="e.g. Basement B2, Slot 45"
-                      value={form.notes}
-                      onChange={(e) => updateField("notes", e.target.value)}
-                    />
-                  </label>
-                </div>
-
-                {error && (
-                  <p className={styles.error} role="alert">
-                    {error}
-                  </p>
-                )}
-
-                <button type="submit" className={styles.primaryBtn}>
-                  {editingId ? "Update Address" : "Save Address"}
-                </button>
-              </form>
-            )}
-
-            {/* SAVED ADDRESS CARDS */}
-            {addresses.length > 0 && (
-              <div className={styles.cardList}>
-                {addresses.map((addr) => (
-                  <article
-                    key={addr.id}
-                    className={`${styles.addressCard} ${addr.isDefault ? styles.defaultCard : ""}`}
-                    onClick={() =>
-                      setForm((prev) => ({
-                        ...prev,
-                        lat: addr.lat || prev.lat,
-                        lng: addr.lng || prev.lng,
-                        pinnedAddress:
-                          addr.pinnedAddress ||
-                          `${addr.building}, ${addr.area}, ${addr.emirate}, UAE`,
-                      }))
-                    }
+        {/* ADD / EDIT SPLIT FORM + MAP PICKER */}
+        {editing && (
+          <div className={styles.editorGrid}>
+            <form onSubmit={handleSave} className={styles.formCard} noValidate>
+              <div className={styles.formHeader}>
+                <h2>{form.id ? "Edit Pickup & Delivery Address" : "Add Pickup & Delivery Address"}</h2>
+                {addresses.length > 0 && (
+                  <button
+                    type="button"
+                    className={styles.cancelBtn}
+                    onClick={() => {
+                      setEditing(false);
+                      setError("");
+                    }}
                   >
-                    <div className={styles.cardTop}>
-                      <div className={styles.cardTitle}>
-                        <span className={styles.typePill}>{addr.label || "Address"}</span>
-                        <b>{addr.building}</b>
-                        {addr.isDefault && <span className={styles.defaultBadge}>Default</span>}
-                      </div>
+                    Cancel
+                  </button>
+                )}
+              </div>
 
-                      <div className={styles.cardActions} onClick={(e) => e.stopPropagation()}>
-                        {!addr.isDefault && (
-                          <button type="button" onClick={() => setDefault(addr.id)}>
-                            Set Default
-                          </button>
-                        )}
-                        <button type="button" onClick={() => startEdit(addr)}>
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.deleteBtn}
-                          onClick={() => deleteAddress(addr.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </div>
+              <div className={styles.pinBanner}>
+                <small>
+                  <Icon name="pin" size={14} sw={2.2} /> PINPOINT ADDRESS (FROM MAP)
+                </small>
+                <b>{form.pinnedAddress}</b>
+              </div>
 
-                    <p className={styles.fullLine}>
-                      {[
-                        addr.flat && `Unit ${addr.flat}`,
-                        addr.building,
-                        addr.street,
-                        addr.area,
-                        `${addr.emirate}, UAE`,
-                      ]
-                        .filter(Boolean)
-                        .join(", ")}
-                    </p>
-
-                    <div className={styles.metaLine}>
-                      <span>
-                        <Icon name="pin" size={14} sw={2} />{" "}
-                        {addr.landmark ? `Near ${addr.landmark}` : addr.emirate}
-                      </span>
-                      <span>·</span>
-                      <span>Mobile: {addr.phone}</span>
-                      {addr.notes && (
-                        <>
-                          <span>·</span>
-                          <span>Note: {addr.notes}</span>
-                        </>
-                      )}
-                    </div>
-                  </article>
+              <div className={styles.labelTabs}>
+                {["Home", "Work", "Other"].map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => updateField("label", tag)}
+                    className={`${styles.labelTab} ${form.label === tag ? styles.labelTabOn : ""}`}
+                  >
+                    {tag}
+                  </button>
                 ))}
               </div>
-            )}
-          </div>
 
-          {/* RIGHT COLUMN: EQUAL-HEIGHT MAP CARD */}
-          <MapPinPicker
-            lat={form.lat}
-            lng={form.lng}
-            pinnedAddress={form.pinnedAddress}
-            onLocationPicked={handleMapLocationPicked}
-          />
-        </div>
+              <div className={styles.fieldsGrid}>
+                <label className={styles.field}>
+                  <span>Emirate *</span>
+                  <select
+                    value={form.emirate}
+                    onChange={(e) => updateField("emirate", e.target.value)}
+                  >
+                    {emirates.map((em) => (
+                      <option key={em} value={em}>
+                        {em}, UAE
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className={styles.field}>
+                  <span>Area / Community *</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Dubai Marina"
+                    value={form.area}
+                    onChange={(e) => updateField("area", e.target.value)}
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Street Name / Number *</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Al Marsa Street"
+                    value={form.street}
+                    onChange={(e) => updateField("street", e.target.value)}
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Building / Villa Name *</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Marina View Tower"
+                    value={form.building}
+                    onChange={(e) => updateField("building", e.target.value)}
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Apartment / Office No.</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Apt 1402"
+                    value={form.flat}
+                    onChange={(e) => updateField("flat", e.target.value)}
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Nearest Landmark</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Near DMCC Metro"
+                    value={form.landmark}
+                    onChange={(e) => updateField("landmark", e.target.value)}
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Contact Mobile *</span>
+                  <input
+                    type="tel"
+                    placeholder="e.g. +971 50 123 4567"
+                    value={form.phone}
+                    onChange={(e) => updateField("phone", e.target.value)}
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Parking / Driver Notes</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Basement B2, Slot 45"
+                    value={form.notes}
+                    onChange={(e) => updateField("notes", e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <label className={styles.checkboxRow}>
+                <input
+                  type="checkbox"
+                  checked={form.isDefault}
+                  onChange={(e) => updateField("isDefault", e.target.checked)}
+                />
+                <span>Set as default pickup &amp; delivery address</span>
+              </label>
+
+              {error && (
+                <p className={styles.errorText} role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button type="submit" className={styles.saveBtn}>
+                {form.id ? "Update Address" : "Save Address"}
+              </button>
+            </form>
+
+            <MapPinPicker
+              lat={form.lat}
+              lng={form.lng}
+              pinnedAddress={form.pinnedAddress}
+              onLocationPicked={handleMapLocationPicked}
+            />
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

@@ -23,10 +23,21 @@ function link(path, values) {
   return text ? `${path}?${text}` : path;
 }
 
-function GarageCard({ garage, service, vehicleMake, carry, selected, onToggle, onOpen, onBook }) {
+function GarageCard({
+  garage,
+  service,
+  vehicleMake,
+  carry,
+  selected,
+  onToggle,
+  onOpen,
+  onBook,
+  onRequestQuote,
+}) {
   const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
   const fixed = service && hasFixedPrice(service) ? priceFor(garage, service) : null;
   const supportsMake = vehicleMake && garage.brands.includes(vehicleMake);
+  const quoteHref = link("/my-quotes", { garage: garage.id, ...carry });
 
   return (
     <article
@@ -90,7 +101,11 @@ function GarageCard({ garage, service, vehicleMake, carry, selected, onToggle, o
           <button type="button" className={styles.primary} onClick={onBook}>
             Book
           </button>
-          <a href={link("/my-quotes", { garage: garage.id, ...carry })} className={styles.outline}>
+          <a
+            href={quoteHref}
+            className={styles.outline}
+            onClick={(e) => onRequestQuote(e, quoteHref)}
+          >
             Request quote
           </a>
         </div>
@@ -128,6 +143,7 @@ export default function FindGarages() {
   const [showCompare, setShowCompare] = useState(false);
   const [limitMessage, setLimitMessage] = useState("");
   const [loginOpen, setLoginOpen] = useState(false);
+  const [pendingUrl, setPendingUrl] = useState("");
 
   const carry = { vehicle, service, emirate };
 
@@ -167,11 +183,23 @@ export default function FindGarages() {
   }
 
   function handleBookGarage(garageId) {
+    const bookUrl = link("/book", { garage: garageId, ...carry });
     if (!user) {
+      setPendingUrl(bookUrl);
       setLoginOpen(true);
       return;
     }
-    router.push(link("/book", { garage: garageId, ...carry }));
+    router.push(bookUrl);
+  }
+
+  function handleRequestQuote(e, quoteUrl) {
+    e.preventDefault();
+    if (!user) {
+      setPendingUrl(quoteUrl);
+      setLoginOpen(true);
+      return;
+    }
+    router.push(quoteUrl);
   }
 
   function goTab(tab) {
@@ -293,6 +321,7 @@ export default function FindGarages() {
                     onToggle={() => toggleCompare(garage.id)}
                     onOpen={() => router.push(`/garage-details/${garage.id}`)}
                     onBook={() => handleBookGarage(garage.id)}
+                    onRequestQuote={handleRequestQuote}
                   />
                 ))}
               </div>
@@ -307,7 +336,18 @@ export default function FindGarages() {
         <CompareModal list={selected} onClose={() => setShowCompare(false)} />
       )}
 
-      <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
+      <LoginModal
+        open={loginOpen}
+        onClose={() => {
+          setLoginOpen(false);
+          setPendingUrl("");
+        }}
+        onSuccess={() => {
+          if (pendingUrl) {
+            router.push(pendingUrl);
+          }
+        }}
+      />
     </>
   );
 }
