@@ -141,8 +141,12 @@ export default function MapPinPicker({
   const googleMapRef = useRef(null);
   const googleMarkerRef = useRef(null);
   const geocoderRef = useRef(null);
+
+  const isDraggingRef = useRef(false);
   const skipNextMoveRef = useRef(false);
   const debounceTimerRef = useRef(null);
+  const abortControllerRef = useRef(null);
+  const emittedHistoryRef = useRef(new Set([`${Number(lat).toFixed(4)},${Number(lng).toFixed(4)}`]));
 
   const [googleFailed, setGoogleFailed] = useState(false);
   const usingGoogle =
@@ -163,9 +167,25 @@ export default function MapPinPicker({
     };
   }, []);
 
-  // Reliable multi-provider reverse geocoding (never outputs raw coordinates)
+  function rememberCoord(cLat, cLng) {
+    const key = `${Number(cLat).toFixed(4)},${Number(cLng).toFixed(4)}`;
+    emittedHistoryRef.current.add(key);
+    if (emittedHistoryRef.current.size > 30) {
+      const first = emittedHistoryRef.current.values().next().value;
+      emittedHistoryRef.current.delete(first);
+    }
+  }
+
   async function reverseGeocodeFree(targetLat, targetLng, overrideBuilding = "") {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    rememberCoord(targetLat, targetLng);
     setResolving(true);
+
     let emirate = "";
     let area = "";
     let street = "";
@@ -173,58 +193,34 @@ export default function MapPinPicker({
     let landmark = "";
 
     try {
-      // 1. Query Photon (OpenStreetMap) + BigDataCloud in parallel for fast, rate-limit-safe street & community data
-      const [photonRes, bdcRes] = await Promise.allSettled([
-        fetch(`https://photon.komoot.io/reverse?lat=${targetLat}&lon=${targetLng}&lang=en`),
-        fetch(
-          `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${targetLat}&longitude=${targetLng}&localityLanguage=en`
-        ),
-      ]);
-
-      if (photonRes.status === "fulfilled" && photonRes.value.ok) {
-        const pData = await photonRes.value.json();
-        const props = pData?.features?.[0]?.properties || {};
-        street = props.street || "";
-        building = building || props.name || props.housenumber || "";
-        area = props.district || props.suburb || props.locality || props.city || "";
-        emirate = detectEmirateFromText(`${props.state || ""} ${props.city || ""} ${area}`);
+      const res = await fetch(
+        `/api/reverse-geocode?lat=${encodeURIComponent(targetLat)}&lng=${encodeURIComponent(targetLng)}`,
+        { signal: controller.signal }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        emirate = detectEmirateFromText(data.emirate || "");
+        area = data.area || "";
+        street = data.street || "";
+        building = building || data.building || "";
+        landmark = data.landmark || "";
       }
-
-      if (bdcRes.status === "fulfilled" && bdcRes.value.ok) {
-        const bData = await bdcRes.value.json();
-        const adminList = bData?.localityInfo?.administrative || [];
-        const infoList = bData?.localityInfo?.informative || [];
-
-        const stateName =
-          bData.principalSubdivision ||
-          adminList.find((x) => x.adminLevel === 4)?.name ||
-          "";
-        if (!emirate) {
-          emirate = detectEmirateFromText(`${stateName} ${bData.city || ""}`);
-        }
-
-        const neighbourhood =
-          infoList.find((x) => x.description?.toLowerCase().includes("neighbourhood"))?.name ||
-          adminList.find((x) => x.adminLevel >= 6)?.name ||
-          bData.locality ||
-          "";
-
-        if (!area || area.toLowerCase() === emirate.toLowerCase()) {
-          area = neighbourhood || bData.city || area;
-        }
-      }
-    } catch {
-      // Handled cleanly by UAE anchor fallback below
+    } catch (err) {
+      if (err?.name === "AbortError") return;
     }
+
+    if (controller.signal.aborted) return;
 
     const fallbackAnchor = nearestUAEAnchor(targetLat, targetLng);
     const finalEmirate = emirate || fallbackAnchor.emirate;
-    const finalArea = area || fallbackAnchor.name;
-    const finalStreet = street || `${finalArea} Road`;
+    const finalArea =
+      area && area.toLowerCase() !== finalEmirate.toLowerCase()
+        ? area
+        : fallbackAnchor.name;
 
     const fullLabel = [
       building,
-      finalStreet,
+      street,
       finalArea,
       `${finalEmirate}, UAE`,
     ]
@@ -236,7 +232,7 @@ export default function MapPinPicker({
       lng: targetLng,
       emirate: finalEmirate,
       area: finalArea,
-      street: finalStreet,
+      street,
       building,
       landmark,
       pinnedAddress: fullLabel,
@@ -248,6 +244,7 @@ export default function MapPinPicker({
 
   function reverseGeocodeGoogle(targetLat, targetLng, overrideName = "") {
     if (!geocoderRef.current) return;
+    rememberCoord(targetLat, targetLng);
     setResolving(true);
 
     geocoderRef.current.geocode(
@@ -300,7 +297,6 @@ export default function MapPinPicker({
             position: center,
             map,
             draggable: true,
-            animation: maps.Animation.DROP,
           });
 
           geocoderRef.current = new maps.Geocoder();
@@ -311,7 +307,7 @@ export default function MapPinPicker({
             const nextLat = e.latLng.lat();
             const nextLng = e.latLng.lng();
             marker.setPosition({ lat: nextLat, lng: nextLng });
-            map.panTo({ lat: nextLat, lng: nextLng });
+            map.setCenter({ lat: nextLat, lng: nextLng });
             reverseGeocodeGoogle(nextLat, nextLng);
           });
 
@@ -336,6 +332,7 @@ export default function MapPinPicker({
                 ? `${place.name}, ${place.formatted_address}`
                 : place.formatted_address;
 
+              rememberCoord(nextLat, nextLng);
               marker.setPosition({ lat: nextLat, lng: nextLng });
               map.setCenter({ lat: nextLat, lng: nextLng });
               map.setZoom(17);
@@ -370,6 +367,8 @@ export default function MapPinPicker({
           center: [lat, lng],
           zoom: 16,
           zoomControl: true,
+          fadeAnimation: false,
+          inertia: false, // Prevents post-drag sliding and double moveend events
         });
 
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -377,15 +376,40 @@ export default function MapPinPicker({
           maxZoom: 19,
         }).addTo(map);
 
-        setTimeout(() => map.invalidateSize(), 150);
+        setTimeout(() => map.invalidateSize({ animate: false }), 150);
 
+        let lastW = 0;
+        let lastH = 0;
         if (typeof ResizeObserver !== "undefined" && mapDivRef.current) {
-          resizeObserver = new ResizeObserver(() => map.invalidateSize());
+          resizeObserver = new ResizeObserver((entries) => {
+            const rect = entries[0]?.contentRect;
+            if (!rect) return;
+            const w = Math.round(rect.width);
+            const h = Math.round(rect.height);
+            if (w !== lastW || h !== lastH) {
+              lastW = w;
+              lastH = h;
+              map.invalidateSize({ animate: false });
+            }
+          });
           resizeObserver.observe(mapDivRef.current);
         }
 
+        map.on("dragstart", () => {
+          isDraggingRef.current = true;
+          clearTimeout(debounceTimerRef.current);
+        });
+
+        map.on("dragend", () => {
+          isDraggingRef.current = false;
+        });
+
         map.on("click", (e) => {
-          map.panTo(e.latlng);
+          if (isDraggingRef.current) return;
+          clearTimeout(debounceTimerRef.current);
+          skipNextMoveRef.current = true;
+          map.setView(e.latlng, map.getZoom(), { animate: false });
+          reverseGeocodeFree(e.latlng.lat, e.latlng.lng);
         });
 
         map.on("moveend", () => {
@@ -393,11 +417,12 @@ export default function MapPinPicker({
             skipNextMoveRef.current = false;
             return;
           }
+          if (isDraggingRef.current) return;
           clearTimeout(debounceTimerRef.current);
           debounceTimerRef.current = setTimeout(() => {
             const center = map.getCenter();
             reverseGeocodeFree(center.lat, center.lng);
-          }, 400);
+          }, 350);
         });
 
         leafletMapRef.current = map;
@@ -407,6 +432,7 @@ export default function MapPinPicker({
     return () => {
       active = false;
       clearTimeout(debounceTimerRef.current);
+      if (abortControllerRef.current) abortControllerRef.current.abort();
       if (resizeObserver) resizeObserver.disconnect();
       if (leafletMapRef.current) {
         leafletMapRef.current.remove();
@@ -416,26 +442,26 @@ export default function MapPinPicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usingGoogle]);
 
+  // Only move map when lat/lng comes from an EXTERNAL source (Emirate dropdown or saved card click)
   useEffect(() => {
+    const key = `${Number(lat).toFixed(4)},${Number(lng).toFixed(4)}`;
+    if (emittedHistoryRef.current.has(key)) return;
+    rememberCoord(lat, lng);
+
     if (usingGoogle && googleMapRef.current && googleMarkerRef.current) {
       const pos = { lat, lng };
       googleMarkerRef.current.setPosition(pos);
-      googleMapRef.current.panTo(pos);
+      googleMapRef.current.setCenter(pos);
       return;
     }
 
     const map = leafletMapRef.current;
     if (!map) return;
-    const current = map.getCenter();
-    const moved =
-      Math.abs(current.lat - lat) > 0.0002 || Math.abs(current.lng - lng) > 0.0002;
-    if (moved) {
-      skipNextMoveRef.current = true;
-      map.setView([lat, lng], 16, { animate: true });
-    }
+    skipNextMoveRef.current = true;
+    map.setView([lat, lng], 16, { animate: false });
   }, [lat, lng, usingGoogle]);
 
-  // Fast UAE search autocomplete using Photon (no rate-limit errors)
+  // Fast UAE search autocomplete using Photon
   useEffect(() => {
     if (usingGoogle) return;
     const trimmed = query.trim();
@@ -447,7 +473,6 @@ export default function MapPinPicker({
     const timer = setTimeout(async () => {
       setSearching(true);
       try {
-        // Biased toward UAE coordinates (25.15, 55.25)
         const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(
           `${trimmed} UAE`
         )}&lat=25.15&lon=55.25&limit=5&lang=en`;
@@ -489,10 +514,11 @@ export default function MapPinPicker({
   function handleSelectSuggestion(item) {
     setSuggestions([]);
     setQuery(item.label.split(",").slice(0, 2).join(", "));
+    rememberCoord(item.lat, item.lng);
 
     if (leafletMapRef.current) {
       skipNextMoveRef.current = true;
-      leafletMapRef.current.setView([item.lat, item.lng], 17, { animate: true });
+      leafletMapRef.current.setView([item.lat, item.lng], 17, { animate: false });
     }
     reverseGeocodeFree(item.lat, item.lng, item.name);
   }
@@ -504,6 +530,8 @@ export default function MapPinPicker({
       (pos) => {
         const nextLat = pos.coords.latitude;
         const nextLng = pos.coords.longitude;
+        rememberCoord(nextLat, nextLng);
+
         if (usingGoogle && googleMapRef.current && googleMarkerRef.current) {
           googleMarkerRef.current.setPosition({ lat: nextLat, lng: nextLng });
           googleMapRef.current.setCenter({ lat: nextLat, lng: nextLng });
@@ -511,7 +539,7 @@ export default function MapPinPicker({
           reverseGeocodeGoogle(nextLat, nextLng);
         } else if (leafletMapRef.current) {
           skipNextMoveRef.current = true;
-          leafletMapRef.current.setView([nextLat, nextLng], 17, { animate: true });
+          leafletMapRef.current.setView([nextLat, nextLng], 17, { animate: false });
           reverseGeocodeFree(nextLat, nextLng);
         }
       },

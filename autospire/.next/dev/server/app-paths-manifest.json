@@ -1,11 +1,5 @@
 {
-  "/book/page": "app/book/page.js",
-  "/garage-details/[id]/page": "app/garage-details/[id]/page.js",
+  "/api/reverse-geocode/route": "app/api/reverse-geocode/route.js",
   "/my-addresses/page": "app/my-addresses/page.js",
-  "/my-garage/page": "app/my-garage/page.js",
-  "/my-quotes/page": "app/my-quotes/page.js",
-  "/notifications/page": "app/notifications/page.js",
-  "/page": "app/page.js",
-  "/payment/page": "app/payment/page.js",
-  "/register/page": "app/register/page.js"
+  "/page": "app/page.js"
 }
