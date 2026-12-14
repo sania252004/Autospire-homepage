@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout/DashboardLayout";
+import ConfirmModal from "@/components/ConfirmModal/ConfirmModal";
 import Icon from "@/components/Icon/Icon";
 import MapPinPicker from "./MapPinPicker";
 import { emirates } from "@/lib/data";
@@ -36,6 +37,7 @@ export default function MyAddresses() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
+  const [pendingDeleteAddress, setPendingDeleteAddress] = useState(null);
 
   useEffect(() => {
     const activeUser = user || { id: "guest" };
@@ -196,7 +198,9 @@ export default function MyAddresses() {
     notify("Default pickup address updated.");
   }
 
-  function deleteAddress(id) {
+  function confirmDeleteAddress() {
+    if (!pendingDeleteAddress) return;
+    const id = pendingDeleteAddress.id;
     const filtered = addresses.filter((a) => a.id !== id);
     if (filtered.length > 0 && !filtered.some((a) => a.isDefault)) {
       filtered[0].isDefault = true;
@@ -206,6 +210,7 @@ export default function MyAddresses() {
       setForm({ ...EMPTY_FORM, phone: user?.phone || "", isDefault: true });
       setEditing(true);
     }
+    setPendingDeleteAddress(null);
     notify("Address removed.");
   }
 
@@ -286,7 +291,7 @@ export default function MyAddresses() {
                     <button
                       type="button"
                       className={`${styles.linkBtn} ${styles.deleteLink}`}
-                      onClick={() => deleteAddress(addr.id)}
+                      onClick={() => setPendingDeleteAddress(addr)}
                     >
                       Delete
                     </button>
@@ -451,6 +456,21 @@ export default function MyAddresses() {
             />
           </div>
         )}
+
+        <ConfirmModal
+          open={Boolean(pendingDeleteAddress)}
+          title="Delete Saved Address?"
+          message={
+            pendingDeleteAddress
+              ? `Are you sure you want to delete "${pendingDeleteAddress.building || pendingDeleteAddress.label}" (${pendingDeleteAddress.area}) from your saved addresses?`
+              : ""
+          }
+          confirmText="Yes, Delete"
+          cancelText="Keep Address"
+          danger
+          onConfirm={confirmDeleteAddress}
+          onCancel={() => setPendingDeleteAddress(null)}
+        />
       </div>
     </DashboardLayout>
   );

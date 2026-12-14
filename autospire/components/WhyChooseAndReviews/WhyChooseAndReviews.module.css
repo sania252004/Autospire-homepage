@@ -1,0 +1,361 @@
+.section {
+  padding: 76px 0;
+  background: linear-gradient(180deg, #061836 0%, #081e42 100%);
+  color: var(--white);
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- LEFT COLUMN: WHY CHOOSE KAREVO ---------- */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--teal);
+  background: rgba(0, 216, 232, 0.1);
+  border: 1px solid rgba(0, 216, 232, 0.3);
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+.header h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.tagline {
+  color: #a8c0df;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.pointsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.pointCard {
+  background: rgba(11, 35, 74, 0.74);
+  border: 1px solid rgba(0, 216, 232, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.pointCard:hover {
+  border-color: rgba(0, 216, 232, 0.48);
+}
+
+.iconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 216, 232, 0.12);
+  border: 1px solid rgba(0, 216, 232, 0.3);
+  color: var(--teal);
+}
+
+.pointCard h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pointCard p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #abc2e0;
+}
+
+.storyBox {
+  background: rgba(9, 29, 64, 0.85);
+  border: 1px solid rgba(0, 216, 232, 0.24);
+  border-radius: 18px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  line-height: 1.72;
+  color: #d4e3f6;
+  font-size: 0.95rem;
+}
+
+.storyTag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  background: rgba(0, 216, 232, 0.1);
+  border: 1px solid rgba(0, 216, 232, 0.28);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.storyBox b {
+  color: var(--white);
+}
+
+.readMoreBtn {
+  align-self: flex-start;
+  padding-top: 6px;
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.readMoreBtn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- RIGHT COLUMN: CUSTOMER REVIEWS ---------- */
+.rightCol {
+  display: flex;
+  align-self: start;
+}
+
+.reviewPanel {
+  width: 100%;
+  background: rgba(10, 31, 68, 0.82);
+  border: 1px solid rgba(0, 216, 232, 0.26);
+  border-radius: 22px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reviewTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ratingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #b7cde8;
+  background: rgba(5, 19, 44, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ratingPill b {
+  color: var(--white);
+}
+
+.reviewHead h3 {
+  font-size: 1.48rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.highlight {
+  color: var(--teal);
+}
+
+.reviewHead p {
+  color: #9fb7d6;
+  font-size: 0.92rem;
+}
+
+.reviewCard {
+  flex: 1;
+  background: rgba(6, 21, 48, 0.88);
+  border: 1px solid rgba(0, 216, 232, 0.2);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.reviewCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.verifiedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: rgba(0, 216, 232, 0.1);
+  border: 1px solid rgba(0, 216, 232, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.reviewText {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #e4eefb;
+}
+
+.bookingMeta {
+  background: rgba(10, 32, 70, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.83rem;
+  color: #a9c0de;
+}
+
+.bookingMeta b {
+  color: #d7e6f8;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: rgba(0, 216, 232, 0.18);
+  color: var(--teal);
+  border: 1px solid rgba(0, 216, 232, 0.35);
+}
+
+.personMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.personMeta b {
+  font-size: 0.94rem;
+}
+
+.personMeta small {
+  color: #9fb7d6;
+  font-size: 0.8rem;
+}
+
+.slideCounter {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--teal);
+}
+
+.sliderFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: all 0.2s ease;
+}
+
+.dotActive {
+  width: 22px;
+  background: var(--teal);
+}
+
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.arrowBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 216, 232, 0.3);
+  background: rgba(6, 21, 48, 0.85);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.arrowBtn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+@media (max-width: 1040px) {
+  .splitGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviewPanel {
+    min-height: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .pointsGrid {
+    grid-template-columns: 1fr;
+  }
+}

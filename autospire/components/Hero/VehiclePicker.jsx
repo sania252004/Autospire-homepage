@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Icon from "@/components/Icon/Icon";
 import Dropdown from "@/components/Dropdown/Dropdown";
+import ConfirmModal from "@/components/ConfirmModal/ConfirmModal";
 import { carMakes, carModels, carYears, savedVehicles } from "@/lib/data";
 import { useAuth } from "@/lib/authStore";
 import styles from "./Hero.module.css";
@@ -53,6 +54,9 @@ export default function VehiclePicker({ value = "", onChange }) {
   const [year, setYear] = useState(parsed.year);
   const [reg, setReg] = useState("");
   const [addError, setAddError] = useState("");
+
+  // Holds the vehicle pending confirmation before deletion
+  const [vehicleToDelete, setVehicleToDelete] = useState(null);
 
   useEffect(() => {
     if (!user) {
@@ -147,8 +151,14 @@ export default function VehiclePicker({ value = "", onChange }) {
     onChange?.(formatVehicle(newVehicle));
   }
 
-  function removeSavedVehicle(e, id) {
+  function requestRemoveSavedVehicle(e, vehicle) {
     e.stopPropagation();
+    setVehicleToDelete(vehicle);
+  }
+
+  function confirmRemoveSavedVehicle() {
+    if (!vehicleToDelete) return;
+    const id = vehicleToDelete.id;
     const updated = savedList.filter((v) => v.id !== id);
     persist(updated);
 
@@ -160,6 +170,8 @@ export default function VehiclePicker({ value = "", onChange }) {
       setSelectedId(updated[0].id);
       onChange?.(formatVehicle(updated[0]));
     }
+
+    setVehicleToDelete(null);
   }
 
   function handleManualMake(val) {
@@ -246,7 +258,7 @@ export default function VehiclePicker({ value = "", onChange }) {
                   <button
                     type="button"
                     className={styles.removeBtn}
-                    onClick={(e) => removeSavedVehicle(e, v.id)}
+                    onClick={(e) => requestRemoveSavedVehicle(e, v)}
                     aria-label={`Remove ${v.make} ${v.model}`}
                     title="Remove vehicle"
                   >
@@ -321,6 +333,21 @@ export default function VehiclePicker({ value = "", onChange }) {
           {addError && <p className={styles.pickerError}>{addError}</p>}
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(vehicleToDelete)}
+        title="Delete Saved Vehicle?"
+        message={
+          vehicleToDelete
+            ? `Are you sure you want to delete ${vehicleToDelete.year} ${vehicleToDelete.make} ${vehicleToDelete.model} from your saved vehicles?`
+            : ""
+        }
+        confirmText="Yes, Delete"
+        cancelText="Keep Vehicle"
+        danger
+        onConfirm={confirmRemoveSavedVehicle}
+        onCancel={() => setVehicleToDelete(null)}
+      />
     </div>
   );
 }

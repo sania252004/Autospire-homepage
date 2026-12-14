@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Icon from "@/components/Icon/Icon";
 import InvoiceModal from "@/components/InvoiceModal/InvoiceModal";
+import ConfirmModal from "@/components/ConfirmModal/ConfirmModal";
 import { bookingStatuses } from "@/lib/myBookingsData";
 import { loadBookings, saveBookings, resetBookings } from "@/lib/bookingStore";
 import { addNotification } from "@/lib/notificationStore";
@@ -255,11 +256,11 @@ export default function MyBookings() {
   const [notice, setNotice] = useState("");
   const [selectedInvoice, setSelectedInvoice] = useState(null);
   const [inspectBookingId, setInspectBookingId] = useState(null);
+  const [pendingCancelBooking, setPendingCancelBooking] = useState(null);
 
   useEffect(() => {
     const loaded = loadBookings();
     const hydrated = loaded.map((b) => {
-      // brake pad bookings that are still active get the brake fluid notice
       if (isBrakePadBooking(b) && !["completed", "cancelled"].includes(b.status)) {
         return {
           ...b,
@@ -268,7 +269,6 @@ export default function MyBookings() {
         };
       }
 
-      // any other service: remove a brake fluid request that an earlier version saved by mistake
       if (!isBrakePadBooking(b)) {
         const { fluidRequest, fluidDecision, ...rest } = b;
         return rest;
@@ -351,15 +351,16 @@ export default function MyBookings() {
     say("Inspection request discarded. The booking has been cancelled.");
   }
 
-  function cancel(id) {
-    const b = list.find((x) => x.id === id);
-    if (b)
-      addNotification({
-        title: "Booking cancelled",
-        text: `${b.service} with ${b.garage}`,
-        href: "/my-bookings",
-      });
-    update(list.map((b) => (b.id === id ? { ...b, status: "cancelled" } : b)));
+  function confirmCancelBooking() {
+    if (!pendingCancelBooking) return;
+    const b = pendingCancelBooking;
+    addNotification({
+      title: "Booking cancelled",
+      text: `${b.service} with ${b.garage}`,
+      href: "/my-bookings",
+    });
+    update(list.map((item) => (item.id === b.id ? { ...item, status: "cancelled" } : item)));
+    setPendingCancelBooking(null);
     say("Booking cancelled.");
   }
 
@@ -517,12 +518,15 @@ export default function MyBookings() {
 
               <div className={styles.actions}>
                 {active && (
-                  <button onClick={() => reschedule(b.id)}>Reschedule</button>
+                  <button type="button" onClick={() => reschedule(b.id)}>
+                    Reschedule
+                  </button>
                 )}
                 {active && (
                   <button
+                    type="button"
                     className={styles.danger}
-                    onClick={() => cancel(b.id)}
+                    onClick={() => setPendingCancelBooking(b)}
                   >
                     Cancel
                   </button>
@@ -559,6 +563,22 @@ export default function MyBookings() {
       <InvoiceModal
         invoice={selectedInvoice}
         onClose={() => setSelectedInvoice(null)}
+      />
+
+      {/* Cancel Booking Confirmation Modal */}
+      <ConfirmModal
+        open={Boolean(pendingCancelBooking)}
+        title="Cancel This Booking?"
+        message={
+          pendingCancelBooking
+            ? `Are you sure you want to cancel your ${pendingCancelBooking.service} booking (${pendingCancelBooking.id}) with ${pendingCancelBooking.garage}?`
+            : ""
+        }
+        confirmText="Yes, Cancel Booking"
+        cancelText="Keep Booking"
+        danger
+        onConfirm={confirmCancelBooking}
+        onCancel={() => setPendingCancelBooking(null)}
       />
     </>
   );

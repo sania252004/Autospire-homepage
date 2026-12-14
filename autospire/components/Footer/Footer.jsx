@@ -1,40 +1,89 @@
-import Logo from "@/components/Logo/Logo"; // adjust the path to wherever your Logo file lives
+import Logo from "@/components/Logo/Logo";
+import Icon from "@/components/Icon/Icon";
+import { BRAND, PHONE, TEL, EMAIL, ADDRESS } from "@/lib/data";
 import styles from "./Footer.module.css";
 
-export default function Footer() {
+export default function Footer({ home = "/" }) {
+  const year = new Date().getFullYear();
+
   return (
     <footer className={styles.footer}>
+      <div className="wrap">
+        <div className={styles.grid}>
+          {/* Column 1: Brand & Contact Summary */}
+          <div className={styles.brandCol}>
+            <a href={home} aria-label={`${BRAND} Home`}>
+              <Logo />
+            </a>
+            <p className={styles.tagline}>
+              Everything your car needs, all in one place. Compare verified UAE
+              workshops, book fixed-price services, or request itemised quotes.
+            </p>
+            <ul className={styles.contactMini}>
+              <li>
+                <Icon name="pin" size={16} />
+                <span>{ADDRESS}</span>
+              </li>
+              <li>
+                <Icon name="phone" size={16} />
+                <a href={TEL}>{PHONE}</a>
+              </li>
+              <li>
+                <Icon name="mail" size={16} />
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </li>
+            </ul>
+          </div>
 
-      {/* COPYRIGHT (the year is filled in automatically) */}
-      <p className={styles.copyright}>© {new Date().getFullYear()} Karevo. All rights reserved.</p>
+          {/* Column 2: Services */}
+          <div className={styles.linkCol}>
+            <h4>Services</h4>
+            <ul>
+              <li><a href={`${home}#services`}>General Servicing</a></li>
+              <li><a href={`${home}#services`}>Mechanical Repair</a></li>
+              <li><a href={`${home}#services`}>Brake Service</a></li>
+              <li><a href={`${home}#services`}>AC &amp; Climate Control</a></li>
+              <li><a href={`${home}#services`}>RTA Pre-Inspection</a></li>
+              <li><a href="/book?service=Car+Wash+and+Detailing">Car Wash and Detailing</a></li>
+            </ul>
+          </div>
 
-      {/* TEAL SHAPE ON THE RIGHT, with the tagline on top of it */}
-      <div className={styles.panel}>
+          {/* Column 3: Company & Resources (Includes Blogs & FAQs) */}
+          <div className={styles.linkCol}>
+            <h4>Company</h4>
+            <ul>
+              <li><a href={`${home}#about`}>About Us</a></li>
+              <li><a href={`${home}#how`}>How It Works</a></li>
+              <li><a href="/garages">Featured Garages</a></li>
+              <li><a href="/blog">Blogs</a></li>
+              <li><a href={`${home}#enquiry`}>Contact &amp; Enquiry</a></li>
+            </ul>
+          </div>
 
-        {/* the angled teal shape, drawn as a picture (you rarely need to edit this) */}
-        <svg className={styles.shape} viewBox="0 0 600 142" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="footerShape" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#20f4f4" />
-              <stop offset=".3" stopColor="#03edee" />
-              <stop offset=".8" stopColor="#05e6de" />
-              <stop offset="1" stopColor="#02d9d3" />
-            </linearGradient>
-            <linearGradient id="footerSlant" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#3ff0f4" stopOpacity=".55" />
-              <stop offset="1" stopColor="#3ff0f4" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M232 142 L260 142 L338 34 Q342 28 338 28 Z" fill="url(#footerSlant)" />
-          <path d="M260 142 L338 34 Q346 24 362 21 L545 0 L600 0 L600 142 Z" fill="url(#footerShape)" />
-        </svg>
-
-        {/* tagline and the small "K" logo mark */}
-        <div className={styles.tagline}>
-          <span>Drive Better. Service Smarter.</span>
-          <Logo size={72} text={false} color="#0b3558" />
+          {/* Column 4: For Garages & Support */}
+          <div className={styles.linkCol}>
+            <h4>Partners &amp; Support</h4>
+            <ul>
+              <li><a href="/partner-register">Become a Garage Partner</a></li>
+              <li><a href={`${home}#reviews`}>Customer Reviews</a></li>
+              <li><a href={`${home}#faqs`}>Help &amp; FAQs</a></li>
+              <li><a href="/blog">Car Care Guides &amp; Blogs</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+            </ul>
+          </div>
         </div>
 
+        <div className={styles.bottom}>
+          <p>© {year} {BRAND}. All rights reserved. British-Owned Automotive Marketplace in the UAE.</p>
+          <div className={styles.bottomLinks}>
+            <a href="/blog">Blogs</a>
+            <span>•</span>
+            <a href={`${home}#faqs`}>FAQs</a>
+            <span>•</span>
+            <a href={`${home}#enquiry`}>Support</a>
+          </div>
+        </div>
       </div>
     </footer>
   );

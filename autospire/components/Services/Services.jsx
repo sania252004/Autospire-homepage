@@ -1,19 +1,37 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon/Icon";
 import Slider from "@/components/Slider/Slider";
 import { services } from "@/lib/data";
 import styles from "./Services.module.css";
 
-// "open" = a function from page.jsx that opens a service pop-up
-export default function Services({ open }) {
-  // false = slider with arrows, true = every service in a grid
+export default function Services({ open, vehicle, emirate = "Dubai" }) {
+  const router = useRouter();
   const [showAll, setShowAll] = useState(false);
 
-  // One card per service. Clicking a card opens its pop-up.
+  function handleCardClick(service) {
+    if (service.id === "wash") {
+      const params = new URLSearchParams({ emirate });
+      if (vehicle) params.set("vehicle", vehicle);
+      params.set("service", service.title);
+      router.push(`/book?${params.toString()}`);
+      return;
+    }
+
+    if (typeof open === "function") {
+      open(service.id);
+    }
+  }
+
   const cards = services.map((service) => (
-    <button key={service.id} className={styles.card} onClick={() => open(service.id)}>
-      <Icon name={service.icon} size={42} sw={1.4} />
+    <button
+      key={service.id}
+      type="button"
+      className={styles.card}
+      onClick={() => handleCardClick(service)}
+    >
+      <Icon name={service.icon} size={42} sw={1.6} />
       <span>{service.title}</span>
     </button>
   ));
@@ -21,25 +39,25 @@ export default function Services({ open }) {
   return (
     <section id="services" className={styles.section}>
       <div className={`wrap ${styles.layout}`}>
-
-        {/* LEFT SIDE: title, text and button */}
         <div className={styles.intro}>
           <h2>Popular Services</h2>
           <p>Everything your car needs,<br />all in one place.</p>
 
-          <button className={`btn line ${styles.browseButton}`} onClick={() => setShowAll(!showAll)}>
+          <button
+            type="button"
+            className={`btn line ${styles.browseButton}`}
+            onClick={() => setShowAll(!showAll)}
+          >
             {showAll ? "Show Less" : "Browse All Services"}
             <Icon name={showAll ? "left" : "arrow"} size={18} sw={2.2} />
           </button>
         </div>
 
-        {/* RIGHT SIDE: either the grid of all services or the slider */}
         {showAll ? (
           <div className={styles.allGrid}>{cards}</div>
         ) : (
           <Slider variant="services" label="services">{cards}</Slider>
         )}
-
       </div>
     </section>
   );

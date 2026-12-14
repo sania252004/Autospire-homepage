@@ -20,7 +20,6 @@ export const sidebarLinks = [
   { label: "Quotes",          icon: "document", href: "/my-quotes" },
   { label: "Notifications",      icon: "bell",     href: "/notifications" },
   { label: "Profile & Settings", icon: "user",     href: "/account" },
-  { label: "Help & Support",     icon: "headset",  href: "/help" },
 ];
 export const premiumBox = {
   title: "Go Premium",

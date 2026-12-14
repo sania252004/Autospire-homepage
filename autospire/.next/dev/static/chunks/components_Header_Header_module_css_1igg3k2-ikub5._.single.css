@@ -12,10 +12,10 @@
 .Header-module__arFiJq__bar.Header-module__arFiJq__bar {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   max-width: none;
   height: 84px;
-  padding: 0 clamp(16px, 3.3vw, 48px);
+  padding: 0 clamp(16px, 2.8vw, 44px);
   display: grid;
 }
 
@@ -28,17 +28,18 @@
 }
 
 .Header-module__arFiJq__nav {
+  white-space: nowrap;
   grid-column: 2;
   justify-self: center;
   align-items: center;
-  gap: 30px;
-  font-size: .95rem;
+  gap: 20px;
+  font-size: .92rem;
   font-weight: 600;
   display: flex;
-  transform: translateX(-24px);
 }
 
-.Header-module__arFiJq__nav > button, .Header-module__arFiJq__dropdown > a {
+.Header-module__arFiJq__nav > a, .Header-module__arFiJq__nav > button, .Header-module__arFiJq__dropdown > a {
+  white-space: nowrap;
   align-items: center;
   gap: 5px;
   padding: 30px 0;
@@ -72,6 +73,7 @@
 }
 
 .Header-module__arFiJq__dropdownMenu a, .Header-module__arFiJq__dropdownMenu button {
+  text-align: left;
   border-radius: 8px;
   width: 100%;
   padding: 10px 12px;
@@ -85,10 +87,11 @@
 }
 
 .Header-module__arFiJq__right {
+  white-space: nowrap;
   grid-column: 3;
   justify-self: end;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   display: flex;
 }
 
@@ -111,6 +114,7 @@
 .Header-module__arFiJq__accountButton {
   border: 1.5px solid var(--teal);
   color: var(--teal);
+  white-space: nowrap;
   border-radius: 999px;
   align-items: center;
   gap: 6px;
@@ -177,7 +181,7 @@
   display: none;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1260px) {
   .Header-module__arFiJq__bar.Header-module__arFiJq__bar {
     height: 72px;
   }
@@ -199,12 +203,14 @@
   }
 
   .Header-module__arFiJq__mobileMenu button {
+    text-align: left;
     border-bottom: 1px solid #ffffff14;
     padding: 12px 4px;
     font-weight: 600;
   }
 
   .Header-module__arFiJq__mobileMenu a:not(.btn) {
+    text-align: left;
     border-bottom: 1px solid #ffffff14;
     padding: 12px 4px;
     font-weight: 600;

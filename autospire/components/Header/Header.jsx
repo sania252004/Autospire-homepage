@@ -40,17 +40,15 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
       <div className={`wrap ${styles.bar}`}>
 
         {/* LOGO */}
-        <a href={`${home}#top`} onClick={closeMobileMenu}>
+        <a href={home} onClick={closeMobileMenu}>
           <Logo />
         </a>
 
         {/* DESKTOP NAVIGATION */}
         <nav className={styles.nav} aria-label="Main">
 
-          {/* ABOUT */}
-          <a href={`${home}#how`}>About</a>
 
-          {/* SERVICES */}
+          {/* 2. SERVICES */}
           <div className={styles.dropdown}>
             <a href={`${home}#services`}>
               Services <Icon name="down" size={14} sw={2.6} />
@@ -69,31 +67,32 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
             </div>
           </div>
 
-          {/* GARAGES */}
+          {/* 3. GARAGES */}
           <div className={styles.dropdown}>
-            <a href={`${home}#garages`}>
+            <a href="/garages">
               Garages <Icon name="down" size={14} sw={2.6} />
             </a>
 
             <div className={styles.dropdownMenu}>
-              <a href={`${home}#garages`}>Featured Garages</a>
+              <a href="/garages">Featured Garages</a>
               <button type="button" onClick={() => handleTabClick("garage")}>
                 Find a Garage
               </button>
             </div>
           </div>
 
-          {/* COMPARE QUOTES */}
+          {/* 4. COMPARE QUOTES */}
           <button type="button" onClick={() => handleTabClick("quote")}>
             Compare Quotes
           </button>
 
-          {/* BLOG */}
-          <a href="/blog" target="_blank" rel="noopener noreferrer">
-            Blog
-          </a>
+          {/* 5. HOW IT WORKS */}
+          <a href={`${home}#how`}>How It Works</a>
 
-          {/* SUPPORT */}
+          {/* 6. ABOUT US (Scrolls to #about on homepage) */}
+          <a href={`${home}#about`}>About Us</a>
+
+          {/* 7. SUPPORT */}
           <div className={styles.dropdown}>
             <a href={`${home}#enquiry`}>
               Support <Icon name="down" size={14} sw={2.6} />
@@ -198,9 +197,9 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
       {/* MOBILE MENU */}
       {mobileOpen && (
         <div className={styles.mobileMenu}>
-          <a href={`${home}#how`} onClick={closeMobileMenu}>About</a>
+          <a href={home} onClick={closeMobileMenu}>Home</a>
           <a href={`${home}#services`} onClick={closeMobileMenu}>Services</a>
-          <a href={`${home}#garages`} onClick={closeMobileMenu}>Garages</a>
+          <a href="/garages" onClick={closeMobileMenu}>Garages</a>
 
           <button
             type="button"
@@ -211,8 +210,11 @@ export default function Header({ emirate, setEmirate, openService, goTab, home =
           >
             Compare Quotes
           </button>
-          <a href="/blog" onClick={closeMobileMenu}>Blog</a>
+          <a href={`${home}#how`} onClick={closeMobileMenu}>How It Works</a>
+          <a href={`${home}#about`} onClick={closeMobileMenu}>About Us</a>
           <a href={`${home}#enquiry`} onClick={closeMobileMenu}>Support</a>
+          <a href="/blog" onClick={closeMobileMenu}>Blog</a>
+
           {user ? (
             <>
               <a href="/account" onClick={closeMobileMenu} className="btn">My Account</a>

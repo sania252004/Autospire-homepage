@@ -9,7 +9,8 @@ export const fixedPrices = {
   "Battery Service": 350,
   "AC & Climate Control": 150,
   "RTA Pre-Inspection": 250,
-  "Car Wash": 65,
+  "Car Wash and Detailing": 65,
+  "Emergency Breakdown Assistance": 150
 };
 
 export const hasFixedPrice = (service) => fixedPrices[service] != null;

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import InvoiceModal from "@/components/InvoiceModal/InvoiceModal";
+import ConfirmModal from "@/components/ConfirmModal/ConfirmModal";
 import { carModels, carMakes, carYears } from "@/lib/data";
 import { pageBanner, quickActions, tabs, initialVehicles } from "@/lib/myVehiclesData";
 import {
@@ -187,7 +188,7 @@ function AddVehicleForm({ onAdd, onCancel }) {
 }
 
 /* ---------- 4) THE MAIN VEHICLE CARD ---------- */
-function VehicleCard({ v, canRemove, onChange, onRemove }) {
+function VehicleCard({ v, canRemove, onChange, onRequestRemove }) {
   const [copied, setCopied] = useState(false);
   const [kmInput, setKmInput] = useState("");
   const [kmMessage, setKmMessage] = useState({ text: "", bad: false });
@@ -293,7 +294,9 @@ function VehicleCard({ v, canRemove, onChange, onRemove }) {
             <Icon name="plus" size={16} sw={2} /> Change picture
           </button>
           {canRemove && (
-            <button className={`${styles.ghostBtn} ${styles.dangerBtn}`} onClick={onRemove}>Remove vehicle</button>
+            <button type="button" className={`${styles.ghostBtn} ${styles.dangerBtn}`} onClick={onRequestRemove}>
+              Remove vehicle
+            </button>
           )}
         </div>
 
@@ -477,6 +480,7 @@ function TyresBattery({ v, onChange, onInvoice }) {
 function Documents({ v, filter, setFilter, onChange }) {
   const [category, setCategory] = useState("Registration");
   const [error, setError] = useState("");
+  const [pendingDeleteDoc, setPendingDeleteDoc] = useState(null);
 
   const shown = filter === "All" ? v.documents : v.documents.filter((d) => d.category === filter);
 
@@ -488,6 +492,12 @@ function Documents({ v, filter, setFilter, onChange }) {
     setError("");
     const doc = { id: Date.now(), category, name: file.name, size: Math.max(1, Math.round(file.size / 1024)), date: todayISO(), url: URL.createObjectURL(file) };
     onChange((x) => ({ ...x, documents: [doc, ...x.documents] }));
+  }
+
+  function confirmDeleteDoc() {
+    if (!pendingDeleteDoc) return;
+    onChange((x) => ({ ...x, documents: x.documents.filter((y) => y.id !== pendingDeleteDoc.id) }));
+    setPendingDeleteDoc(null);
   }
 
   return (
@@ -524,9 +534,20 @@ function Documents({ v, filter, setFilter, onChange }) {
           {d.url
             ? <a className={styles.smallBtn} href={d.url} target="_blank" rel="noreferrer">View</a>
             : <span className={styles.sample}>Sample</span>}
-          <button className={styles.ghostBtn} onClick={() => onChange((x) => ({ ...x, documents: x.documents.filter((y) => y.id !== d.id) }))}>Delete</button>
+          <button type="button" className={styles.ghostBtn} onClick={() => setPendingDeleteDoc(d)}>Delete</button>
         </div>
       ))}
+
+      <ConfirmModal
+        open={Boolean(pendingDeleteDoc)}
+        title="Delete Document?"
+        message={pendingDeleteDoc ? `Are you sure you want to delete "${pendingDeleteDoc.name}"?` : ""}
+        confirmText="Yes, Delete"
+        cancelText="Keep File"
+        danger
+        onConfirm={confirmDeleteDoc}
+        onCancel={() => setPendingDeleteDoc(null)}
+      />
     </section>
   );
 }
@@ -590,6 +611,7 @@ export default function MyVehicles() {
   const [docFilter, setDocFilter] = useState("All");
   const [showAdd, setShowAdd] = useState(false);
   const [invoice, setInvoice] = useState(null);
+  const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
 
   const v = vehicles.find((x) => x.id === activeId) || vehicles[0];
   const attention = remindersOf(v).filter((r) => r.level !== "ok");
@@ -610,11 +632,11 @@ export default function MyVehicles() {
     }, 50);
   }
 
-  function removeVehicle() {
-    if (!window.confirm(`Remove ${v.make} ${v.model} and all its records?`)) return;
+  function confirmRemoveVehicle() {
     const rest = vehicles.filter((x) => x.id !== v.id);
     setVehicles(rest);
     setActiveId(rest[0].id);
+    setConfirmRemoveOpen(false);
   }
 
   function openDocs(category) {
@@ -656,7 +678,12 @@ export default function MyVehicles() {
 
         {showAdd && <AddVehicleForm onAdd={addVehicle} onCancel={() => setShowAdd(false)} />}
 
-        <VehicleCard v={v} canRemove={vehicles.length > 1} onChange={change} onRemove={removeVehicle} />
+        <VehicleCard
+          v={v}
+          canRemove={vehicles.length > 1}
+          onChange={change}
+          onRequestRemove={() => setConfirmRemoveOpen(true)}
+        />
 
         {/* needs-attention strip */}
         {attention.length > 0 && (
@@ -678,6 +705,18 @@ export default function MyVehicles() {
 
       {/* THE BILL POP-UP */}
       <InvoiceModal invoice={invoice} onClose={() => setInvoice(null)} />
+
+      {/* DELETE VEHICLE CONFIRMATION MODAL */}
+      <ConfirmModal
+        open={confirmRemoveOpen}
+        title="Delete Saved Vehicle?"
+        message={`Are you sure you want to remove ${v.year} ${v.make} ${v.model} (${v.reg}) and all its service records?`}
+        confirmText="Yes, Delete"
+        cancelText="Keep Vehicle"
+        danger
+        onConfirm={confirmRemoveVehicle}
+        onCancel={() => setConfirmRemoveOpen(false)}
+      />
     </>
   );
 }

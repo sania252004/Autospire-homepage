@@ -1,511 +1,177 @@
-/* ==========================================================
-   HOW IT WORKS + CUSTOMER REVIEWS — KAREVO V1.0
-   ========================================================== */
-
-/* ---------- 1. THE SECTION ---------- */
 .section {
   padding: 76px 0;
-  border-top: 1px solid #00D8E826;
-  background:
-    radial-gradient(700px 360px at 85% 0%, #008C9E38, transparent 65%),
-    radial-gradient(600px 320px at 5% 100%, #00D8E822, transparent 65%),
-    linear-gradient(180deg, #061A3A, #031027);
-  color: #FFFFFF;
+  background: radial-gradient(circle at 50% 0%, #0d2b5c 0%, #061836 65%, #041126 100%);
+  color: var(--white);
 }
 
-/* ---------- 2. SIDE-BY-SIDE LAYOUT ---------- */
-.splitGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(360px, 1fr);
-  gap: 32px;
-  align-items: stretch;
-}
-
-/* ---------- 3. LEFT COLUMN: ABOUT + HOW IT WORKS ---------- */
-.leftCol {
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
+  gap: 36px;
 }
 
+/* About banner */
 .aboutBanner {
-  background: linear-gradient(145deg, #061A3ACC, #031027E6);
-  border: 1px solid #00D8E833;
+  background: rgba(10, 31, 68, 0.72);
+  border: 1px solid rgba(0, 216, 232, 0.22);
   border-radius: 18px;
-  padding: 20px 24px;
-  margin-bottom: 30px;
-  text-align: left;
-}
-
-.aboutBanner p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: #E8EDF2;
+  padding: 24px 28px;
+  line-height: 1.7;
+  color: #d7e5f7;
+  font-size: 0.98rem;
 }
 
 .aboutBanner b {
-  color: #FFFFFF;
+  color: var(--white);
 }
 
-.aboutBanner span {
-  color: #00D8E8;
-  font-weight: 700;
-}
-
+/* Heading & Toggle */
 .head {
   text-align: center;
-  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .head h2 {
-  margin: 0 0 8px;
-  font-size: clamp(1.95rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
   font-weight: 800;
-  letter-spacing: -0.8px;
-  line-height: 1.12;
-  color: #FFFFFF;
+  letter-spacing: -0.02em;
 }
 
 .head p {
-  margin: 0 0 22px;
+  color: #9fb7d6;
   font-size: 1.02rem;
-  color: #E8EDF2;
 }
 
 .toggleWrap {
+  margin-top: 12px;
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px;
-  background: #031027;
-  border: 1px solid #00D8E833;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
   border-radius: 999px;
+  background: rgba(6, 22, 50, 0.88);
+  border: 1px solid rgba(0, 216, 232, 0.26);
 }
 
 .toggleBtn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 20px;
-  background: transparent;
-  border: 0;
+  gap: 8px;
+  padding: 11px 22px;
   border-radius: 999px;
-  color: #E8EDF2;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #b8cde8;
+  transition: all 0.2s ease;
 }
 
 .toggleBtn:hover {
-  color: #FFFFFF;
+  color: var(--white);
 }
 
 .toggleActive {
-  background: #00D8E8;
-  color: #061A3A;
-  font-weight: 700;
-  box-shadow: 0 4px 16px #00D8E844;
+  background: var(--teal);
+  color: #04172e;
+  box-shadow: 0 6px 20px rgba(0, 216, 232, 0.35);
 }
 
 .toggleActive:hover {
-  background: #64F4FF;
-  color: #061A3A;
+  color: #04172e;
 }
 
+/* 3-Column Step Cards */
 .cardsGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .stepCard {
-  min-width: 0;
-  padding: 24px 20px 26px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #061A3ACC, #031027E6);
-  border: 1px solid #00D8E82E;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  background: rgba(10, 32, 70, 0.72);
+  border: 1px solid rgba(0, 216, 232, 0.2);
+  border-radius: 18px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .stepCard:hover {
-  transform: translateY(-4px);
-  border-color: #00D8E8;
-  box-shadow: 0 18px 40px #03102799, 0 0 26px #00D8E822;
+  transform: translateY(-3px);
+  border-color: rgba(0, 216, 232, 0.5);
 }
 
 .cardTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
 }
 
 .iconBox {
-  display: grid;
-  place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #00D8E81F;
-  border: 1px solid #00D8E844;
-  color: #00D8E8;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 216, 232, 0.12);
+  border: 1px solid rgba(0, 216, 232, 0.3);
+  color: var(--teal);
 }
 
 .stepNum {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  color: #8796A866;
-  line-height: 1;
+  color: rgba(160, 189, 224, 0.28);
+  letter-spacing: -0.03em;
 }
 
 .stepCard h3 {
-  margin: 0 0 8px;
-  font-size: 1.06rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  line-height: 1.3;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
 }
 
 .stepCard p {
-  margin: 0;
-  color: #E8EDF2;
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #a9c0de;
 }
 
+/* CTA */
 .ctaRow {
   display: flex;
-  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
+  gap: 14px;
 }
 
 .secondaryBtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 11px 20px;
-  background: #031027;
-  border: 1px solid #8796A855;
+  gap: 8px;
+  padding: 12px 24px;
   border-radius: 12px;
-  color: #E8EDF2;
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid rgba(0, 216, 232, 0.35);
+  background: rgba(8, 28, 62, 0.8);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: all 0.2s ease;
 }
 
 .secondaryBtn:hover {
-  background: #061A3A;
-  border-color: #00D8E8;
-  color: #FFFFFF;
+  border-color: var(--teal);
+  color: var(--teal);
 }
 
-.primaryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 22px;
-  background: #00D8E8;
-  border-radius: 12px;
-  color: #061A3A;
-  font-size: 0.88rem;
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 8px 22px #00D8E838;
-}
-
-.primaryBtn:hover {
-  background: #64F4FF;
-}
-
-.disclaimer {
-  margin: 18px auto 0;
-  text-align: center;
-  color: #8796A8;
-  font-size: 0.74rem;
-  line-height: 1.48;
-  max-width: 600px;
-}
-
-/* ---------- 4. RIGHT COLUMN: CUSTOMER REVIEWS PANEL ---------- */
-.rightCol {
-  display: flex;
-  min-width: 0;
-}
-
-.reviewPanel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  width: 100%;
-  padding: 32px 28px 26px;
-  border-radius: 24px;
-  background:
-    radial-gradient(340px 220px at 100% 0%, #00D8E822, transparent 70%),
-    linear-gradient(160deg, #061A3AE6 0%, #031027F5 100%);
-  border: 1px solid #00D8E83B;
-  box-shadow: 0 24px 54px #031027A6, inset 0 1px 0 #64F4FF26;
-}
-
-.reviewTopBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  background: #00D8E814;
-  border: 1px solid #00D8E855;
-  border-radius: 999px;
-  color: #00D8E8;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-}
-
-.ratingPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: #031027;
-  border: 1px solid #8796A844;
-  font-size: 0.84rem;
-  color: #E8EDF2;
-}
-
-.ratingPill b {
-  color: #FFFFFF;
-  font-weight: 800;
-}
-
-.ratingPill span {
-  color: #8796A8;
-  font-size: 0.78rem;
-}
-
-.reviewHead h3 {
-  margin: 0 0 6px;
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1.18;
-  color: #FFFFFF;
-}
-
-.highlight {
-  color: #00D8E8;
-}
-
-.reviewHead p {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  color: #8796A8;
-}
-
-/* Single Full-Length Editorial Testimonial Card */
-.reviewCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-  gap: 20px;
-  margin: 0;
-  padding: 26px 24px 22px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #031027E0, #031027F8);
-  border: 1.5px solid #00D8E844;
-  box-shadow: 0 12px 30px #03102780, inset 0 1px 0 #64F4FF26;
-}
-
-.reviewCardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #00D8E816;
-  border: 1px solid #00D8E833;
-}
-
-.quoteGlyph {
-  font-family: Georgia, serif;
-  font-size: 3.8rem;
-  line-height: 0.55;
-  color: #00D8E840;
-  user-select: none;
-}
-
-.reviewText {
-  margin: auto 0;
-  color: #E8EDF2;
-  font-size: 1.04rem;
-  font-weight: 500;
-  line-height: 1.72;
-}
-
-.person {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 4px;
-  padding-top: 18px;
-  border-top: 1px solid #8796A82E;
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #00D8E8, #008C9E);
-  color: #061A3A;
-  font-size: 1.12rem;
-  font-weight: 800;
-  box-shadow: 0 0 0 3px #00D8E828;
-}
-
-.personMeta {
-  min-width: 0;
-  flex: 1;
-}
-
-.personMeta b {
-  display: block;
-  color: #FFFFFF;
-  font-size: 1.02rem;
-  font-weight: 700;
-}
-
-.personMeta small {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  color: #8796A8;
-  font-size: 0.82rem;
-}
-
-.verifiedDot {
-  display: inline-grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #00D8E826;
-  color: #00D8E8;
-}
-
-.slideCounter {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #00D8E8;
-  letter-spacing: 0.5px;
-}
-
-/* Slider Footer */
-.sliderFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 4px;
-}
-
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: #8796A84D;
-  cursor: pointer;
-  transition: width 0.22s ease, background 0.22s ease;
-}
-
-.dotActive {
-  width: 24px;
-  background: #00D8E8;
-}
-
-.arrows {
-  display: flex;
-  gap: 8px;
-}
-
-.arrowBtn {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #031027;
-  border: 1px solid #00D8E844;
-  color: #E8EDF2;
-  font-size: 1.05rem;
-  cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.arrowBtn:hover {
-  background: #00D8E8;
-  border-color: #00D8E8;
-  color: #061A3A;
-}
-
-/* ---------- 5. TABLETS AND PHONES ---------- */
-@media (max-width: 1120px) {
-  .splitGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 680px) {
-  .section {
-    padding: 52px 0;
-  }
+@media (max-width: 900px) {
   .cardsGrid {
     grid-template-columns: 1fr;
-  }
-  .reviewPanel {
-    padding: 24px 20px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stepCard {
-    transition: none;
-  }
-  .stepCard:hover {
-    transform: none;
   }
 }

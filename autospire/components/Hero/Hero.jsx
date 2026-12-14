@@ -100,10 +100,10 @@ const TABS = [
 
 const TRUST_POINTS = [
   { icon: "uk",          line1: "British Owned",   line2: "" },
-  { icon: "rta",         line1: "Verified",       line2: "Garages" },
-  { icon: "scale",       line1: "Compare",        line2: "Prices" },
+  { icon: "rta",         line1: "Verified Garages",       line2: "" },
+  { icon: "scale",       line1: "Compare Prices",        line2: "" },
   { icon: "diagnostics", line1: "Book Instantly", line2: "" },
-  { icon: "headset",     line1: "24/7 Support",   line2: "" },
+  { icon: "tag",     line1: "Transparent Pricing",   line2: "" },
 ];
 
 export default function Hero({
@@ -155,10 +155,11 @@ export default function Hero({
       <div className="wrap">
 
         <h1>
-          Your Complete<br />
-          <span className={styles.highlight}>Automotive Services<br />Marketplace</span> in the UAE
+          Everything your<br />
+          <span className={styles.highlight}>Car needs all in one place<br /></span>
         </h1>
-        <p className={styles.subtitle}>Compare garages, get competitive quotes<br />and book with confidence.</p>
+        <p className={styles.subtitle}>From routine servicing and repairs to tyres, brakes, air conditioning and emergency assistance,<br />Karevo makes finding and booking trusted automotive services across the UAE simpler.<br/>Compare garages, get competitive quotations and book with confidence. Get garage<br/>quotes for request quotations.
+</p>
 
         {/* THE THREE MAIN ACTIONS */}
         <div

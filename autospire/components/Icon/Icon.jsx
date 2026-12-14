@@ -5,11 +5,11 @@ const ICONS = {
   brakes: (<><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.5" /><path d="M12 6.5v.01M12 17.5v.01M6.5 12h.01M17.5 12h.01M16.5 3.2A10 10 0 0 1 21 8" /></>),
   tyres: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="1.8" /><path d="M12 6v4.2M12 13.8V18M6.8 9l3.6 2.1M13.6 12.9 17.2 15M6.8 15l3.6-2.1M13.6 11.1 17.2 9" /></>),
   diagnostics: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
-  battery: <path d="M3 8h18v12H3zM7 8V5h3v3M14 8V5h3v3M12 12v4M10 14h4" />,
+  battery: <path d="M3 8h18v12H3zM7 8V5h3v3M14 8V5h3v3M12 12v4M10 14h4" />, 
   ac: <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M3 10.5l3.2 1-.7 3.3M21 13.5l-3.2-1 .7-3.3" />,
   body: (<><rect x="2" y="2" width="16" height="6" rx="2" /><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" /><rect x="8" y="16" width="4" height="6" rx="1" /></>),
   rta: (<><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5l8-3Z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>),
-
+  breakdown: (<><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4M12 17h.01" /></>),
   /* ----- general ----- */
   car: (<><path d="M5 17H3a1 1 0 0 1-1-1v-4a3.7 3.7 0 0 1 .2-1.1L3.6 7.9A1.5 1.5 0 0 1 5 7h8.2a2 2 0 0 1 1.5.7L17 10s3 .6 4.5 1A2 2 0 0 1 23 13v3a1 1 0 0 1-1 1h-2M9 17h6" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>),
   search: (<><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></>),

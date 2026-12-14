@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon/Icon";
+import ConfirmModal from "@/components/ConfirmModal/ConfirmModal";
 import { garages } from "@/lib/data";
 import { garagePhone } from "@/lib/bookData";
 import { loadBookings } from "@/lib/bookingStore";
@@ -206,6 +207,7 @@ export default function MyGarage() {
   const [favIds, setFavIds] = useState([]);
   const [usage, setUsage] = useState({});
   const [search, setSearch] = useState("");
+  const [pendingRemoveFav, setPendingRemoveFav] = useState(null);
 
   useEffect(() => {
     setSavedIds(loadIds(SAVED_KEY, STARTER_SAVED));
@@ -233,11 +235,23 @@ export default function MyGarage() {
     storeIds(SAVED_KEY, next);
   }
 
-  function toggleFavourite(id) {
-    const exists = favIds.includes(id);
-    const next = exists ? favIds.filter((x) => x !== id) : [id, ...favIds];
+  function handleToggleFavourite(garage) {
+    const exists = favIds.includes(garage.id);
+    if (exists) {
+      setPendingRemoveFav(garage);
+      return;
+    }
+    const next = [garage.id, ...favIds];
     setFavIds(next);
     storeIds(FAV_KEY, next);
+  }
+
+  function confirmRemoveFavourite() {
+    if (!pendingRemoveFav) return;
+    const next = favIds.filter((x) => x !== pendingRemoveFav.id);
+    setFavIds(next);
+    storeIds(FAV_KEY, next);
+    setPendingRemoveFav(null);
   }
 
   const favourites = favIds
@@ -351,7 +365,7 @@ export default function MyGarage() {
                   times={usage[garage.name]}
                   saved={savedIds.includes(garage.id)}
                   onSave={() => save(garage.id)}
-                  onRemoveFav={() => toggleFavourite(garage.id)}
+                  onRemoveFav={() => setPendingRemoveFav(garage)}
                 />
               ))}
             </div>
@@ -380,7 +394,7 @@ export default function MyGarage() {
                 saved
                 favourite={favIds.includes(garage.id)}
                 onRemove={() => remove(garage.id)}
-                onToggleFavourite={() => toggleFavourite(garage.id)}
+                onToggleFavourite={() => handleToggleFavourite(garage)}
               />
             ))}
           </div>
@@ -421,12 +435,28 @@ export default function MyGarage() {
                 saved={false}
                 favourite={favIds.includes(garage.id)}
                 onSave={() => save(garage.id)}
-                onToggleFavourite={() => toggleFavourite(garage.id)}
+                onToggleFavourite={() => handleToggleFavourite(garage)}
               />
             ))}
           </div>
         </section>
       </div>
+
+      {/* REMOVE FROM FAVOURITES CONFIRMATION MODAL */}
+      <ConfirmModal
+        open={Boolean(pendingRemoveFav)}
+        title="Remove from Favourites?"
+        message={
+          pendingRemoveFav
+            ? `Are you sure you want to remove ${pendingRemoveFav.name} from your favourite garages?`
+            : ""
+        }
+        confirmText="Yes, Remove"
+        cancelText="Keep in Favourites"
+        danger
+        onConfirm={confirmRemoveFavourite}
+        onCancel={() => setPendingRemoveFav(null)}
+      />
     </>
   );
 }

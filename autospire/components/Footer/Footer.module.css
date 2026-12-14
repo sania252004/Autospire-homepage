@@ -1,32 +1,123 @@
-/* ==========================================================
-   FOOTER STYLES
-   Sections below: the bar, copyright, turquoise panel, tagline,
-   then phones.
-   ========================================================== */
+.footer {
+  background: #031027;
+  border-top: 1px solid rgba(0, 216, 232, 0.22);
+  color: #c5d7ee;
+  padding: 64px 0 32px;
+}
 
-/* ---------- 1. The footer bar ---------- */
-.footer{position:relative;z-index:2;display:flex;align-items:center;min-height:124px;background:#031027}
+.grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
 
-/* thin glowing line along the top edge */
-.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent 0,#00D8E844 45%,#00D8E8 78%)}
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-/* ---------- 2. Copyright text (left) ---------- */
-.copyright{position:relative;z-index:1;margin:0 0 0 28px;color:var(--grey);font-size:.85rem}
+.tagline {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #9fb7d6;
+  max-width: 340px;
+}
 
-/* ---------- 3. Turquoise panel (right half of the footer) ---------- */
-.panel{position:absolute;right:0;bottom:0;width:50%;min-width:540px;height:calc(100% + 18px)}
-.shape{position:absolute;inset:0;width:100%;height:100%;display:block}
+.contactMini {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.88rem;
+}
 
-/* ---------- 4. Tagline and logo mark, placed on top of the shape ---------- */
-.tagline{position:absolute;left:56%;right:2%;top:18px;bottom:0;display:flex;align-items:center;gap:16px;color:#061A3A;font-weight:600;font-size:clamp(12px,1.12vw,14.5px);white-space:nowrap}
-.logoMark{width:clamp(34px,4.3vw,52px);height:auto;flex:none}
+.contactMini li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6e4f7;
+}
 
-/* ---------- 5. Phones: stack everything, flat turquoise band ---------- */
-@media(max-width:900px){
-  .footer{flex-direction:column;align-items:stretch;padding-top:16px}
-  .copyright{margin:0 20px 16px}
-  .panel{position:relative;width:100%;min-width:0;height:auto;background:linear-gradient(180deg,#64F4FF,#00D8E8)}
-  .shape{display:none}
-  .tagline{position:static;justify-content:center;padding:18px 20px;font-size:14px}
-  .logoMark{width:38px}
+.contactMini svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.contactMini a:hover {
+  color: var(--teal);
+}
+
+.linkCol h4 {
+  color: var(--white);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.linkCol ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.linkCol a {
+  font-size: 0.9rem;
+  color: #a9c0de;
+  transition: color 0.18s ease;
+}
+
+.linkCol a:hover {
+  color: var(--teal);
+}
+
+.bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: #8ea8c9;
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bottomLinks a {
+  color: #b7cde8;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.bottomLinks a:hover {
+  color: var(--teal);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

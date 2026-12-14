@@ -16,7 +16,12 @@ import {
 } from "@/lib/data";
 import styles from "./Enquiry.module.css";
 
-/* turns "2023 Mercedes-Benz GLC" into { year, make, model } */
+const PARTNER_HIGHLIGHTS = [
+  "Direct bookings & itemized quote requests",
+  "Full control over services, bays & pricing",
+  "Verified badge to grow your customer base",
+];
+
 function parseVehicle(text) {
   const parts = (text || "").split(" ");
   const year = /^\d{4}$/.test(parts[0]) ? parts[0] : "";
@@ -53,157 +58,6 @@ function ThankYou({ onSendAnother }) {
   );
 }
 
-/* ---------- NEW: THE "PARTNER WITH" POP-UP ---------- */
-function PartnerModal({ onClose }) {
-  const [sent, setSent] = useState(false);
-
-  // pressing the Esc key closes the pop-up
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.target));
-    setSent(true);
-  }
-
-  return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="partner-title"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          className={styles.close}
-          onClick={onClose}
-          aria-label="Close"
-        >
-          ✕
-        </button>
-
-        {sent ? (
-          <div
-            className={`${styles.form} ${styles.success} ${styles.partnerForm}`}
-          >
-            <Icon name="check" size={40} sw={2.4} />
-            <h3 id="partner-title">Thank you!</h3>
-            <p>
-              We have received your details. The {BRAND} partner team will
-              review them and contact you shortly.
-            </p>
-            <button type="button" className="btn line" onClick={onClose}>
-              Close
-            </button>
-          </div>
-        ) : (
-          <>
-            <h3 id="partner-title">Partner with {BRAND}</h3>
-            <p className={styles.modalIntro}>
-              Own or manage a garage? Tell us about it and we will get in touch
-              about joining the {BRAND} marketplace.
-            </p>
-
-            <form
-              className={`${styles.form} ${styles.partnerForm}`}
-              onSubmit={handleSubmit}
-            >
-              <label>
-                Name
-                <input
-                  name="name"
-                  required
-                  maxLength={120}
-                  placeholder="Garage or business name"
-                />
-              </label>
-
-              <label>
-                Registration number
-                <input
-                  name="registration"
-                  required
-                  maxLength={60}
-                  placeholder="Trade licence or registration number"
-                />
-              </label>
-              <label>
-                Phone
-                <input
-                  type="tel"
-                  name="phone"
-                  required
-                  maxLength={16}
-                  pattern="^(?:\+971|00971|0)?[\s\-]?5[024568][\s\-]?\d{3}[\s\-]?\d{4}$"
-                  title="Enter a valid UAE mobile number (e.g., 050 123 4567 or +971 50 123 4567)"
-                  placeholder="e.g. +971 50 123 4567"
-                />
-              </label>
-              <label>
-                Address
-                <input
-                  name="address"
-                  required
-                  maxLength={200}
-                  placeholder="Street, area and city"
-                />
-              </label>
-
-              <label>
-                Email
-                <input
-                  name="email"
-                  required
-                  type="email"
-                  maxLength={255}
-                  placeholder="garage@email.com"
-                />
-              </label>
-
-              <label>
-                Location
-                <select name="location" required defaultValue="">
-                  <option value="" disabled>
-                    Select emirate
-                  </option>
-                  {emirates.map((name) => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label>
-                Comments
-                <textarea
-                  name="comments"
-                  rows={4}
-                  maxLength={1000}
-                  placeholder="Tell us about your garage: services, car brands, number of bays..."
-                />
-              </label>
-
-              <button className="btn" type="submit">
-                Send Partner Enquiry <Icon name="arrow" size={18} sw={2.2} />
-              </button>
-            </form>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// vehicle, service and emirate are shared with the Hero search box (they come from page.jsx)
 export default function Enquiry({
   vehicle,
   setVehicle,
@@ -213,15 +67,12 @@ export default function Enquiry({
   setEmirate,
 }) {
   const [sent, setSent] = useState(false);
-  const [partnerOpen, setPartnerOpen] = useState(false);
 
   const first = parseVehicle(vehicle);
   const [make, setMake] = useState(first.make);
   const [model, setModel] = useState(first.model);
   const [year, setYear] = useState(first.year);
 
-  // Sync automatically whenever a vehicle is selected in Hero (logged-in saved vehicle or manual pick)
-  // and reset to empty when logged out / cleared
   useEffect(() => {
     if (!vehicle) {
       setMake("");
@@ -238,7 +89,6 @@ export default function Enquiry({
     }
   }, [vehicle]);
 
-  // change one dropdown and tell the page (the shared vehicle is only set when all three are chosen)
   function update(nextMake, nextModel, nextYear) {
     setMake(nextMake);
     setModel(nextModel);
@@ -257,43 +107,92 @@ export default function Enquiry({
 
   return (
     <section id="enquiry" className={styles.section}>
-      <div className={`wrap ${styles.layout}`}>
-        <div className={styles.intro}>
-          <h2>Enquiry</h2>
-          <p>Tell us what your car needs and we will get back to you fast.</p>
+      <div className={`wrap ${styles.layout}`} style={{ alignItems: "stretch" }}>
+        <div
+          className={styles.intro}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "24px",
+          }}
+        >
+          <div>
+            <h2>Enquiry</h2>
+            <p>Tell us what your car needs and we will get back to you fast.</p>
 
-          <ul className={styles.contactList}>
-            <ContactItem icon="phone" label="Call us">
-              <a href={TEL}>{PHONE}</a>
-            </ContactItem>
-            <ContactItem icon="mail" label="Email">
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </ContactItem>
-            <ContactItem icon="pin" label="Location">
-              {ADDRESS}
-            </ContactItem>
-            <ContactItem icon="clock" label="Opening hours">
-              {HOURS.map(({ days, time }) => (
-                <div key={days}>
-                  {days}: {time}
-                </div>
-              ))}
-            </ContactItem>
-          </ul>
+            <ul className={styles.contactList} style={{ marginTop: "20px" }}>
+              <ContactItem icon="phone" label="Call us">
+                <a href={TEL}>{PHONE}</a>
+              </ContactItem>
+              <ContactItem icon="mail" label="Email">
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </ContactItem>
+              <ContactItem icon="pin" label="Location">
+                {ADDRESS}
+              </ContactItem>
+              <ContactItem icon="clock" label="Opening hours">
+                {HOURS.map(({ days, time }) => (
+                  <div key={days}>
+                    {days}: {time}
+                  </div>
+                ))}
+              </ContactItem>
+            </ul>
+          </div>
 
-          <div className={styles.partner}>
-            <h3>Own a garage?</h3>
-            <p>
-              Join the {BRAND} marketplace and get new customers sending jobs
-              your way.
-            </p>
-            <button
-              type="button"
-              className="btn line"
-              onClick={() => setPartnerOpen(true)}
+          {/* GARAGE PARTNER BOX WITH CLEAR TOP SPACING */}
+          <div
+            id="partner"
+            className={styles.partner}
+            style={{
+              marginTop: "12px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            }}
+          >
+            <div>
+              <h3>Grow Your Garage with {BRAND}.</h3>
+              <p style={{ marginBottom: "14px" }}>
+                Connect with more UAE drivers and grow your workshop through {BRAND}.
+              </p>
+
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: "0 0 18px",
+                  display: "grid",
+                  gap: "8px",
+                  fontSize: "0.88rem",
+                }}
+              >
+                {PARTNER_HIGHLIGHTS.map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span style={{ color: "var(--teal)", display: "inline-flex" }}>
+                      <Icon name="check" size={14} sw={2.8} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href="/partner-register"
+              className="btn"
+              style={{ alignSelf: "flex-start" }}
             >
-              Partner with {BRAND}
-            </button>
+              Become a Garage Partner
+            </a>
           </div>
         </div>
 
@@ -332,7 +231,6 @@ export default function Enquiry({
               </label>
             </div>
 
-            {/* vehicle: make and model, then year and service */}
             <div className={styles.twoColumns}>
               <label>
                 Make
@@ -402,8 +300,6 @@ export default function Enquiry({
           </form>
         )}
       </div>
-
-      {partnerOpen && <PartnerModal onClose={() => setPartnerOpen(false)} />}
     </section>
   );
 }

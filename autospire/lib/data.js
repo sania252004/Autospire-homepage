@@ -1,11 +1,10 @@
 /* ---------- 1. CONTACT DETAILS ---------- */
-export const BRAND = "Karevo";           // name next to the logo
-export const PHONE = "+971 4 000 0000";     // phone number shown on the page
-export const TEL = "tel:+97140000000";      // same number, no spaces (used when someone taps to call)
-export const EMAIL = "hello@karevo.ko";
+export const BRAND = "Karevo";
+export const PHONE = "+971 4 000 0000";
+export const TEL = "tel:+97140000000";
+export const EMAIL = "support@karevo.ae";
 export const ADDRESS = "Dubai, United Arab Emirates";
 
-// opening hours shown in the Enquiry section
 export const HOURS = [
   { days: "Monday – Friday",          time: "8:00am – 8:00pm" },
   { days: "Saturday",                 time: "9:00am – 6:00pm" },
@@ -16,12 +15,7 @@ export const HOURS = [
 export const emirates = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"];
 export const vehicles = ["Toyota", "Nissan", "Honda", "Hyundai", "Kia", "Ford", "Chevrolet", "Mitsubishi", "Mazda", "Lexus", "BMW", "Mercedes-Benz", "Audi", "Land Rover", "Porsche", "Other"];
 
-/* ---------- 3. SERVICES ----------
-   id     = a short unique name (don't use spaces)
-   title  = the name shown on the card
-   icon   = which icon to show (names are in components/Icon/Icon.jsx)
-   long   = the description in the pop-up
-   points = the ticked list in the pop-up */
+/* ---------- 3. SERVICES ---------- */
 export const services = [
   {
     id: "general", title: "General Servicing", icon: "servicing",
@@ -69,65 +63,84 @@ export const services = [
     points: ["RTA pre-check checklist", "Defect rectification", "Testing bay escort", "Pickup and delivery"],
   },
   {
-    id: "wash", title: "Car Wash", icon: "car",
+    id: "wash", title: "Car Wash and Detailing", icon: "car",
     long: "Keep your car spotless inside and out against UAE dust and heat. Book an exterior foam wash, deep interior vacuum, steam sanitisation or full detailing at a verified bay or right at your doorstep. Packages from AED 65.",
     points: ["Exterior snow-foam wash", "Deep interior vacuum & wipe-down", "Steam & AC vent sanitisation", "Doorstep mobile wash available"],
   },
+  {
+    id: "breakdown", title: "Emergency Breakdown Assistance", icon: "breakdown",
+    long: "Stranded on the road? Our 24/7 breakdown service gets you moving again with on-site jump-starts, tyre changes, fuel delivery and towing to a nearby garage.",
+    points: ["24/7 roadside assistance", "On-site jump-starts", "Tyre changes & fuel delivery", "Towing to a nearby garage"],
+  },
 ];
 
-/* ---------- 4. GARAGES (SAMPLES: replace with real listings) ----------
-   id      = number. The photo is public/images/garage-<id>.jpg
-   name    = garage name
-   rating  = stars, e.g. 4.8
-   reviews = number of reviews, written as text, e.g. "2.4k"
-   area    = neighbourhood shown on the card
-   emirate = which emirate it is in
-   from    = starting price in AED
-   address, hours, about, offers = shown in the pop-up */
+/* ---------- 4. GARAGES ---------- */
 export const garages = [
   { id: 1, name: "AutoPro Garage", premium: true, rating: 4.8, reviews: "2.4k", area: "Dubai Marina", emirate: "Dubai", from: 199,
     address: "Dubai Marina, Dubai", hours: "Open daily 8am to 8pm",
     about: "Full-service workshop covering routine servicing, brakes, AC and diagnostics for all major brands, with itemised quotes and a written warranty.",
-    offers: ["General Servicing", "Brake Service", "AC & Climate Control", "Diagnostics & Electrical", "Car Wash"],
+    offers: ["General Servicing", "Brake Service", "AC & Climate Control", "Diagnostics & Electrical", "Car Wash and Detailing"],
     distanceKm: 2.5, nextSlot: "Today 5:00 PM", warranty: "12 months", collection: true, completion: "2 hours", jobs: 1840,
     brands: ["BMW", "Mercedes-Benz", "Audi", "Toyota", "Lexus"], specialities: ["European cars", "Brakes", "AC"],
     included: ["Oil & filter change", "Multi-point inspection", "Fluid top-up"] },
   { id: 2, name: "Elite Auto Care", rating: 4.7, reviews: "1.8k", area: "Al Quoz", emirate: "Dubai", from: 179,
     address: "Al Quoz Industrial Area, Dubai", hours: "Open Mon to Sat 8am to 7pm",
     about: "Trade-licensed Al Quoz workshop known for fast turnaround on mechanical repairs, tyres and pre-purchase checks.",
-    offers: ["Mechanical Repair", "Tyres & Alignment", "Diagnostics & Electrical", "General Servicing"],
+    offers: ["Mechanical Repair", "Tyres & Alignment", "Diagnostics & Electrical", "General Servicing", "Car Wash and Detailing"],
     distanceKm: 4.1, nextSlot: "Today 6:30 PM", warranty: "6 months", collection: false, completion: "3 hours", jobs: 1320,
     brands: ["Toyota", "Nissan", "Honda", "Hyundai"], specialities: ["Japanese cars", "Mechanical repair", "Tyres"],
     included: ["Oil & filter change", "Tyre rotation", "Brake check"] },
   { id: 3, name: "SpeedFit Garage", rating: 4.8, reviews: "1.1k", area: "Business Bay", emirate: "Dubai", from: 189,
     address: "Business Bay, Dubai", hours: "Open daily 9am to 8pm",
     about: "Mobile and in-garage service with doorstep pickup and delivery, specialising in batteries, tyres and quick servicing.",
-    offers: ["Battery Service", "Tyres & Alignment", "General Servicing", "RTA Pre-Inspection", "Car Wash"],
+    offers: ["Battery Service", "Tyres & Alignment", "General Servicing", "RTA Pre-Inspection", "Car Wash and Detailing"],
     distanceKm: 5.8, nextSlot: "Tomorrow 9:00 AM", warranty: "12 months", collection: true, completion: "2-3 hours", jobs: 960,
     brands: ["BMW", "Audi", "Porsche", "Toyota"], specialities: ["Batteries", "Quick service", "Mobile van"],
     included: ["Oil & filter change", "Battery test", "Tyre pressure check"] },
   { id: 4, name: "Prime Motors Workshop", rating: 4.6, reviews: "980", area: "Industrial Area", emirate: "Sharjah", from: 169,
     address: "Industrial Area, Sharjah", hours: "Open Mon to Sat 8am to 7pm",
     about: "Experienced Sharjah workshop for engine, transmission and suspension work, with photo updates during every job.",
-    offers: ["Mechanical Repair", "Brake Service", "Body & Paint", "General Servicing", "Car Wash"],
+    offers: ["Mechanical Repair", "Brake Service", "Body & Paint", "General Servicing", "Car Wash and Detailing"],
     distanceKm: 18, nextSlot: "Tomorrow 10:00 AM", warranty: "6 months", collection: false, completion: "4 hours", jobs: 720,
     brands: ["Nissan", "Mitsubishi", "Ford", "Chevrolet"], specialities: ["Engine & gearbox", "Suspension"],
     included: ["Oil & filter change", "Suspension check", "Photo updates"] },
   { id: 5, name: "Gulf Wheels Service", rating: 4.9, reviews: "3.1k", area: "Mussafah", emirate: "Abu Dhabi", from: 209,
     address: "Mussafah, Abu Dhabi", hours: "Open daily 8am to 9pm",
     about: "Large Abu Dhabi service centre with RTA test preparation, bodywork and paint, and certified technicians.",
-    offers: ["RTA Pre-Inspection", "Body & Paint", "AC & Climate Control", "Mechanical Repair", "Car Wash"],
+    offers: ["RTA Pre-Inspection", "Body & Paint", "AC & Climate Control", "Mechanical Repair", "General Servicing", "Car Wash and Detailing"],
     distanceKm: 140, nextSlot: "Today 4:00 PM", warranty: "24 months", collection: true, completion: "1 day", jobs: 3050,
     brands: ["Toyota", "Lexus", "Land Rover", "Mercedes-Benz", "BMW"], specialities: ["RTA tests", "Body & paint", "Luxury cars"],
     included: ["Full inspection", "Oil & filter change", "Free car wash"] },
   { id: 6, name: "Crown Auto Works", rating: 4.7, reviews: "760", area: "Al Jurf", emirate: "Ajman", from: 159,
     address: "Al Jurf, Ajman", hours: "Open Mon to Sat 8am to 6pm",
     about: "Friendly Ajman garage offering affordable servicing, brakes and battery replacement with clear upfront pricing.",
-    offers: ["General Servicing", "Brake Service", "Battery Service", "Tyres & Alignment", "Car Wash"],
+    offers: ["General Servicing", "Brake Service", "Battery Service", "Tyres & Alignment", "Car Wash and Detailing"],
     distanceKm: 38, nextSlot: "Tomorrow 11:30 AM", warranty: "3 months", collection: false, completion: "3 hours", jobs: 540,
     brands: ["Hyundai", "Kia", "Nissan", "Honda"], specialities: ["Budget servicing", "Brakes"],
     included: ["Oil & filter change", "Brake inspection"] },
+  { id: 7, name: "Jumeirah Auto Care", premium: true, rating: 4.9, reviews: "1.6k", area: "Umm Suqeim", emirate: "Dubai", from: 219,
+    address: "Umm Suqeim Road, Al Quoz 3, Dubai", hours: "Open daily 8am to 9pm",
+    about: "Dealer-alternative servicing and detailing centre in Dubai with OEM parts, digital health checks and free valet pickup.",
+    offers: ["General Servicing", "Car Wash and Detailing", "Brake Service", "AC & Climate Control", "RTA Pre-Inspection"],
+    distanceKm: 3.4, nextSlot: "Today 4:30 PM", warranty: "12 months", collection: true, completion: "2 hours", jobs: 1520,
+    brands: ["Toyota", "Lexus", "Mercedes-Benz", "BMW", "Land Rover"], specialities: ["Logbook servicing", "Detailing", "Valet pickup"],
+    included: ["Synthetic oil & filter", "36-point digital check", "Exterior foam wash"] },
+  { id: 8, name: "Al Barsha Motor Works", rating: 4.8, reviews: "1.3k", area: "Al Barsha", emirate: "Dubai", from: 175,
+    address: "Al Barsha South, Dubai", hours: "Open daily 8am to 8pm",
+    about: "Trusted neighbourhood workshop for minor and major car servicing, diagnostics and deep interior detailing.",
+    offers: ["General Servicing", "Car Wash and Detailing", "Mechanical Repair", "Diagnostics & Electrical", "Battery Service"],
+    distanceKm: 6.2, nextSlot: "Today 6:00 PM", warranty: "12 months", collection: true, completion: "2.5 hours", jobs: 1190,
+    brands: ["Toyota", "Nissan", "Honda", "Hyundai", "Kia", "Ford"], specialities: ["Minor & major service", "Japanese & Korean"],
+    included: ["Oil & OEM filter", "Brake & tyre check", "Fluid top-up"] },
+  { id: 9, name: "Deira Express Servicing", rating: 4.7, reviews: "940", area: "Deira", emirate: "Dubai", from: 155,
+    address: "Al Khabaisi, Deira, Dubai", hours: "Open Mon to Sat 8am to 8pm",
+    about: "Fast-bay service and wash centre offering transparent fixed-price oil changes, full servicing and steam detailing.",
+    offers: ["General Servicing", "Car Wash and Detailing", "Tyres & Alignment", "Brake Service"],
+    distanceKm: 11.5, nextSlot: "Tomorrow 8:30 AM", warranty: "6 months", collection: false, completion: "90 mins", jobs: 890,
+    brands: ["Toyota", "Nissan", "Mitsubishi", "Mazda", "Hyundai"], specialities: ["Express servicing", "Steam detailing"],
+    included: ["Oil & filter change", "Air filter clean", "Vacuum & wash"] },
 ];
+
 /* ---------- 5. REVIEWS ---------- */
 export const reviews = [
   {
@@ -162,10 +175,7 @@ export const reviews = [
   },
 ];
 
-/* ---------- 6. HOW IT WORKS: the 4 steps ----------
-   icon  = icon name
-   line1 = first line of text under the circle
-   line2 = second line (leave "" for just one line) */
+/* ---------- 6. HOW IT WORKS: the 4 steps ---------- */
 export const steps = [
   { icon: "car",      line1: "Choose Your Vehicle",   line2: "or Request a Quote" },
   { icon: "scale",    line1: "Compare Garages",       line2: "& Prices" },
@@ -209,10 +219,9 @@ export const carModels = {
   "Other": ["Other"],
 };
 export const carMakes = Object.keys(carModels);
-export const carYears = Array.from({ length: 28 }, (_, i) => String(2026 - i));   // 2026 down to 2000
+export const carYears = Array.from({ length: 28 }, (_, i) => String(2026 - i));
 
-/* ---------- 8. SAVED VEHICLES (SAMPLE: later this comes from the customer's account) ----------
-   primary: true = the one pre-selected on the homepage. Make this list empty ([]) to test a new visitor. */
+/* ---------- 8. SAVED VEHICLES ---------- */
 export const savedVehicles = [
   { id: 1, year: 2023, make: "Mercedes-Benz", model: "GLC",          reg: "Dubai • 12345",   primary: true },
   { id: 2, year: 2020, make: "Toyota",        model: "Land Cruiser", reg: "Dubai • A 67890" },

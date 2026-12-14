@@ -72,7 +72,7 @@ function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle })
       </button>
 
       <div className={styles.cardActions}>
-        <button type="button" className={styles.viewBtn} onClick={onOpen}>View Garage</button>
+        <button type="button" className={styles.viewBtn} onClick={onOpen}>View </button>
         <button type="button" className={styles.bookBtn} onClick={onBook}>Book</button>
       </div>
     </article>

@@ -3,8 +3,10 @@ import { useState } from "react";
 import Header from "@/components/Header/Header";
 import Hero from "@/components/Hero/Hero";
 import Services from "@/components/Services/Services";
-import Garages from "@/components/Garages/Garages";
 import HowItWorks from "@/components/HowItWorks/HowItWorks";
+import Garages from "@/components/Garages/Garages";
+import WhyChooseAndReviews from "@/components/WhyChooseAndReviews/WhyChooseAndReviews";
+import Faqs from "@/components/Faqs/Faqs";
 import Enquiry from "@/components/Enquiry/Enquiry";
 import Footer from "@/components/Footer/Footer";
 import ServiceModal from "@/components/ServiceModal/ServiceModal";
@@ -84,9 +86,11 @@ export default function Page() {
           onIssueChange={setIssue}
           onPhotosChange={setPhotos}
         />
-        <Services open={setOpenServiceId} />
-        <Garages open={openGarageDetails} note={garageNote} goTab={goToTab} />
+        <Services open={setOpenServiceId} vehicle={vehicle} emirate={emirate} />
         <HowItWorks />
+        <Garages open={openGarageDetails} note={garageNote} goTab={goToTab} />
+        <WhyChooseAndReviews />
+        <Faqs />
         <Enquiry
           vehicle={vehicle} setVehicle={setVehicle}
           service={service} setService={setService}
