@@ -9,6 +9,7 @@ export const fixedPrices = {
   "Battery Service": 350,
   "AC & Climate Control": 150,
   "RTA Pre-Inspection": 250,
+  "Car Wash": 65,
 };
 
 export const hasFixedPrice = (service) => fixedPrices[service] != null;
