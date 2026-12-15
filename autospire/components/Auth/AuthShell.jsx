@@ -3,7 +3,7 @@ import Logo from "@/components/Logo/Logo";
 import styles from "./Auth.module.css";
 
 const BENEFITS = [
-  { icon: "scale", title: "Compare competing quotes",  text: "3 verified garages send itemised quotations." },
+  { icon: "scale", title: "Compare suitable quotes",  text: "3 verified garages send itemised quotations." },
   { icon: "tag",   title: "Book at a fixed price",     text: "See the price before you pay." },
   { icon: "car",   title: "Every vehicle in one place", text: "Reminders, history and documents." },
 ];

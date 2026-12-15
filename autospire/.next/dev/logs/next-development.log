@@ -1,2 +1,32 @@
-{"timestamp":"00:00:02.636","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:10.034","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:02.646","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:02:10.311","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:06:39.884","source":"Server","level":"LOG","message":"✓ Compiled in 37ms"}
+{"timestamp":"00:06:55.105","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"00:10:49.430","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"00:10:51.448","source":"Server","level":"LOG","message":"✓ Compiled in 20ms"}
+{"timestamp":"00:10:53.144","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:10:54.239","source":"Server","level":"LOG","message":"✓ Compiled in 14ms"}
+{"timestamp":"00:10:56.084","source":"Server","level":"LOG","message":"✓ Compiled in 13ms"}
+{"timestamp":"00:13:32.168","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:14:24.841","source":"Server","level":"LOG","message":"✓ Compiled in 16ms"}
+{"timestamp":"00:14:35.296","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}
+{"timestamp":"00:14:40.418","source":"Server","level":"LOG","message":"✓ Compiled in 14ms"}
+{"timestamp":"00:16:19.259","source":"Server","level":"LOG","message":"✓ Compiled in 12ms"}
+{"timestamp":"00:16:22.905","source":"Server","level":"LOG","message":"✓ Compiled in 15ms"}
+{"timestamp":"00:16:25.417","source":"Server","level":"LOG","message":"✓ Compiled in 18ms"}
+{"timestamp":"00:16:29.729","source":"Server","level":"LOG","message":"✓ Compiled in 14ms"}
+{"timestamp":"00:16:34.599","source":"Server","level":"LOG","message":"✓ Compiled in 16ms"}
+{"timestamp":"00:16:41.586","source":"Server","level":"LOG","message":"✓ Compiled in 16ms"}
+{"timestamp":"00:16:55.248","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"00:17:03.086","source":"Server","level":"LOG","message":"✓ Compiled in 14ms"}
+{"timestamp":"00:17:04.351","source":"Server","level":"LOG","message":"✓ Compiled in 13ms"}
+{"timestamp":"00:17:27.649","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"00:17:34.359","source":"Server","level":"LOG","message":"✓ Compiled in 16ms"}
+{"timestamp":"00:17:36.163","source":"Server","level":"LOG","message":"✓ Compiled in 20ms"}
+{"timestamp":"00:17:43.776","source":"Server","level":"LOG","message":"✓ Compiled in 34ms"}
+{"timestamp":"00:17:50.847","source":"Server","level":"LOG","message":"✓ Compiled in 12ms"}
+{"timestamp":"00:17:53.548","source":"Server","level":"LOG","message":"✓ Compiled in 15ms"}
+{"timestamp":"00:18:03.388","source":"Server","level":"LOG","message":"✓ Compiled in 17ms"}
+{"timestamp":"00:18:08.281","source":"Server","level":"LOG","message":"✓ Compiled in 16ms"}
+{"timestamp":"00:21:03.372","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"00:21:04.424","source":"Server","level":"LOG","message":"✓ Compiled in 11ms"}

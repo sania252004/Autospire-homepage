@@ -96,7 +96,7 @@ export const blogPosts = [
     author: "Karevo Editorial Team",
     title: "Fixed-Price Servicing vs. Itemised Quotes: Which Should You Choose?",
     excerpt:
-      "Routine oil changes and scheduled maintenance work best with upfront fixed pricing—while electrical or suspension faults call for competing workshop quotes.",
+      "Routine oil changes and scheduled maintenance work best with upfront fixed pricing—while electrical or suspension faults call for suitable workshop quotes.",
     coverGradient: "linear-gradient(135deg, #031027 0%, #008C9E 100%)",
     highlights: [
       "Use fixed-price booking for oil changes, brake pads, AC gas, and batteries",
@@ -109,7 +109,7 @@ export const blogPosts = [
         body: "Standard maintenance items have predictable parts and labour times. Locking in a fixed price upfront means you know the exact dirham total—including 5% VAT—before handing over your keys.",
       },
       {
-        heading: "When Competing Quotations Save You Money",
+        heading: "When Suitable Quotations Save You Money",
         body: "For engine warning lights, gearbox issues, or suspension knocks, requesting itemised quotes from multiple verified workshops lets you compare labour rates, part brands, and workmanship warranties side by side.",
       },
     ],

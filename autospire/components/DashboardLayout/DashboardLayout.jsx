@@ -13,7 +13,7 @@ import styles from "./DashboardLayout.module.css";
 
 const PAGE_COPY = {
   "my-quotes": {
-    eyebrow: "COMPETING QUOTATIONS",
+    eyebrow: "PREPARING QUOTATIONS",
     title: "Sign in to view & compare your quotes",
     desc: "Receive itemised parts, labour, and VAT breakdowns from verified UAE workshops and lock in your best offer.",
   },

@@ -84,8 +84,8 @@ const TABS = [
   },
   {
     id: "quote", icon: "chat", label: "Request Quotations",
-    tag: "COMPARE QUOTES", desc: "Describe the problem. Garages compete for your job.",
-    explainer: "Competing quotations: your request goes to suitable garages. They send itemised quotes (parts, labour, VAT) and you pick the best.",
+    tag: "COMPARE QUOTES", desc: "Describe the problem. Garages provide quotes for your job.",
+    explainer: "Providing quotations: your request goes to suitable garages. They send itemised quotes (parts, labour, VAT) and you pick the best.",
     servicePlaceholder: "Service type (optional)",
     buttonText: "Request Quotes", steps: quoteJourney,
   },

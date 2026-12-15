@@ -55,22 +55,22 @@ const SELLING_POINTS = [
   {
     icon: "choice",
     title: "More Choice",
-    desc: "Discover participating garages across the UAE in one place.",
+    desc: "All UAE garages, one place",
   },
   {
     icon: "transparency",
     title: "Greater Transparency",
-    desc: "Compare clear fixed prices and itemized quotations before confirming.",
+    desc: "Compare fixed prices and itemized quotes.",
   },
   {
     icon: "convenience",
     title: "Convenience",
-    desc: "Book services online without endless phone calls.",
+    desc: "Book services online - skip endless calls.",
   },
   {
     icon: "confidence",
     title: "Confidence",
-    desc: "See garage information, ratings and genuine customer feedback.",
+    desc: "Check garage information, ratings and reviews.",
   },
 ];
 
@@ -105,7 +105,7 @@ export default function WhyChooseAndReviews() {
           <div className={styles.leftCol}>
             <div className={styles.header}>
               <span className={styles.eyebrow}>WHY CHOOSE KAREVO</span>
-              <h2>Car Care, Without the Complications.</h2>
+              <h2>Car Care, Without Complications.</h2>
               <p className={styles.tagline}>
                 KAREVO – Everything Your Car Needs. All in One Place.
               </p>

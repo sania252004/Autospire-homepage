@@ -150,7 +150,7 @@ export default function MyQuotes() {
         <p>
           {singleGarageId
             ? "Review your itemised quotation from your selected garage."
-            : "Compare competing quotations, choose your garage and track the job."}
+            : "Compare suitable quotations, choose your garage and track the job."}
         </p>
       </section>
 

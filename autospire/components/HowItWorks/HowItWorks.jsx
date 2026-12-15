@@ -122,12 +122,6 @@ function HowItWorks() {
     <section id="how" className={styles.section}>
       <div className="wrap">
         <div className={styles.container}>
-          {/* ABOUT INTRO BANNER */}
-          <div className={styles.aboutBanner}>
-            <p>
-              <b>Karevo</b> is a British-owned automotive services marketplace that makes car care in the UAE simpler and more transparent. Whether you need routine servicing, brake repairs, AC work or an RTA pre-inspection, you can explore verified garages, compare prices and ratings, and book with confidence. Choose a fixed-price service and book your slot instantly, or describe the problem and let garages compete for it.
-            </p>
-          </div>
 
           {/* HEADER & OPTION TOGGLE */}
           <header className={styles.head}>
