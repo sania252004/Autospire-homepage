@@ -1,7 +1,7 @@
 .footer {
-  background: #031027;
+  background: #061A3A;
   border-top: 1px solid rgba(0, 216, 232, 0.22);
-  color: #c5d7ee;
+  color: #E8EDF2;
   padding: 64px 0 32px;
 }
 
@@ -22,7 +22,7 @@
 .tagline {
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #9fb7d6;
+  color: #8796A8;
   max-width: 340px;
 }
 
@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #d6e4f7;
+  color: #E8EDF2;
 }
 
 .contactMini svg {
@@ -67,13 +67,21 @@
   gap: 11px;
 }
 
-.linkCol a {
+.linkCol a,
+.linkCol button {
   font-size: 0.9rem;
-  color: #a9c0de;
+  color: #8796A8;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: color 0.18s ease;
 }
 
-.linkCol a:hover {
+.linkCol a:hover,
+.linkCol button:hover {
   color: var(--teal);
 }
 
@@ -85,7 +93,7 @@
   justify-content: space-between;
   gap: 14px;
   font-size: 0.84rem;
-  color: #8ea8c9;
+  color: #8796A8;
 }
 
 .bottomLinks {
@@ -94,13 +102,21 @@
   gap: 10px;
 }
 
-.bottomLinks a {
-  color: #b7cde8;
+.bottomLinks a,
+.bottomLinks button {
+  color: #E8EDF2;
+  font-size: inherit;
   font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
   transition: color 0.18s ease;
 }
 
-.bottomLinks a:hover {
+.bottomLinks a:hover,
+.bottomLinks button:hover {
   color: var(--teal);
 }
 

@@ -1,7 +1,7 @@
 /* [project]/components/Footer/Footer.module.css [app-client] (css) */
 .Footer-module__rnk_JG__footer {
-  color: #c5d7ee;
-  background: #031027;
+  color: #e8edf2;
+  background: #061a3a;
   border-top: 1px solid #00d8e838;
   padding: 64px 0 32px;
 }
@@ -21,7 +21,7 @@
 }
 
 .Footer-module__rnk_JG__tagline {
-  color: #9fb7d6;
+  color: #8796a8;
   max-width: 340px;
   font-size: .92rem;
   line-height: 1.65;
@@ -37,7 +37,7 @@
 }
 
 .Footer-module__rnk_JG__contactMini li {
-  color: #d6e4f7;
+  color: #e8edf2;
   align-items: center;
   gap: 10px;
   display: flex;
@@ -68,18 +68,24 @@
   display: grid;
 }
 
-.Footer-module__rnk_JG__linkCol a {
-  color: #a9c0de;
+.Footer-module__rnk_JG__linkCol a, .Footer-module__rnk_JG__linkCol button {
+  color: #8796a8;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
   font-size: .9rem;
   transition: color .18s;
 }
 
-.Footer-module__rnk_JG__linkCol a:hover {
+.Footer-module__rnk_JG__linkCol a:hover, .Footer-module__rnk_JG__linkCol button:hover {
   color: var(--teal);
 }
 
 .Footer-module__rnk_JG__bottom {
-  color: #8ea8c9;
+  color: #8796a8;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
@@ -95,13 +101,19 @@
   display: flex;
 }
 
-.Footer-module__rnk_JG__bottomLinks a {
-  color: #b7cde8;
+.Footer-module__rnk_JG__bottomLinks a, .Footer-module__rnk_JG__bottomLinks button {
+  color: #e8edf2;
+  font-size: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
   font-weight: 600;
   transition: color .18s;
 }
 
-.Footer-module__rnk_JG__bottomLinks a:hover {
+.Footer-module__rnk_JG__bottomLinks a:hover, .Footer-module__rnk_JG__bottomLinks button:hover {
   color: var(--teal);
 }
 

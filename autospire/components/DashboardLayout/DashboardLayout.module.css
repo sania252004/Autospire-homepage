@@ -1,6 +1,6 @@
 .layout{
   --ink:#061A3A;        /* dark text */
-  --muted:#8796A8;      /* secondary text (labels, small text) */
+  --muted:#64748B;      /* secondary text (labels, small text) */
   --line:#E8EDF2;       /* thin divider lines */
   --blue:#061A3A;       /* links and icons on light pages */
   --teal-dark:#008C9E;  /* turquoise used on the light background */
@@ -25,7 +25,7 @@
   flex-direction: column;
   position: relative;
   overflow-x: hidden;
-  background-color: #031027;
+  background-color: #061A3A;
   background-image:
     radial-gradient(circle at 18% 22%, rgba(0, 216, 232, 0.16) 0%, transparent 42%),
     radial-gradient(circle at 82% 78%, rgba(0, 140, 158, 0.22) 0%, transparent 48%),
@@ -174,7 +174,7 @@
 .perksList small {
   display: block;
   font-size: 0.82rem;
-  color: #8796A8;
+  color: #64748B;
   line-height: 1.4;
 }
 
@@ -214,7 +214,7 @@
 
 .rightSub {
   margin: 0 0 26px;
-  color: #8796A8;
+  color: #64748B;
   font-size: 0.92rem;
   line-height: 1.55;
   max-width: 32ch;

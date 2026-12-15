@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Icon from "@/components/Icon/Icon";
 import styles from "./Faqs.module.css";
 
@@ -54,15 +55,49 @@ const FAQ_ITEMS = [
   },
 ];
 
-export default function Faqs() {
+export default function Faqs({ open = false, onClose }) {
   const [openIndex, setOpenIndex] = useState(0);
 
-  return (
-    <section id="faqs" className={styles.section}>
-      <div className="wrap">
+  useEffect(() => {
+    if (!open) return;
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") onClose?.();
+    }
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="faqs-modal-title"
+      onClick={onClose}
+    >
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className={styles.closeBtn}
+          onClick={onClose}
+          aria-label="Close FAQs"
+        >
+          <Icon name="close" size={18} sw={2.2} />
+        </button>
+
         <div className={styles.header}>
           <span className={styles.eyebrow}>FREQUENTLY ASKED QUESTIONS</span>
-          <h2>Everything You Need to Know</h2>
+          <h2 id="faqs-modal-title">Everything You Need to Know</h2>
           <p>Clear answers on bookings, payments, cancellations and garage standards.</p>
         </div>
 
@@ -88,6 +123,7 @@ export default function Faqs() {
           })}
         </div>
       </div>
-    </section>
+    </div>,
+    document.body
   );
 }

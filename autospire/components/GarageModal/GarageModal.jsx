@@ -5,7 +5,7 @@ import Icon from "@/components/Icon/Icon";
 import styles from "./GarageModal.module.css";
 
 export default function GarageModal({ garage, onClose, goTab }) {
-  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
+  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#061A3A)`;
 
   return (
     <Modal wide onClose={onClose}>

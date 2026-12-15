@@ -24,7 +24,7 @@
   background: #FFFFFF;
   border-radius: 22px;
   border: 1px solid #061A3A14;
-  box-shadow: 0 18px 45px #03102712;
+  box-shadow: 0 18px 45px #061A3A12;
   padding: 32px;
 }
 
@@ -49,7 +49,7 @@
 
 .sub {
   margin: 0 0 22px;
-  color: #8796A8;
+  color: #64748B;
   font-size: 0.94rem;
   line-height: 1.5;
 }
@@ -112,7 +112,7 @@
 .methodText small {
   display: block;
   font-size: 0.84rem;
-  color: #8796A8;
+  color: #64748B;
   margin-top: 2px;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .upiHint {
-  color: #8796A8;
+  color: #64748B;
   font-size: 0.84rem;
 }
 
@@ -252,7 +252,7 @@
 }
 
 .summaryList dt {
-  color: #8796A8;
+  color: #64748B;
 }
 
 .summaryList dd {
@@ -334,7 +334,7 @@
 }
 
 .successSub {
-  color: #8796A8;
+  color: #64748B;
   margin: 0 0 22px;
   line-height: 1.5;
 }
@@ -357,7 +357,7 @@
 }
 
 .receiptBox span {
-  color: #8796A8;
+  color: #64748B;
 }
 
 .receiptBox b {

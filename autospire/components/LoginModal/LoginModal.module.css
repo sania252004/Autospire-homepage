@@ -72,7 +72,7 @@
   padding: 0 14px;
   border-radius: 12px;
   border: 1.5px solid #00D8E844;
-  background: #031027;
+  background: #061A3A;
   color: #FFFFFF;
   font: inherit;
   font-size: 0.98rem;
@@ -281,7 +281,7 @@
 .perksList small {
   display: block;
   font-size: 0.82rem;
-  color: #8796A8;
+  color: #64748B;
   margin-top: 2px;
 }
 
@@ -317,7 +317,7 @@
 .rightSub {
   margin: 0 0 6px;
   font-size: 0.88rem;
-  color: #8796A8;
+  color: #64748B;
   line-height: 1.5;
   max-width: 28ch;
 }

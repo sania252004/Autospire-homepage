@@ -2,7 +2,7 @@
    BOOK A SERVICE — KAREVO V1.0
    ========================================================== */
 
-.banner{padding:32px 40px;background:linear-gradient(135deg,#061A3A 0%,#031027 100%);color:#FFFFFF;border-bottom:1px solid #00D8E826}
+.banner{padding:32px 40px;background:linear-gradient(135deg,#061A3A 0%,#061A3A 100%);color:#FFFFFF;border-bottom:1px solid #00D8E826}
 .banner h1{color:#FFFFFF;font-size:2.5rem;font-weight:800;margin-bottom:4px}
 .banner p{color:#E8EDF2;font-size:1.05rem}
 .page {
@@ -17,19 +17,19 @@
 
 /* progress */
 .progress{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0}
-.progress li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:#8796A8;border-top:4px solid #8796A844;padding-top:8px}
-.progress li span{width:24px;height:24px;border-radius:50%;background:#E8EDF2;border:1px solid #8796A866;color:#8796A8;display:grid;place-items:center;font-size:.78rem;font-weight:800}
+.progress li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:#64748B;border-top:4px solid #64748B44;padding-top:8px}
+.progress li span{width:24px;height:24px;border-radius:50%;background:#E8EDF2;border:1px solid #64748B66;color:#64748B;display:grid;place-items:center;font-size:.78rem;font-weight:800}
 .progressDone{color:#061A3A!important;border-top-color:#00D8E8!important}
 .progressDone span{background:#00D8E8!important;border-color:#00D8E8!important;color:#061A3A!important}
 
 /* cards and text */
-.card{background:#FFFFFF;border:1px solid #8796A833;border-radius:16px;box-shadow:0 4px 16px #03102712;padding:18px 20px;display:grid;gap:14px}
+.card{background:#FFFFFF;border:1px solid #64748B33;border-radius:16px;box-shadow:0 4px 16px #061A3A12;padding:18px 20px;display:grid;gap:14px}
 .cardHead,.headRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cardHead h3{color:#061A3A;font-size:1.3rem;font-weight:700}
 .title{color:#061A3A;font-size:1.6rem;font-weight:800}
-.sub{color:#8796A8;margin-top:2px}
+.sub{color:#64748B;margin-top:2px}
 .label{color:#061A3A;font-size:1rem;font-weight:700;margin:0}
-.hint{color:#8796A8;font-size:.9rem}
+.hint{color:#64748B;font-size:.9rem}
 .note{display:flex;align-items:center;gap:8px;background:#E8EDF2;border:1px solid #00D8E855;color:#061A3A;border-radius:10px;padding:10px 14px;font-size:.92rem}
 .error{color:#061A3A;font-weight:700;font-size:.9rem}
 .linkBtn{color:#008C9E;font-weight:700;font-size:.9rem;text-decoration:underline}
@@ -42,7 +42,7 @@
 .field input{
   width:100%;
   height:44px;
-  border:1.5px solid #8796A855;
+  border:1.5px solid #64748B55;
   background-color:#FFFFFF;
   border-radius:10px;
   padding:0 14px;
@@ -64,7 +64,7 @@
   background-size:16px;
 }
 
-.field input::placeholder{color:#8796A8;font-weight:400}
+.field input::placeholder{color:#64748B;font-weight:400}
 
 .field select:hover:not(:disabled),
 .field input:hover:not(:disabled){border-color:#008C9E}
@@ -73,13 +73,13 @@
 .field input:focus{
   outline:none;
   border-color:#00D8E8;
-  box-shadow:0 0 0 3px rgba(0,216,232,.16);
+  box-shadow:0 0 0 3px rgba(0, 216, 232,.16);
 }
 
 .field select:disabled,
 .field input:disabled{
   background-color:#E8EDF2;
-  color:#8796A8;
+  color:#64748B;
   cursor:not-allowed;
 }
 
@@ -94,10 +94,10 @@
 .quoteBox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#E8EDF2;border:1px solid #00D8E855;border-radius:12px;padding:14px 16px;color:#061A3A}
 .quoteBox svg{color:#008C9E;flex:none}
 .quoteBox div{flex:1;min-width:220px}
-.quoteBox p{color:#8796A8;font-size:.9rem;margin-top:2px}
+.quoteBox p{color:#64748B;font-size:.9rem;margin-top:2px}
 
 /* garage cards */
-.garageCard{display:flex;justify-content:space-between;align-items:stretch;gap:20px;background:#FFFFFF;border:1px solid #8796A833;border-radius:16px;box-shadow:0 4px 16px #03102712;padding:18px 20px;color:#061A3A}
+.garageCard{display:flex;justify-content:space-between;align-items:stretch;gap:20px;background:#FFFFFF;border:1px solid #64748B33;border-radius:16px;box-shadow:0 4px 16px #061A3A12;padding:18px 20px;color:#061A3A}
 .gMain{display:grid;gap:10px;flex:1;min-width:0;align-content:start}
 .gName{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .gName b{font-size:1.15rem}
@@ -109,29 +109,29 @@
 .gFacts svg{color:#008C9E}
 .chipOk,.chipWarn{justify-self:start;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 12px}
 .chipOk{background:#00D8E822;color:#061A3A;border:1px solid #00D8E8}
-.chipWarn{background:#E8EDF2;color:#8796A8}
-.gPrice{display:grid;gap:2px;justify-items:end;align-content:center;text-align:right;border-left:1px solid #8796A833;padding-left:20px;min-width:170px}
-.gPrice small{color:#8796A8;font-size:.8rem}
+.chipWarn{background:#E8EDF2;color:#64748B}
+.gPrice{display:grid;gap:2px;justify-items:end;align-content:center;text-align:right;border-left:1px solid #64748B33;padding-left:20px;min-width:170px}
+.gPrice small{color:#64748B;font-size:.8rem}
 .gPrice b{font-size:1.7rem;font-weight:800;color:#061A3A}
 .gPrice .primaryBtn{margin-top:10px;justify-self:end}
 
 /* date and time */
 .dayRow{display:flex;flex-wrap:wrap;gap:8px}
-.dayBtn,.timeBtn{border:1.5px solid #8796A855;background:#E8EDF2;color:#061A3A;font-weight:600;border-radius:12px;padding:10px 16px}
+.dayBtn,.timeBtn{border:1.5px solid #64748B55;background:#E8EDF2;color:#061A3A;font-weight:600;border-radius:12px;padding:10px 16px}
 .dayBtn:hover,.timeBtn:hover:not(:disabled){border-color:#00D8E8}
 .on{border-color:#00D8E8!important;background:#061A3A!important;color:#FFFFFF!important;box-shadow:0 0 0 2px #00D8E844}
 .timeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .timeBtn{display:grid;gap:2px;justify-items:center}
 .timeBtn:disabled{opacity:.45;cursor:not-allowed;background:#E8EDF2}
-.timeBtn small{font-size:.7rem;color:#8796A8;font-weight:500}
+.timeBtn small{font-size:.7rem;color:#64748B;font-weight:500}
 .check{display:flex;align-items:center;gap:10px;color:#061A3A;font-size:.95rem}
 
 /* review */
 .summary,.breakdown{margin:0;display:grid;gap:8px;padding:14px 16px;background:#E8EDF2;border-radius:12px;color:#061A3A}
 .summary div,.breakdown div{display:flex;justify-content:space-between;gap:16px}
-.summary dt,.breakdown dt{color:#8796A8}
+.summary dt,.breakdown dt{color:#64748B}
 .summary dd,.breakdown dd{margin:0;font-weight:600;text-align:right}
-.totalRow{border-top:1px solid #8796A855;padding-top:8px;font-size:1.2rem}
+.totalRow{border-top:1px solid #64748B55;padding-top:8px;font-size:1.2rem}
 .totalRow dt{color:#061A3A!important;font-weight:700}
 .totalRow dd{font-weight:800!important}
 
@@ -145,7 +145,7 @@
 @media(max-width:900px){
   .formGrid{grid-template-columns:minmax(0,1fr)}
   .garageCard{flex-direction:column}
-  .gPrice{border-left:0;padding-left:0;border-top:1px solid #8796A833;padding-top:12px;justify-items:start;text-align:left}
+  .gPrice{border-left:0;padding-left:0;border-top:1px solid #64748B33;padding-top:12px;justify-items:start;text-align:left}
   .gPrice .primaryBtn{justify-self:start}
 }
 @media(max-width:700px){

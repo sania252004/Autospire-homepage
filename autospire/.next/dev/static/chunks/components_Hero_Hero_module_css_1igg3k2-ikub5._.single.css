@@ -1,7 +1,7 @@
 /* [project]/components/Hero/Hero.module.css [app-client] (css) */
 .Hero-module__PgAKtG__hero {
   --brand-teal: #00d8e8;
-  background: linear-gradient(90deg,#031027 30%,#031027b8 58%,#03102740 100%), url("/images/hero.jpg") right center/cover no-repeat,
+  background: linear-gradient(90deg,#061a3a 30%,#061a3ab8 58%,#061a3a40 100%), url("/images/hero.jpg") right center/cover no-repeat,
   radial-gradient(900px 520px at 85% 35%,#008c9e55,transparent 62%),
   radial-gradient(700px 400px at 0% 100%,#00d8e833,transparent 60%),var(--navy);
   padding: 54px 0 0;
@@ -35,7 +35,7 @@
 
 .Hero-module__PgAKtG__actionCard {
   text-align: left;
-  background: linear-gradient(#061a3ae6, #031027e6);
+  background: linear-gradient(#061a3ae6, #061a3ae6);
   border: 1.5px solid #00d8e840;
   border-radius: 16px;
   align-items: flex-start;
@@ -105,7 +105,7 @@
   border-radius: 16px;
   max-width: 960px;
   padding: 18px;
-  box-shadow: 0 20px 60px #03102788;
+  box-shadow: 0 20px 60px #061a3a88;
 }
 
 .Hero-module__PgAKtG__explainer {
@@ -140,7 +140,7 @@
   min-height: 90px;
   color: var(--navy);
   background: #e8edf2;
-  border: 1.5px solid #8796a866;
+  border: 1.5px solid #64748b66;
   border-radius: 12px;
   margin-top: 12px;
   padding: 12px 14px;
@@ -153,7 +153,7 @@
 }
 
 .Hero-module__PgAKtG__problem::placeholder {
-  color: #8796a8;
+  color: #64748b;
 }
 
 .Hero-module__PgAKtG__actionRow {
@@ -193,7 +193,7 @@
 }
 
 .Hero-module__PgAKtG__journey {
-  border-top: 1px dashed #8796a866;
+  border-top: 1px dashed #64748b66;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-top: 16px;
@@ -338,7 +338,7 @@
 
 .Hero-module__PgAKtG__photoBox {
   background: #e8edf2;
-  border: 1.5px dashed #8796a8;
+  border: 1.5px dashed #64748b;
   border-radius: 12px;
   margin-top: 12px;
   padding: 12px 14px;
@@ -353,7 +353,7 @@
 }
 
 .Hero-module__PgAKtG__photoHead small {
-  color: #8796a8;
+  color: #64748b;
 }
 
 .Hero-module__PgAKtG__photoThumbs {
@@ -363,7 +363,7 @@
 }
 
 .Hero-module__PgAKtG__thumb {
-  border: 1px solid #8796a855;
+  border: 1px solid #64748b55;
   border-radius: 10px;
   width: 84px;
   height: 84px;
@@ -458,7 +458,7 @@
 .Hero-module__PgAKtG__savedCard {
   cursor: pointer;
   background: #fff;
-  border: 1.5px solid #8796a866;
+  border: 1.5px solid #64748b66;
   border-radius: 14px;
   justify-content: space-between;
   align-items: center;
@@ -497,7 +497,7 @@
 }
 
 .Hero-module__PgAKtG__savedCardLeft small {
-  color: #8796a8;
+  color: #64748b;
   font-size: .82rem;
   display: block;
 }
@@ -520,7 +520,7 @@
 }
 
 .Hero-module__PgAKtG__removeBtn {
-  color: #8796a8;
+  color: #64748b;
   cursor: pointer;
   background: none;
   border: 0;
@@ -546,7 +546,7 @@
 
 .Hero-module__PgAKtG__addBox {
   background: #e8edf2;
-  border: 1px solid #8796a833;
+  border: 1px solid #64748b33;
   border-radius: 14px;
   padding: 14px;
 }
@@ -564,7 +564,7 @@
   font: inherit;
   color: #061a3a;
   background: #fff;
-  border: 1px solid #8796a866;
+  border: 1px solid #64748b66;
   border-radius: 10px;
   flex: 1;
   padding: 11px 14px;

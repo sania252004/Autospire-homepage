@@ -92,7 +92,7 @@ export default function CompareModal({ list, onClose }) {
                 <div key={g.id} className={styles.headCell}>
                   <div
                     className={styles.headPhoto}
-                    style={{ backgroundImage: `url(/images/garage-${g.id}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)` }}
+                    style={{ backgroundImage: `url(/images/garage-${g.id}.jpg), linear-gradient(135deg,#2a5aa0,#061A3A)` }}
                   />
                   <div className={styles.headName}>
                     <b>{g.name}</b>

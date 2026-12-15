@@ -3,14 +3,14 @@
    ========================================================== */
 
 /* ---------- 1. Dark blurred overlay ---------- */
-.overlay{position:fixed;inset:0;z-index:100;background:#031027D9;backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;overflow-y:auto}
+.overlay{position:fixed;inset:0;z-index:100;background:#061A3AD9;backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;overflow-y:auto}
 
 /* ---------- 2. The box ---------- */
-.modal{position:relative;width:min(560px,100%);background:linear-gradient(160deg,#061A3A,#031027);border:1px solid #00D8E855;border-radius:20px;padding:34px;box-shadow:0 30px 80px #031027cc;max-height:92vh;overflow-y:auto;color:#FFFFFF}
+.modal{position:relative;width:min(560px,100%);background:linear-gradient(160deg,#061A3A,#061A3A);border:1px solid #00D8E855;border-radius:20px;padding:34px;box-shadow:0 30px 80px #061A3Acc;max-height:92vh;overflow-y:auto;color:#FFFFFF}
 .modal.wide{width:min(760px,100%);padding:0;overflow:hidden auto}
 
 /* ---------- 3. The round × button ---------- */
-.closeButton{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#031027CC;color:#FFFFFF;border:1px solid #8796A866;z-index:2}
+.closeButton{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#061A3ACC;color:#FFFFFF;border:1px solid #64748B66;z-index:2}
 .closeButton:hover{background:#00D8E8;border-color:#00D8E8;color:#061A3A}
 
 /* ---------- 4. Phones ---------- */

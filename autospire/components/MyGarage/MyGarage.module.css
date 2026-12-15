@@ -44,7 +44,7 @@
   gap: 14px;
   padding: 18px 20px;
   background: #FFFFFF;
-  border: 1px solid #8796A833;
+  border: 1px solid #64748B33;
   border-radius: 16px;
   box-shadow: 0 4px 16px #061A3A14;
 }
@@ -69,7 +69,7 @@
   line-height: 1.1;
 }
 .stat small {
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
   font-size: 0.88rem;
 }
 
@@ -135,7 +135,7 @@
 .browseLink {
   padding: 8px 14px;
   border-radius: 10px;
-  border: 1.5px solid #8796A866;
+  border: 1.5px solid #64748B66;
   background: #FFFFFF;
   color: #061A3A;
   font-size: 0.86rem;
@@ -176,7 +176,7 @@
 }
 .favEmpty p {
   margin: 0;
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
   font-size: 0.9rem;
 }
 
@@ -194,7 +194,7 @@
   padding: 14px;
   border-radius: 14px;
   background: #FFFFFF;
-  border: 1px solid #8796A833;
+  border: 1px solid #64748B33;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .favRow:hover {
@@ -300,7 +300,7 @@
 }
 .favPrice small {
   display: block;
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
   font-size: 0.76rem;
 }
 .favPrice b {
@@ -350,7 +350,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1.5px solid #8796A866;
+  border: 1.5px solid #64748B66;
   background: #FFFFFF;
   color: var(--ink, #061A3A);
 }
@@ -365,7 +365,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1.5px solid #8796A866;
+  border: 1.5px solid #64748B66;
   background: #FFFFFF;
   color: #061A3A;
   font-size: 0.88rem;
@@ -394,7 +394,7 @@
 .section {
   padding: 22px 24px;
   background: #FFFFFF;
-  border: 1px solid #8796A833;
+  border: 1px solid #64748B33;
   border-radius: 16px;
   box-shadow: 0 4px 16px #061A3A14;
 }
@@ -414,12 +414,12 @@
 }
 .sub {
   margin: 2px 0 0;
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
 }
 .empty {
   margin: 0;
   padding: 18px 0;
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
 }
 
 /* search box */
@@ -430,9 +430,9 @@
   width: min(380px, 100%);
   padding: 0 14px;
   background: #E8EDF2;
-  border: 1.5px solid #8796A855;
+  border: 1.5px solid #64748B55;
   border-radius: 12px;
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
 }
 .search:focus-within {
   border-color: #008C9E;
@@ -460,7 +460,7 @@
   flex-direction: column;
   overflow: hidden;
   background: #FFFFFF;
-  border: 1px solid #8796A840;
+  border: 1px solid #64748B40;
   border-radius: 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -616,7 +616,7 @@
 .price {
   margin-top: auto;
   padding-top: 4px;
-  color: var(--muted, #8796A8);
+  color: var(--muted, #64748B);
   font-size: 0.9rem;
 }
 .price b {
@@ -662,7 +662,7 @@
   place-items: center;
   flex: none;
   width: 42px;
-  border: 1.5px solid #8796A866;
+  border: 1.5px solid #64748B66;
   border-radius: 10px;
   background: #FFFFFF;
   color: var(--ink, #061A3A);

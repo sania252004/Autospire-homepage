@@ -2,11 +2,11 @@
    INVOICE MODAL — KAREVO V1.0
    ========================================================== */
 
-.overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:start center;padding:6vh 20px 20px;overflow-y:auto;background:#031027B8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:start center;padding:6vh 20px 20px;overflow-y:auto;background:#061A3AB8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
-.paper{position:relative;width:100%;max-width:640px;padding:34px;border-radius:20px;background:#FFFFFF;color:#061A3A;box-shadow:0 30px 80px #03102799}
+.paper{position:relative;width:100%;max-width:640px;padding:34px;border-radius:20px;background:#FFFFFF;color:#061A3A;box-shadow:0 30px 80px #061A3A99}
 
-.close{position:absolute;top:16px;right:16px;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid #8796A866;background:none;color:#061A3A;cursor:pointer;display:grid;place-items:center;line-height:0}
+.close{position:absolute;top:16px;right:16px;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid #64748B66;background:none;color:#061A3A;cursor:pointer;display:grid;place-items:center;line-height:0}
 .close svg{display:block}
 .close:hover{border-color:#00D8E8;color:#008C9E}
 
@@ -14,15 +14,15 @@
 .brand{display:flex;align-items:center;gap:10px;font-size:1.6rem;font-weight:700;color:#061A3A}
 .invoiceId{text-align:right}
 .invoiceId h2{margin:0;font-size:1.5rem;letter-spacing:2px;text-transform:uppercase;color:#061A3A}
-.invoiceId p{margin:2px 0 0;color:#8796A8;font-weight:600}
+.invoiceId p{margin:2px 0 0;color:#64748B;font-weight:600}
 
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;padding:20px 0}
-.meta small{display:block;margin-bottom:2px;color:#8796A8;font-size:.74rem;text-transform:uppercase;letter-spacing:.8px}
-.plate{display:block;margin-top:2px;color:#8796A8;font-size:.9rem}
+.meta small{display:block;margin-bottom:2px;color:#64748B;font-size:.74rem;text-transform:uppercase;letter-spacing:.8px}
+.plate{display:block;margin-top:2px;color:#64748B;font-size:.9rem}
 
 .tableWrap{overflow-x:auto}
 .table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94rem}
-.table th{padding:10px 0;text-align:left;color:#8796A8;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #8796A855}
+.table th{padding:10px 0;text-align:left;color:#64748B;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #64748B55}
 .table td{padding:11px 0;border-bottom:1px solid #E8EDF2;vertical-align:top}
 .table .qty{width:56px;text-align:center}
 .table .num{width:130px;text-align:right;white-space:nowrap}
@@ -31,7 +31,7 @@
 .totals div{display:flex;justify-content:space-between;gap:20px;padding:6px 0;color:#061A3A}
 .totals .grand{margin-top:6px;padding-top:12px;border-top:2px solid #061A3A;color:#061A3A;font-size:1.2rem;font-weight:800}
 
-.note{margin:24px 0 0;color:#8796A8;font-size:.85rem}
+.note{margin:24px 0 0;color:#64748B;font-size:.85rem}
 .paid{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:999px;background:#00D8E822;border:1px solid #00D8E8;color:#061A3A;font-weight:700;font-size:.78rem}
 
 @media(max-width:560px){

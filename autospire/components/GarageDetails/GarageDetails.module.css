@@ -12,7 +12,7 @@
 
 /* ---------- TOP HERO BAND ---------- */
 .heroBand {
-  background: linear-gradient(135deg, #031027 0%, #061A3A 100%);
+  background: linear-gradient(135deg, #061A3A 0%, #061A3A 100%);
   color: #FFFFFF;
   padding: 28px 0 44px;
   border-bottom: 1px solid #00D8E833;
@@ -103,7 +103,7 @@
 }
 
 .sep {
-  color: #8796A8;
+  color: #64748B;
 }
 
 .about {
@@ -120,8 +120,8 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1.5px solid #00D8E844;
-  box-shadow: 0 18px 40px #03102788;
-  background: linear-gradient(135deg, #061A3A, #031027);
+  box-shadow: 0 18px 40px #061A3A88;
+  background: linear-gradient(135deg, #061A3A, #061A3A);
 }
 
 .heroPhotoImg {
@@ -168,7 +168,7 @@
 .fact small {
   display: block;
   font-size: 0.78rem;
-  color: #8796A8;
+  color: #64748B;
   margin-bottom: 2px;
 }
 
@@ -318,7 +318,7 @@
 
 .option p {
   margin: 0;
-  color: #8796A8;
+  color: #64748B;
   font-size: 0.9rem;
   line-height: 1.5;
 }

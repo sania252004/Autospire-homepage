@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import { reviews as dataReviews } from "@/lib/data";
 import styles from "./WhyChooseAndReviews.module.css";
@@ -84,26 +84,7 @@ const VERIFIED_META = [
 ];
 
 export default function WhyChooseAndReviews() {
-  const [expanded, setExpanded] = useState(false);
   const [slide, setSlide] = useState(0);
-  const [lockedHeight, setLockedHeight] = useState(null);
-  const leftColRef = useRef(null);
-
-  useEffect(() => {
-    function syncCollapsedHeight() {
-      if (window.innerWidth <= 1040) {
-        setLockedHeight(null);
-        return;
-      }
-      if (!expanded && leftColRef.current) {
-        setLockedHeight(leftColRef.current.offsetHeight);
-      }
-    }
-
-    syncCollapsedHeight();
-    window.addEventListener("resize", syncCollapsedHeight);
-    return () => window.removeEventListener("resize", syncCollapsedHeight);
-  }, [expanded]);
 
   const enriched = (dataReviews || []).map((rev, idx) => ({
     ...rev,
@@ -121,7 +102,7 @@ export default function WhyChooseAndReviews() {
       <div className="wrap">
         <div className={styles.splitGrid}>
           {/* ---------- LEFT COLUMN: WHY CHOOSE KAREVO ---------- */}
-          <div ref={leftColRef} className={styles.leftCol}>
+          <div className={styles.leftCol}>
             <div className={styles.header}>
               <span className={styles.eyebrow}>WHY CHOOSE KAREVO</span>
               <h2>Car Care, Without the Complications.</h2>
@@ -158,44 +139,13 @@ export default function WhyChooseAndReviews() {
                 trusted automotive service providers together through one convenient platform—making
                 car care simpler, smarter and more transparent.
               </p>
-
-              {expanded && (
-                <>
-                  <p>
-                    From routine servicing and mechanical repairs to tyres, brakes, batteries, air
-                    conditioning, car washing, detailing and vehicle inspections, KAREVO brings
-                    everything your car needs together in one place.
-                  </p>
-                  <p>
-                    Browse available services, compare prices, check customer ratings and book your
-                    appointment in just a few clicks—or tell us what your car needs and receive
-                    competitive quotes from multiple garages.
-                  </p>
-                  <p>
-                    No endless searching. No unnecessary phone calls. No guessing who to trust.
-                    We’re changing the way people care for their cars, one booking at a time.
-                  </p>
-                </>
-              )}
-
-              <button
-                type="button"
-                className={styles.readMoreBtn}
-                onClick={() => setExpanded((prev) => !prev)}
-                aria-expanded={expanded}
-              >
-                {expanded ? "Show Less ↑" : "Read More About Karevo ↓"}
-              </button>
             </div>
           </div>
 
           {/* ---------- RIGHT COLUMN: VERIFIED CUSTOMER REVIEWS ---------- */}
           {currentReview && (
             <aside id="reviews" className={styles.rightCol}>
-              <div
-                className={styles.reviewPanel}
-                style={lockedHeight ? { minHeight: `${lockedHeight}px` } : undefined}
-              >
+              <div className={styles.reviewPanel}>
                 <div className={styles.reviewTopBar}>
                   <span className={styles.eyebrow}>CUSTOMER REVIEWS</span>
                   <div className={styles.ratingPill}>
@@ -225,18 +175,6 @@ export default function WhyChooseAndReviews() {
                   </div>
 
                   <p className={styles.reviewText}>{currentReview.text}</p>
-
-                  <div className={styles.bookingMeta}>
-                    <span>
-                      <b>Service:</b> {currentReview.service}
-                    </span>
-                    <span>
-                      <b>Vehicle:</b> {currentReview.vehicle}
-                    </span>
-                    <span>
-                      <b>Workshop:</b> {currentReview.garage}
-                    </span>
-                  </div>
 
                   <div className={styles.person}>
                     <span className={styles.avatar}>{currentReview.name[0]}</span>

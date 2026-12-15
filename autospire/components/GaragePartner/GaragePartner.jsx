@@ -25,7 +25,7 @@ export default function GaragePartner() {
 
             <div className={styles.ctaGroup}>
               <a href="/partner-register" className={styles.primaryCta}>
-                Become a Garage Partner →
+                Become a Karevo Partner →
               </a>
               <span className={styles.note}>Trade-licensed UAE workshops &amp; mobile specialists</span>
             </div>

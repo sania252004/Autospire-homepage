@@ -34,7 +34,7 @@ function GarageCard({
   onBook,
   onRequestQuote,
 }) {
-  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
+  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#061A3A)`;
   const fixed = service && hasFixedPrice(service) ? priceFor(garage, service) : null;
   const supportsMake = vehicleMake && garage.brands.includes(vehicleMake);
   const quoteHref = link("/my-quotes", { garage: garage.id, ...carry });

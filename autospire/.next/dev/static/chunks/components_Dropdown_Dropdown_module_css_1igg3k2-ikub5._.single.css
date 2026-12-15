@@ -49,7 +49,7 @@
 }
 
 .Dropdown-module__WZUUUq__field .Dropdown-module__WZUUUq__placeholder {
-  color: #8796a8;
+  color: #64748b;
   font-weight: 500;
 }
 
@@ -68,7 +68,7 @@
 
 .Dropdown-module__WZUUUq__pill .Dropdown-module__WZUUUq__button {
   color: #e8edf2;
-  background: #031027;
+  background: #061a3a;
   border: 1px solid #00d8e844;
   border-radius: 999px;
   gap: 8px;
@@ -94,7 +94,7 @@
   scrollbar-width: thin;
   scrollbar-color: #00d8e866 transparent;
   background: #fff;
-  border: 1px solid #8796a833;
+  border: 1px solid #64748b33;
   border-radius: 16px;
   gap: 4px;
   min-width: 100%;
@@ -107,7 +107,7 @@
   top: calc(100% + 8px);
   left: 0;
   overflow-y: auto;
-  box-shadow: 0 18px 40px #03102766;
+  box-shadow: 0 18px 40px #061a3a66;
 }
 
 .Dropdown-module__WZUUUq__list li {
@@ -135,7 +135,7 @@
 
 .Dropdown-module__WZUUUq__mini .Dropdown-module__WZUUUq__list, .Dropdown-module__WZUUUq__pill .Dropdown-module__WZUUUq__list {
   color: #e8edf2;
-  background: #031027;
+  background: #061a3a;
   border: 1px solid #00d8e844;
   min-width: 250px;
   left: auto;

@@ -6,7 +6,6 @@ import Services from "@/components/Services/Services";
 import HowItWorks from "@/components/HowItWorks/HowItWorks";
 import Garages from "@/components/Garages/Garages";
 import WhyChooseAndReviews from "@/components/WhyChooseAndReviews/WhyChooseAndReviews";
-import Faqs from "@/components/Faqs/Faqs";
 import Enquiry from "@/components/Enquiry/Enquiry";
 import Footer from "@/components/Footer/Footer";
 import ServiceModal from "@/components/ServiceModal/ServiceModal";
@@ -90,7 +89,6 @@ export default function Page() {
         <HowItWorks />
         <Garages open={openGarageDetails} note={garageNote} goTab={goToTab} />
         <WhyChooseAndReviews />
-        <Faqs />
         <Enquiry
           vehicle={vehicle} setVehicle={setVehicle}
           service={service} setService={setService}
@@ -100,7 +98,15 @@ export default function Page() {
 
       <Footer />
 
-      {openService && <ServiceModal service={openService} onClose={() => setOpenServiceId(null)} goTab={goToTab} />}
+      {openService && (
+        <ServiceModal
+          service={openService}
+          onClose={() => setOpenServiceId(null)}
+          goTab={goToTab}
+          vehicle={vehicle}
+          emirate={emirate}
+        />
+      )}
     </>
   );
 }

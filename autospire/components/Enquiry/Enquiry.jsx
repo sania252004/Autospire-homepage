@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon/Icon";
+import { useAuth } from "@/lib/authStore";
 import {
   services,
   emirates,
@@ -66,6 +67,7 @@ export default function Enquiry({
   emirate,
   setEmirate,
 }) {
+  const { user } = useAuth();
   const [sent, setSent] = useState(false);
 
   const first = parseVehicle(vehicle);
@@ -113,7 +115,7 @@ export default function Enquiry({
           style={{
             display: "flex",
             flexDirection: "column",
-            justifyContent: "space-between",
+            justifyContent: user ? "flex-start" : "space-between",
             gap: "24px",
           }}
         >
@@ -141,59 +143,61 @@ export default function Enquiry({
             </ul>
           </div>
 
-          {/* GARAGE PARTNER BOX WITH CLEAR TOP SPACING */}
-          <div
-            id="partner"
-            className={styles.partner}
-            style={{
-              marginTop: "12px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
-            <div>
-              <h3>Grow Your Garage with {BRAND}.</h3>
-              <p style={{ marginBottom: "14px" }}>
-                Connect with more UAE drivers and grow your workshop through {BRAND}.
-              </p>
-
-              <ul
-                style={{
-                  listStyle: "none",
-                  padding: 0,
-                  margin: "0 0 18px",
-                  display: "grid",
-                  gap: "8px",
-                  fontSize: "0.88rem",
-                }}
-              >
-                {PARTNER_HIGHLIGHTS.map((item) => (
-                  <li
-                    key={item}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                    }}
-                  >
-                    <span style={{ color: "var(--teal)", display: "inline-flex" }}>
-                      <Icon name="check" size={14} sw={2.8} />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <a
-              href="/partner-register"
-              className="btn"
-              style={{ alignSelf: "flex-start" }}
+          {/* GARAGE PARTNER BOX (hidden when logged in as a customer) */}
+          {!user && (
+            <div
+              id="partner"
+              className={styles.partner}
+              style={{
+                marginTop: "12px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
             >
-              Become a Garage Partner
-            </a>
-          </div>
+              <div>
+                <h3>Grow Your Garage with {BRAND}.</h3>
+                <p style={{ marginBottom: "14px" }}>
+                  Connect with more UAE drivers and grow your workshop through {BRAND}.
+                </p>
+
+                <ul
+                  style={{
+                    listStyle: "none",
+                    padding: 0,
+                    margin: "0 0 18px",
+                    display: "grid",
+                    gap: "8px",
+                    fontSize: "0.88rem",
+                  }}
+                >
+                  {PARTNER_HIGHLIGHTS.map((item) => (
+                    <li
+                      key={item}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                      }}
+                    >
+                      <span style={{ color: "var(--teal)", display: "inline-flex" }}>
+                        <Icon name="check" size={14} sw={2.8} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href="/partner-register"
+                className="btn"
+                style={{ alignSelf: "flex-start" }}
+              >
+                Become a Karevo Partner
+              </a>
+            </div>
+          )}
         </div>
 
         {sent ? (

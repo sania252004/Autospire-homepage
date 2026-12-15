@@ -531,7 +531,7 @@ export default function BookService() {
                     {/* SAVED ADDRESS PICKER PILLS */}
                     {savedAddresses.length > 0 && (
                       <div style={{ marginBottom: "16px", paddingBottom: "14px", borderBottom: "1px solid #061A3A14" }}>
-                        <div style={{ fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.4px", color: "#8796A8", marginBottom: "8px" }}>
+                        <div style={{ fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.4px", color: "#64748B", marginBottom: "8px" }}>
                           Select saved address
                         </div>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -781,7 +781,7 @@ export default function BookService() {
                   <b style={{ display: "block", color: "#061A3A", fontSize: "0.98rem" }}>
                     Log in or create an account to confirm your booking
                   </b>
-                  <small style={{ color: "#8796A8", fontSize: "0.85rem" }}>
+                  <small style={{ color: "#64748B", fontSize: "0.85rem" }}>
                     Your selected service, garage, and time slot are saved.
                   </small>
                 </div>

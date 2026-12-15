@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: rgba(16, 35, 63, 0.72);
+  background: rgba(6, 26, 58, 0.72);
   backdrop-filter: blur(4px);
   display: grid;
   place-items: center;
@@ -14,9 +14,9 @@
   width: 100%;
   max-width: 430px;
   background: #FFFFFF;
-  color: #10233F;
+  color: #061A3A;
   border-radius: 20px;
-  border: 2px solid #00D6C8;
+  border: 2px solid #00D8E8;
   padding: 28px 26px 24px;
   box-shadow: 0 24px 60px rgba(8, 18, 36, 0.42);
   text-align: center;
@@ -32,13 +32,13 @@
   display: grid;
   place-items: center;
   color: #64748B;
-  background: #EDF1F5;
+  background: #E8EDF2;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .closeBtn:hover {
   background: #DCE3EC;
-  color: #10233F;
+  color: #061A3A;
 }
 
 .iconBadge {
@@ -48,8 +48,8 @@
   margin: 0 auto 14px;
   display: grid;
   place-items: center;
-  background: rgba(0, 214, 200, 0.16);
-  color: #008F88;
+  background: rgba(0, 216, 232, 0.16);
+  color: #008C9E;
 }
 
 .dangerIcon {
@@ -60,7 +60,7 @@
 .title {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #10233F;
+  color: #061A3A;
   margin-bottom: 8px;
 }
 
@@ -80,8 +80,8 @@
 .cancelBtn {
   height: 46px;
   border-radius: 12px;
-  background: #EDF1F5;
-  color: #10233F;
+  background: #E8EDF2;
+  color: #061A3A;
   font-weight: 700;
   font-size: 0.94rem;
   border: 1.5px solid #CBD5E1;
@@ -95,15 +95,15 @@
 .confirmBtn {
   height: 46px;
   border-radius: 12px;
-  background: #00D6C8;
-  color: #10233F;
+  background: #00D8E8;
+  color: #061A3A;
   font-weight: 800;
   font-size: 0.94rem;
   transition: background 0.15s ease;
 }
 
 .confirmBtn:hover {
-  background: #00C2B5;
+  background: #64F4FF;
 }
 
 .dangerBtn {

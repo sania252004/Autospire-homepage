@@ -347,7 +347,7 @@ export default function MyQuotes() {
                     <div className={styles.total}>
                       <span>
                         Starting from
-                        <small style={{ display: "block", fontSize: "0.72rem", fontWeight: 500, color: "#8796A8" }}>
+                        <small style={{ display: "block", fontSize: "0.72rem", fontWeight: 500, color: "#64748B" }}>
                           Fixed labour &amp; VAT · parts variable
                         </small>
                       </span>

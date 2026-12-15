@@ -27,8 +27,8 @@ function CarArt({ type, className = "" }) {
   return (
     <svg viewBox="0 0 200 80" className={`${styles.carArt} ${className}`} role="img" aria-label={`${BODY_TYPES[type] || "Car"} picture`}>
       <path d={BODY_PATHS[type] || BODY_PATHS.sedan} fill="#0f56a3" />
-      <circle cx="50" cy="60" r="12" fill="#0a2342" /><circle cx="50" cy="60" r="5" fill="#9db2c9" />
-      <circle cx="152" cy="60" r="12" fill="#0a2342" /><circle cx="152" cy="60" r="5" fill="#9db2c9" />
+      <circle cx="50" cy="60" r="12" fill="#061A3A" /><circle cx="50" cy="60" r="5" fill="#9db2c9" />
+      <circle cx="152" cy="60" r="12" fill="#061A3A" /><circle cx="152" cy="60" r="5" fill="#9db2c9" />
     </svg>
   );
 }

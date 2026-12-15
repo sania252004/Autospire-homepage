@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 const MAX_COMPARE = 3;
 
 function GarageCard({ garage, photoNumber, onOpen, onBook, selected, onToggle }) {
-  const photo = `url(/images/garage-${photoNumber}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
+  const photo = `url(/images/garage-${photoNumber}.jpg), linear-gradient(135deg,#2a5aa0,#061A3A)`;
   const shownBrands = garage.brands.slice(0, 3);
   const moreBrands = garage.brands.length - shownBrands.length;
 

@@ -7,7 +7,7 @@
 
 .banner {
   padding: 48px 0 54px;
-  background: linear-gradient(135deg, #031027 0%, #061A3A 100%);
+  background: linear-gradient(135deg, #061A3A 0%, #061A3A 100%);
   color: #FFFFFF;
   border-bottom: 1px solid #00D8E826;
 }
@@ -83,7 +83,7 @@
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid #061A3A14;
-  box-shadow: 0 16px 40px #03102712;
+  box-shadow: 0 16px 40px #061A3A12;
   text-decoration: none;
   color: inherit;
   margin-bottom: 28px;
@@ -92,7 +92,7 @@
 
 .featuredCard:hover {
   transform: translateY(-3px);
-  box-shadow: 0 22px 50px #0310271E;
+  box-shadow: 0 22px 50px #061A3A1E;
 }
 
 .featuredVisual {
@@ -149,7 +149,7 @@
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid #061A3A14;
-  box-shadow: 0 12px 32px #0310270F;
+  box-shadow: 0 12px 32px #061A3A0F;
   text-decoration: none;
   color: inherit;
   display: flex;
@@ -159,7 +159,7 @@
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 42px #0310271A;
+  box-shadow: 0 18px 42px #061A3A1A;
 }
 
 .cardTop {
@@ -180,7 +180,7 @@
   align-self: flex-start;
   font-size: 0.74rem;
   font-weight: 800;
-  color: #00D8E8;
+  color: #008C9E;
   background: #00D8E81F;
   border: 1px solid #00D8E855;
   border-radius: 999px;
@@ -201,7 +201,7 @@
   gap: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #8796A8;
+  color: #64748B;
 }
 
 .cardBody h3 {

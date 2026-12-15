@@ -1,35 +1,19 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon/Icon";
 import Slider from "@/components/Slider/Slider";
 import { services } from "@/lib/data";
 import styles from "./Services.module.css";
 
-export default function Services({ open, vehicle, emirate = "Dubai" }) {
-  const router = useRouter();
+export default function Services({ open }) {
   const [showAll, setShowAll] = useState(false);
-
-  function handleCardClick(service) {
-    if (service.id === "wash") {
-      const params = new URLSearchParams({ emirate });
-      if (vehicle) params.set("vehicle", vehicle);
-      params.set("service", service.title);
-      router.push(`/book?${params.toString()}`);
-      return;
-    }
-
-    if (typeof open === "function") {
-      open(service.id);
-    }
-  }
 
   const cards = services.map((service) => (
     <button
       key={service.id}
       type="button"
       className={styles.card}
-      onClick={() => handleCardClick(service)}
+      onClick={() => typeof open === "function" && open(service.id)}
     >
       <Icon name={service.icon} size={42} sw={1.6} />
       <span>{service.title}</span>

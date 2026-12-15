@@ -158,7 +158,7 @@ export default function Hero({
           Everything your<br />
           <span className={styles.highlight}>Car needs all in one place<br /></span>
         </h1>
-        <p className={styles.subtitle}>From routine servicing and repairs to tyres, brakes, air conditioning and emergency assistance,<br />Karevo makes finding and booking trusted automotive services across the UAE simpler.<br/>Compare garages, get competitive quotations and book with confidence. Get garage<br/>quotes for request quotations.
+        <p className={styles.subtitle}>From routine servicing and repairs to tyres, brakes, air conditioning and emergency assistance,<br />Karevo makes finding and booking trusted automotive services across the UAE simpler.
 </p>
 
         {/* THE THREE MAIN ACTIONS */}

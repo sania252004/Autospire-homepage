@@ -1,7 +1,7 @@
 /* ---------- 1. COLOUR AND BACKGROUND ---------- */
 /* --brand-teal = Electric Turquoise, used for the headline, active card and button. */
 .hero{--brand-teal:#00D8E8;padding:54px 0 0;background:
-  linear-gradient(90deg,#031027 30%,#031027B8 58%,#03102740 100%), url(/images/hero.jpg) right center/cover no-repeat,
+  linear-gradient(90deg,#061A3A 30%,#061A3AB8 58%,#061A3A40 100%), url(/images/hero.jpg) right center/cover no-repeat,
   radial-gradient(900px 520px at 85% 35%,#008C9E55,transparent 62%),
   radial-gradient(700px 400px at 0% 100%,#00D8E833,transparent 60%),var(--navy)}
 
@@ -12,7 +12,7 @@
 
 /* ---------- 3. THE THREE MAIN ACTION CARDS ---------- */
 .actionCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin-bottom:16px}
-.actionCard{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#061A3AE6,#031027E6);border:1.5px solid #00D8E840;transition:.2s;text-align:left}
+.actionCard{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#061A3AE6,#061A3AE6);border:1.5px solid #00D8E840;transition:.2s;text-align:left}
 .actionCard:hover{border-color:var(--brand-teal);transform:translateY(-2px)}
 .cardIcon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:#00D8E81F;color:var(--brand-teal)}
 .cardBody{display:grid;gap:2px}
@@ -26,7 +26,7 @@
 .active .cardTag,.active .cardBody b,.active .cardBody small{color:#061A3A}
 
 /* ---------- 4. THE WHITE BOX ---------- */
-.searchBox{background:var(--white);border-radius:16px;padding:18px;color:var(--navy);box-shadow:0 20px 60px #03102788;max-width:960px}
+.searchBox{background:var(--white);border-radius:16px;padding:18px;color:var(--navy);box-shadow:0 20px 60px #061A3A88;max-width:960px}
 
 /* sentence at the top that explains the open journey */
 .explainer{display:flex;align-items:flex-start;gap:10px;background:#E8EDF2;border:1px solid #00D8E8;color:#061A3A;border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:600;margin-bottom:14px;line-height:1.4}
@@ -36,9 +36,9 @@
 .fieldsRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* quotation: problem description */
-.problem{width:100%;min-height:90px;resize:vertical;border:1.5px solid #8796A866;background:#E8EDF2;border-radius:12px;padding:12px 14px;color:var(--navy);margin-top:12px;font-size:.98rem}
+.problem{width:100%;min-height:90px;resize:vertical;border:1.5px solid #64748B66;background:#E8EDF2;border-radius:12px;padding:12px 14px;color:var(--navy);margin-top:12px;font-size:.98rem}
 .problem:focus{outline:none;border-color:#008C9E}
-.problem::placeholder{color:#8796A8}
+.problem::placeholder{color:#64748B}
 
 /* error message + main button */
 .actionRow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;flex-wrap:wrap}
@@ -48,7 +48,7 @@
 .searchButton.searchButton:hover{background:#64F4FF}
 
 /* the 4 steps of the open journey */
-.journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed #8796A866}
+.journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed #64748B66}
 .journey li{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:#061A3A;line-height:1.25}
 .stepNum{width:28px;height:28px;border-radius:50%;background:#008C9E;color:#FFFFFF;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
 
@@ -106,11 +106,11 @@
 }
 
 /* photos of the problem (Quotation tab) */
-.photoBox{margin-top:12px;padding:12px 14px;border:1.5px dashed #8796A8;border-radius:12px;background:#E8EDF2}
+.photoBox{margin-top:12px;padding:12px 14px;border:1.5px dashed #64748B;border-radius:12px;background:#E8EDF2}
 .photoHead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;color:var(--navy)}
-.photoHead small{color:#8796A8}
+.photoHead small{color:#64748B}
 .photoThumbs{display:flex;flex-wrap:wrap;gap:10px}
-.thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid #8796A855}
+.thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid #64748B55}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#061A3ACC;color:#FFFFFF;display:grid;place-items:center}
 .addPhoto{display:grid;place-items:center;align-content:center;gap:2px;width:84px;height:84px;border:1.5px dashed #008C9E;border-radius:10px;color:#008C9E;font-size:.74rem;font-weight:700;cursor:pointer;text-align:center}
@@ -128,27 +128,27 @@
 
 .savedGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 
-.savedCard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#FFFFFF;border:1.5px solid #8796A866;border-radius:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.savedCard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#FFFFFF;border:1.5px solid #64748B66;border-radius:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
 .savedCard:hover{border-color:#008C9E}
 .savedCardActive{background:#E8EDF2;border:1.8px solid #00D8E8}
 
 .savedCardLeft{display:flex;align-items:center;gap:11px;min-width:0}
 .savedCardLeft svg{color:#061A3A;flex:none}
 .savedCardLeft b{display:block;color:#061A3A;font-size:.95rem;line-height:1.25}
-.savedCardLeft small{display:block;color:#8796A8;font-size:.82rem}
+.savedCardLeft small{display:block;color:#64748B;font-size:.82rem}
 
 .savedCardRight{display:flex;align-items:center;gap:6px;flex:none}
 .checkBadge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#00D8E8;color:#061A3A}
 
-.removeBtn{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:#8796A8;cursor:pointer;transition:background .15s ease,color .15s ease}
+.removeBtn{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:#64748B;cursor:pointer;transition:background .15s ease,color .15s ease}
 .removeBtn:hover{background:#E8EDF2;color:#061A3A}
 
 .pickerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 
-.addBox{padding:14px;background:#E8EDF2;border:1px solid #8796A833;border-radius:14px}
+.addBox{padding:14px;background:#E8EDF2;border:1px solid #64748B33;border-radius:14px}
 .addBottomRow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 
-.plateInput{flex:1;min-width:200px;padding:11px 14px;background:#FFFFFF;border:1px solid #8796A866;border-radius:10px;font:inherit;font-size:.92rem;color:#061A3A}
+.plateInput{flex:1;min-width:200px;padding:11px 14px;background:#FFFFFF;border:1px solid #64748B66;border-radius:10px;font:inherit;font-size:.92rem;color:#061A3A}
 
 .saveVehicleBtn{padding:11px 18px;background:#061A3A;border:0;border-radius:10px;color:#FFFFFF;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
 .saveVehicleBtn:hover{background:#008C9E}

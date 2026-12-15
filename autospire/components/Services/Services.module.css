@@ -3,7 +3,7 @@
    ========================================================== */
 
 /* ---------- 1. Dark blue background with soft glows ---------- */
-.section{background:linear-gradient(180deg,#061A3A,#031027);border-top:1px solid #00D8E826;padding:44px 0;position:relative;overflow:hidden}
+.section{background:linear-gradient(180deg,#061A3A,#061A3A);border-top:1px solid #00D8E826;padding:44px 0;position:relative;overflow:hidden}
 .section:before{content:"";position:absolute;inset:0;background:
   radial-gradient(380px 240px at 38% 30%,#00D8E833,transparent 70%),
   radial-gradient(460px 300px at 78% 85%,#008C9E55,transparent 70%),
@@ -16,7 +16,7 @@
 
 /* ---------- 3. "Browse All Services" button ---------- */
 .browseButton.browseButton{
-  background:#031027;
+  background:#061A3A;
   color:#FFFFFF;
   border:1.5px solid #00D8E8;
   border-radius:999px;
@@ -37,7 +37,7 @@
   border:1px solid #64F4FF40;
   backdrop-filter:blur(14px) saturate(150%);
   -webkit-backdrop-filter:blur(14px) saturate(150%);
-  box-shadow:inset 0 1px 0 #64F4FF44,0 10px 30px #03102780;
+  box-shadow:inset 0 1px 0 #64F4FF44,0 10px 30px #061A3A80;
   transition:.25s}
 .card span{color:#FFFFFF;font-weight:800;font-size:1rem;letter-spacing:-0.01em}
 .card:hover{transform:translateY(-4px);border-color:#00D8E8;background:linear-gradient(145deg,#00D8E824,#008C9E18);box-shadow:inset 0 1px 0 #64F4FF66,0 14px 34px #00D8E82E}

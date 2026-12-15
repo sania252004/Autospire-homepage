@@ -1,6 +1,6 @@
 .section {
   padding: 76px 0;
-  background: linear-gradient(180deg, #061836 0%, #081e42 100%);
+  background: linear-gradient(180deg, #061A3A 0%, #031027 100%);
   color: var(--white);
 }
 
@@ -8,21 +8,21 @@
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 32px;
-  align-items: start;
+  align-items: stretch;
 }
 
 /* ---------- LEFT COLUMN: WHY CHOOSE KAREVO ---------- */
 .leftCol {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
 .eyebrow {
@@ -45,7 +45,7 @@
 }
 
 .tagline {
-  color: #a8c0df;
+  color: #E8EDF2;
   font-size: 0.96rem;
   font-weight: 500;
 }
@@ -57,10 +57,10 @@
 }
 
 .pointCard {
-  background: rgba(11, 35, 74, 0.74);
-  border: 1px solid rgba(0, 216, 232, 0.2);
+  background: rgba(6, 26, 58, 0.85);
+  border: 1px solid rgba(0, 216, 232, 0.22);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px 20px;
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -68,7 +68,7 @@
 }
 
 .pointCard:hover {
-  border-color: rgba(0, 216, 232, 0.48);
+  border-color: rgba(0, 216, 232, 0.52);
 }
 
 .iconWrap {
@@ -91,21 +91,23 @@
 
 .pointCard p {
   font-size: 0.88rem;
-  line-height: 1.55;
-  color: #abc2e0;
+  line-height: 1.52;
+  color: #E8EDF2;
 }
 
 .storyBox {
-  background: rgba(9, 29, 64, 0.85);
+  flex: 1;
+  background: rgba(3, 16, 39, 0.78);
   border: 1px solid rgba(0, 216, 232, 0.24);
   border-radius: 18px;
-  padding: 26px 28px;
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  line-height: 1.72;
-  color: #d4e3f6;
-  font-size: 0.95rem;
+  justify-content: center;
+  gap: 12px;
+  line-height: 1.68;
+  color: #E8EDF2;
+  font-size: 0.94rem;
 }
 
 .storyTag {
@@ -139,19 +141,20 @@
 /* ---------- RIGHT COLUMN: CUSTOMER REVIEWS ---------- */
 .rightCol {
   display: flex;
-  align-self: start;
 }
 
 .reviewPanel {
   width: 100%;
-  background: rgba(10, 31, 68, 0.82);
+  height: 100%;
+  box-sizing: border-box;
+  background: rgba(6, 26, 58, 0.85);
   border: 1px solid rgba(0, 216, 232, 0.26);
   border-radius: 22px;
-  padding: 28px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
 }
 
 .reviewTopBar {
@@ -159,18 +162,18 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ratingPill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.84rem;
-  color: #b7cde8;
-  background: rgba(5, 19, 44, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 5px 12px;
+  font-size: 0.82rem;
+  color: #E8EDF2;
+  background: rgba(3, 16, 39, 0.85);
+  border: 1px solid rgba(0, 216, 232, 0.24);
+  padding: 4px 11px;
   border-radius: 999px;
 }
 
@@ -179,10 +182,10 @@
 }
 
 .reviewHead h3 {
-  font-size: 1.48rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 6px;
+  line-height: 1.24;
+  margin-bottom: 4px;
 }
 
 .highlight {
@@ -190,20 +193,20 @@
 }
 
 .reviewHead p {
-  color: #9fb7d6;
-  font-size: 0.92rem;
+  color: #8796A8;
+  font-size: 0.9rem;
 }
 
 .reviewCard {
   flex: 1;
-  background: rgba(6, 21, 48, 0.88);
+  background: rgba(3, 16, 39, 0.88);
   border: 1px solid rgba(0, 216, 232, 0.2);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
 }
 
 .reviewCardTop {
@@ -232,13 +235,13 @@
 }
 
 .reviewText {
-  font-size: 0.98rem;
-  line-height: 1.7;
-  color: #e4eefb;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #E8EDF2;
 }
 
 .bookingMeta {
-  background: rgba(10, 32, 70, 0.65);
+  background: rgba(6, 26, 58, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 12px 15px;
@@ -246,24 +249,24 @@
   flex-direction: column;
   gap: 5px;
   font-size: 0.83rem;
-  color: #a9c0de;
+  color: #8796A8;
 }
 
 .bookingMeta b {
-  color: #d7e6f8;
+  color: #E8EDF2;
 }
 
 .person {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -280,18 +283,18 @@
 }
 
 .personMeta b {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
 }
 
 .personMeta small {
-  color: #9fb7d6;
-  font-size: 0.8rem;
+  color: #8796A8;
+  font-size: 0.78rem;
 }
 
 .slideCounter {
   margin-left: auto;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--teal);
 }
 
@@ -331,7 +334,7 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(0, 216, 232, 0.3);
-  background: rgba(6, 21, 48, 0.85);
+  background: rgba(3, 16, 39, 0.85);
   color: var(--white);
   display: grid;
   place-items: center;
@@ -350,7 +353,7 @@
   }
 
   .reviewPanel {
-    min-height: auto !important;
+    height: auto;
   }
 }
 

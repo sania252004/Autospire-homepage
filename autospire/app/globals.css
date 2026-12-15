@@ -1,12 +1,12 @@
 :root{
-  /* ---- the Karevo brand colours: the ONLY colours used on the site ---- */
-  --brand-navy:#061A3A;             /* Midnight Navy: backgrounds */
+  /* ---- KAREVO BRAND COLOUR REFERENCE | V1.0 ---- */
+  --brand-navy:#061A3A;             /* Midnight Navy: primary backgrounds */
   --brand-turquoise:#00D8E8;        /* Electric Turquoise: signature accent */
   --brand-platinum:#E8EDF2;         /* Platinum Silver: logo and lettering */
   --brand-white:#FFFFFF;            /* Pure White: light backgrounds */
-  --brand-navy-deep:#031027;        /* Deep Navy: dark backgrounds */
-  --brand-cyan:#64F4FF;             /* Bright Cyan: glass highlights, hover */
-  --brand-turquoise-deep:#008C9E;   /* Deep Turquoise: glass shadows */
+  --brand-navy-deep:#031027;        /* Deep Navy: dark backgrounds & depth */
+  --brand-cyan:#64F4FF;             /* Bright Cyan: glass highlights & hover */
+  --brand-turquoise-deep:#008C9E;   /* Deep Turquoise: glass shadows & text on light */
   --brand-steel:#8796A8;            /* Steel Grey: secondary elements */
 
   /* names used across the site, pointing at the brand colours */
@@ -14,6 +14,7 @@
   --navy2:var(--brand-navy-deep);
   --card:var(--brand-navy);
   --teal:var(--brand-turquoise);
+  --teal-dark:var(--brand-turquoise-deep);
   --grey:var(--brand-platinum);
   --slate:var(--brand-steel);
   --white:var(--brand-white);

@@ -29,7 +29,7 @@ function storeIds(key, ids) {
 
 /* ---------- AMAZON-STYLE FAVOURITE WISH-LIST ROW ---------- */
 function FavouriteListItem({ garage, times, saved, onSave, onRemoveFav }) {
-  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
+  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#061A3A)`;
 
   return (
     <article className={styles.favRow}>
@@ -115,7 +115,7 @@ function FavouriteListItem({ garage, times, saved, onSave, onRemoveFav }) {
 
 /* ---------- STANDARD GARAGE CARD ---------- */
 function GarageCard({ garage, times, saved, favourite, onSave, onRemove, onToggleFavourite }) {
-  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#0a2342)`;
+  const photo = `url(/images/garage-${garage.id}.jpg), linear-gradient(135deg,#2a5aa0,#061A3A)`;
 
   return (
     <article className={`${styles.card} ${favourite ? styles.cardFavourite : ""}`}>

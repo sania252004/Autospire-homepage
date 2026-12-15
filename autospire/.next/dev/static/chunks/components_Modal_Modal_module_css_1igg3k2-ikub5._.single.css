@@ -3,7 +3,7 @@
   z-index: 100;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  background: #031027d9;
+  background: #061a3ad9;
   place-items: center;
   padding: 18px;
   display: grid;
@@ -14,7 +14,7 @@
 
 .Modal-module__sR2AWG__modal {
   color: #fff;
-  background: linear-gradient(160deg, #061a3a, #031027);
+  background: linear-gradient(160deg, #061a3a, #061a3a);
   border: 1px solid #00d8e855;
   border-radius: 20px;
   width: min(560px, 100%);
@@ -22,7 +22,7 @@
   padding: 34px;
   position: relative;
   overflow-y: auto;
-  box-shadow: 0 30px 80px #031027cc;
+  box-shadow: 0 30px 80px #061a3acc;
 }
 
 .Modal-module__sR2AWG__modal.Modal-module__sR2AWG__wide {
@@ -34,8 +34,8 @@
 .Modal-module__sR2AWG__closeButton {
   color: #fff;
   z-index: 2;
-  background: #031027cc;
-  border: 1px solid #8796a866;
+  background: #061a3acc;
+  border: 1px solid #64748b66;
   border-radius: 50%;
   place-items: center;
   width: 36px;
