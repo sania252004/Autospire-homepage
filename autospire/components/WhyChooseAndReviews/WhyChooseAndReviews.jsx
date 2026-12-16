@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import { reviews as dataReviews } from "@/lib/data";
@@ -107,7 +107,7 @@ export default function WhyChooseAndReviews() {
               <span className={styles.eyebrow}>WHY CHOOSE KAREVO</span>
               <h2>Car Care, Without Complications.</h2>
               <p className={styles.tagline}>
-                KAREVO â€“ Everything Your Car Needs. All in One Place.
+                KAREVO – Everything Your Car Needs. All in One Place.
               </p>
             </div>
 
@@ -130,13 +130,13 @@ export default function WhyChooseAndReviews() {
 
               <p>
                 Looking after your car should be simple. Finding the right garage, getting a fair
-                price and booking a service shouldnâ€™t be complicated. Thatâ€™s why we created{" "}
+                price and booking a service shouldn’t be complicated. That’s why we created{" "}
                 <b>KAREVO</b>.
               </p>
 
               <p>
                 <b>KAREVO</b> is a British-owned automotive services marketplace bringing drivers and
-                trusted automotive service providers together through one convenient platformâ€”making
+                trusted automotive service providers together through one convenient platform—making
                 car care simpler, smarter and more transparent.
               </p>
             </div>
@@ -209,7 +209,7 @@ export default function WhyChooseAndReviews() {
                       className={styles.arrowBtn}
                       aria-label="Previous review"
                     >
-                      â†
+                      ←
                     </button>
                     <button
                       type="button"
@@ -217,7 +217,7 @@ export default function WhyChooseAndReviews() {
                       className={styles.arrowBtn}
                       aria-label="Next review"
                     >
-                      â†’
+                      →
                     </button>
                   </div>
                 </div>

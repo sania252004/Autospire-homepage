@@ -1,4 +1,4 @@
-﻿/* ==========================================================
+/* ==========================================================
    HEADER STYLES
    Sections below: bar, desktop menu, dropdown menus,
    right side, My Account menu, then tablets and phones.
@@ -48,7 +48,7 @@
 .accountMenu a{display:block;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;line-height:1.25;white-space:nowrap}
 .accountMenu a:hover{background:#00E0D026;color:var(--teal)}
 
-/* â˜° button and phone menu are hidden on large screens */
+/* ☰ button and phone menu are hidden on large screens */
 .burger{display:none;color:var(--white)}
 .mobileMenu{display:none}
 
