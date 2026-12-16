@@ -10,13 +10,13 @@ const SPECIALISATIONS = [
   "General Servicing",
   "Mechanical Repair",
   "Brake Service",
+  "Car Wash & Detailing",
   "Tyres & Alignment",
   "Diagnostics & Electrical",
   "Battery Service",
   "AC & Climate Control",
   "Body & Paint",
   "RTA Pre-Inspection",
-  "Car Wash & Detailing",
   "Emergency Recovery",
 ];
 

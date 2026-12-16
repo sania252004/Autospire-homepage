@@ -33,6 +33,11 @@ export const services = [
     points: ["Pad replacement", "Disc skimming", "Brake fluid change", "Caliper repair"],
   },
   {
+    id: "wash", title: "Car Wash and Detailing", icon: "car",
+    long: "Keep your car spotless inside and out against UAE dust and heat. Book an exterior foam wash, deep interior vacuum, steam sanitisation or full detailing at a verified bay or right at your doorstep. Packages from AED 65.",
+    points: ["Exterior snow-foam wash", "Deep interior vacuum & wipe-down", "Steam & AC vent sanitisation", "Doorstep mobile wash available"],
+  },
+  {
     id: "tyres", title: "Tyres & Alignment", icon: "tyres",
     long: "Mobile tyre vans come to your location to fit and balance new tyres, repair punctures and set up laser wheel alignment, so you are back on the road without a workshop visit.",
     points: ["Mobile tyre van and fitting", "Wheel balancing", "Laser alignment", "Puncture repair"],
@@ -61,11 +66,6 @@ export const services = [
     id: "rta", title: "RTA Pre-Inspection", icon: "rta",
     long: "Get your car ready for its RTA test. Provider-led pre-checks catch defects early and rectify them, and your car is escorted through the testing bay with pickup and delivery available.",
     points: ["RTA pre-check checklist", "Defect rectification", "Testing bay escort", "Pickup and delivery"],
-  },
-  {
-    id: "wash", title: "Car Wash and Detailing", icon: "car",
-    long: "Keep your car spotless inside and out against UAE dust and heat. Book an exterior foam wash, deep interior vacuum, steam sanitisation or full detailing at a verified bay or right at your doorstep. Packages from AED 65.",
-    points: ["Exterior snow-foam wash", "Deep interior vacuum & wipe-down", "Steam & AC vent sanitisation", "Doorstep mobile wash available"],
   },
   {
     id: "breakdown", title: "Emergency Breakdown Assistance", icon: "breakdown",

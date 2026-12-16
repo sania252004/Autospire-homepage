@@ -1,12 +1,12 @@
 :root{
   /* ---- KAREVO BRAND COLOUR REFERENCE | V1.0 ---- */
   --brand-navy:#061A3A;             /* Midnight Navy: primary backgrounds */
-  --brand-turquoise:#00D8E8;        /* Electric Turquoise: signature accent */
+  --brand-turquoise:#00E0D0;        /* Electric Teal: signature accent */
   --brand-platinum:#E8EDF2;         /* Platinum Silver: logo and lettering */
   --brand-white:#FFFFFF;            /* Pure White: light backgrounds */
   --brand-navy-deep:#031027;        /* Deep Navy: dark backgrounds & depth */
-  --brand-cyan:#64F4FF;             /* Bright Cyan: glass highlights & hover */
-  --brand-turquoise-deep:#008C9E;   /* Deep Turquoise: glass shadows & text on light */
+  --brand-cyan:#4DF3E7;             /* Bright Teal: glass highlights & hover */
+  --brand-turquoise-deep:#008C9E;   /* Deep Teal: glass shadows & text on light */
   --brand-steel:#8796A8;            /* Steel Grey: secondary elements */
 
   /* names used across the site, pointing at the brand colours */
@@ -31,10 +31,10 @@ h1,h2,h3,h4{color:var(--white);line-height:1.12}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .teal{color:var(--teal)}
 
-/* shared buttons (used by every component): flat Electric Turquoise */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:12px;font-weight:700;background:#00D8E8;color:#061A3A;border:0;transition:background .2s,box-shadow .2s;text-align:center}
-.btn:hover{background:#64F4FF;box-shadow:0 0 24px #00D8E855}
+/* shared buttons (used by every component): flat Electric Teal */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:12px;font-weight:700;background:#00E0D0;color:#061A3A;border:0;transition:background .2s,box-shadow .2s;text-align:center}
+.btn:hover{background:#4DF3E7;box-shadow:0 0 24px #00E0D055}
 .btn.line{background:transparent;color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:11px 24px}
-.btn.line:hover{background:#00D8E81A}
+.btn.line:hover{background:#00E0D01A}
 .btn.sm{padding:11px 20px;font-size:.92rem}
 @media(max-width:640px){.wrap{padding:0 16px}}

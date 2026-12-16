@@ -1,14 +1,13 @@
 /* [project]/components/Hero/Hero.module.css [app-client] (css) */
 .Hero-module__PgAKtG__hero {
-  --brand-teal: #00d8e8;
-  background: linear-gradient(90deg,#061a3a 30%,#061a3ab8 58%,#061a3a40 100%), url("/images/hero.jpg") right center/cover no-repeat,
-  radial-gradient(900px 520px at 85% 35%,#008c9e55,transparent 62%),
-  radial-gradient(700px 400px at 0% 100%,#00d8e833,transparent 60%),var(--navy);
+  --brand-teal: #00e0d0;
+  background: linear-gradient(90deg, #061a3aa6 0%, #061a3a73 38%, #061a3a33 68%, #061a3a1a 100%), linear-gradient(#061a3a4d 0%, #0000 22% 78%, #061a3ae6 100%), url("/images/hero.jpg") 68% 32% / cover no-repeat, #061a3a;
   padding: 54px 0 0;
 }
 
 .Hero-module__PgAKtG__hero h1 {
   letter-spacing: -1.2px;
+  text-shadow: 0 2px 20px #061a3ae6;
   font-size: clamp(2.2rem, 4.3vw, 3.7rem);
   font-weight: 800;
   line-height: 1.06;
@@ -16,10 +15,12 @@
 
 .Hero-module__PgAKtG__highlight {
   color: var(--brand-teal);
+  text-shadow: 0 2px 22px #061a3af5;
 }
 
 .Hero-module__PgAKtG__subtitle {
   color: var(--grey);
+  text-shadow: 0 2px 16px #061a3af2;
   margin: 22px 0 30px;
   font-size: 1.2rem;
   font-weight: 500;
@@ -36,7 +37,7 @@
 .Hero-module__PgAKtG__actionCard {
   text-align: left;
   background: linear-gradient(#061a3ae6, #061a3ae6);
-  border: 1.5px solid #00d8e840;
+  border: 1.5px solid #00e0d04d;
   border-radius: 16px;
   align-items: flex-start;
   gap: 14px;
@@ -54,7 +55,7 @@
   width: 46px;
   height: 46px;
   color: var(--brand-teal);
-  background: #00d8e81f;
+  background: #00e0d022;
   border-radius: 12px;
   flex: none;
   place-items: center;
@@ -87,7 +88,7 @@
 .Hero-module__PgAKtG__actionCard.Hero-module__PgAKtG__active {
   background: var(--brand-teal);
   border-color: var(--brand-teal);
-  box-shadow: 0 0 28px #00d8e855;
+  box-shadow: 0 0 28px #00e0d055;
 }
 
 .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardIcon {
@@ -109,9 +110,9 @@
 }
 
 .Hero-module__PgAKtG__explainer {
+  border: 1px solid var(--brand-teal);
   color: #061a3a;
   background: #e8edf2;
-  border: 1px solid #00d8e8;
   border-radius: 10px;
   align-items: flex-start;
   gap: 10px;
@@ -124,6 +125,7 @@
 }
 
 .Hero-module__PgAKtG__explainer svg {
+  color: #061a3a;
   flex: none;
   margin-top: 1px;
 }
@@ -148,7 +150,7 @@
 }
 
 .Hero-module__PgAKtG__problem:focus {
-  border-color: #008c9e;
+  border-color: var(--brand-teal);
   outline: none;
 }
 
@@ -189,7 +191,7 @@
 }
 
 .Hero-module__PgAKtG__searchButton.Hero-module__PgAKtG__searchButton:hover {
-  background: #64f4ff;
+  background: #4df3e7;
 }
 
 .Hero-module__PgAKtG__journey {
@@ -260,7 +262,7 @@
 }
 
 .Hero-module__PgAKtG__trustPoint svg {
-  color: var(--teal);
+  color: var(--brand-teal);
   flex: none;
   width: 32px;
   height: 32px;
@@ -408,7 +410,7 @@
 }
 
 .Hero-module__PgAKtG__addPhoto:hover {
-  background: #00d8e822;
+  background: #00e0d022;
 }
 
 .Hero-module__PgAKtG__vehiclePicker {
@@ -469,12 +471,12 @@
 }
 
 .Hero-module__PgAKtG__savedCard:hover {
-  border-color: #008c9e;
+  border-color: var(--brand-teal);
 }
 
 .Hero-module__PgAKtG__savedCardActive {
+  border: 1.8px solid var(--brand-teal);
   background: #e8edf2;
-  border: 1.8px solid #00d8e8;
 }
 
 .Hero-module__PgAKtG__savedCardLeft {
@@ -510,8 +512,8 @@
 }
 
 .Hero-module__PgAKtG__checkBadge {
+  background: var(--brand-teal);
   color: #061a3a;
-  background: #00d8e8;
   border-radius: 50%;
   place-items: center;
   width: 22px;

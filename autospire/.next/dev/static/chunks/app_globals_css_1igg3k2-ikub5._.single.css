@@ -1,11 +1,11 @@
 /* [project]/app/globals.css [app-client] (css) */
 :root {
   --brand-navy: #061a3a;
-  --brand-turquoise: #00d8e8;
+  --brand-turquoise: #00e0d0;
   --brand-platinum: #e8edf2;
   --brand-white: #fff;
   --brand-navy-deep: #031027;
-  --brand-cyan: #64f4ff;
+  --brand-cyan: #4df3e7;
   --brand-turquoise-deep: #008c9e;
   --brand-steel: #8796a8;
   --navy: var(--brand-navy);
@@ -76,7 +76,7 @@ h1, h2, h3, h4 {
 .btn {
   color: #061a3a;
   text-align: center;
-  background: #00d8e8;
+  background: #00e0d0;
   border: 0;
   border-radius: 12px;
   justify-content: center;
@@ -89,8 +89,8 @@ h1, h2, h3, h4 {
 }
 
 .btn:hover {
-  background: #64f4ff;
-  box-shadow: 0 0 24px #00d8e855;
+  background: #4df3e7;
+  box-shadow: 0 0 24px #00e0d055;
 }
 
 .btn.line {
@@ -102,7 +102,7 @@ h1, h2, h3, h4 {
 }
 
 .btn.line:hover {
-  background: #00d8e81a;
+  background: #00e0d01a;
 }
 
 .btn.sm {

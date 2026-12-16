@@ -159,7 +159,7 @@ export default function WhyChooseAndReviews() {
                   <h3>
                     Trusted by Customers Across <span className={styles.highlight}>the UAE</span>
                   </h3>
-                  <p>Real feedback from customers booked via verified Karevo workshops.</p>
+                  <p>Real feedback from Karevo customers.</p>
                 </div>
 
                 <div className={styles.reviewCard}>

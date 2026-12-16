@@ -81,13 +81,13 @@ const FIXED_PRICE_STEPS = [
     num: "02",
     icon: "garage",
     title: "Choose Your Garage",
-    desc: "Compare participating verified garages, ratings and real-time slot availability.",
+    desc: "Compare verified garages, ratings and real-time availability.",
   },
   {
     num: "03",
     icon: "calendarCheck",
     title: "Book, Confirm & Track",
-    desc: "Pick your date, confirm your slot instantly, and follow live booking status updates.",
+    desc: "Pick your date, confirm your booking instantly, and follow live booking status updates.",
   },
 ];
 
