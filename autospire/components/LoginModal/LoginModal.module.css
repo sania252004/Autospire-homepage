@@ -1,4 +1,4 @@
-.overlay {
+﻿.overlay {
   position: fixed;
   inset: 0;
   z-index: 120;
@@ -14,7 +14,7 @@
   width: min(92vw, 430px);
   background: #061A3A;
   color: #FFFFFF;
-  border: 1px solid #00D8E838;
+  border: 1px solid #00E0D038;
   border-radius: 22px;
   box-shadow: 0 28px 70px rgba(3, 16, 39, 0.85);
   padding: 34px 30px 28px;
@@ -27,9 +27,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid #00D8E844;
+  border: 1px solid #00E0D044;
   background: rgba(3, 16, 39, 0.65);
-  color: #00D8E8;
+  color: #00E0D0;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -37,7 +37,7 @@
 }
 
 .close:hover {
-  background: #00D8E822;
+  background: #00E0D022;
 }
 
 .box h2 {
@@ -71,7 +71,7 @@
   height: 48px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1.5px solid #00D8E844;
+  border: 1.5px solid #00E0D044;
   background: #061A3A;
   color: #FFFFFF;
   font: inherit;
@@ -80,7 +80,7 @@
 
 .box form input:focus {
   outline: none;
-  border-color: #00D8E8;
+  border-color: #00E0D0;
   box-shadow: 0 0 0 3px rgba(0, 216, 232, 0.18);
 }
 
@@ -110,7 +110,7 @@
 }
 
 .check input {
-  accent-color: #00D8E8;
+  accent-color: #00E0D0;
 }
 
 .link,
@@ -118,7 +118,7 @@
   background: none;
   border: 0;
   padding: 0;
-  color: #00D8E8;
+  color: #00E0D0;
   font: inherit;
   font-size: 0.84rem;
   font-weight: 700;
@@ -145,7 +145,7 @@
 }
 
 .button:hover {
-  background: #00D8E8;
+  background: #00E0D0;
 }
 
 .alert {
@@ -167,7 +167,7 @@
 }
 
 .footer a {
-  color: #00D8E8;
+  color: #00E0D0;
   font-weight: 700;
   text-decoration: none;
 }
@@ -187,7 +187,7 @@
 
 .gateLeft {
   padding: 36px 34px;
-  border-right: 1px solid #00D8E822;
+  border-right: 1px solid #00E0D022;
   display: grid;
   gap: 14px;
   align-content: start;
@@ -198,9 +198,9 @@
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 1.4px;
-  color: #00D8E8;
-  background: #00D8E818;
-  border: 1px solid #00D8E844;
+  color: #00E0D0;
+  background: #00E0D018;
+  border: 1px solid #00E0D044;
   border-radius: 999px;
   padding: 5px 12px;
 }
@@ -213,8 +213,8 @@
 }
 
 .savedBanner {
-  background: #00D8E812;
-  border: 1px solid #00D8E844;
+  background: #00E0D012;
+  border: 1px solid #00E0D044;
   border-radius: 14px;
   padding: 13px 16px;
   display: grid;
@@ -228,7 +228,7 @@
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #00D8E8;
+  color: #00E0D0;
 }
 
 .savedDetails {
@@ -264,9 +264,9 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: #00D8E818;
-  border: 1px solid #00D8E833;
-  color: #00D8E8;
+  background: #00E0D018;
+  border: 1px solid #00E0D033;
+  color: #00E0D0;
   display: grid;
   place-items: center;
   flex: none;
@@ -300,9 +300,9 @@
   width: 54px;
   height: 54px;
   border-radius: 16px;
-  border: 1px solid #00D8E844;
-  background: #00D8E814;
-  color: #00D8E8;
+  border: 1px solid #00E0D044;
+  background: #00E0D014;
+  color: #00E0D0;
   display: grid;
   place-items: center;
 }
@@ -329,7 +329,7 @@
   width: 100%;
   padding: 13px 20px;
   border-radius: 999px;
-  border: 1.5px solid #00D8E855;
+  border: 1.5px solid #00E0D055;
   color: #FFFFFF;
   font-weight: 700;
   font-size: 0.94rem;
@@ -338,15 +338,15 @@
 }
 
 .outlineGateBtn:hover {
-  border-color: #00D8E8;
-  background: #00D8E818;
+  border-color: #00E0D0;
+  background: #00E0D018;
 }
 
 .dismissBtn {
   margin-top: 6px;
   background: none;
   border: 0;
-  color: #00D8E8;
+  color: #00E0D0;
   font: inherit;
   font-size: 0.86rem;
   font-weight: 700;
@@ -359,7 +359,7 @@
   }
   .gateLeft {
     border-right: 0;
-    border-bottom: 1px solid #00D8E822;
+    border-bottom: 1px solid #00E0D022;
     padding: 26px 22px;
   }
   .gateRight {

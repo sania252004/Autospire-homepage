@@ -75,7 +75,7 @@ const FIXED_PRICE_STEPS = [
     num: "01",
     icon: "car",
     title: "Select Vehicle & Service",
-    desc: "Choose your car’s make, model and year, then browse available services with upfront fixed prices.",
+    desc: "Choose your car’s make, model and year, then browse available services.",
   },
   {
     num: "02",
@@ -87,7 +87,7 @@ const FIXED_PRICE_STEPS = [
     num: "03",
     icon: "calendarCheck",
     title: "Book, Confirm & Track",
-    desc: "Pick your date, confirm your booking instantly, and follow live booking status updates.",
+    desc: "Pick your date and confirm your booking instantly.",
   },
 ];
 
@@ -103,7 +103,7 @@ const QUOTE_STEPS = [
     num: "02",
     icon: "layers",
     title: "Receive & Compare Quotes",
-    desc: "Get up to three quotes from participating garages and compare pricing, proposed work and ratings.",
+    desc: "Get up to three quotes from verified garages and compare pricing, proposed work and ratings.",
   },
   {
     num: "03",

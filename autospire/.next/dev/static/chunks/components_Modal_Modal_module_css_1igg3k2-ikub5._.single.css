@@ -15,7 +15,7 @@
 .Modal-module__sR2AWG__modal {
   color: #fff;
   background: linear-gradient(160deg, #061a3a, #061a3a);
-  border: 1px solid #00d8e855;
+  border: 1px solid #00e0d055;
   border-radius: 20px;
   width: min(560px, 100%);
   max-height: 92vh;
@@ -48,8 +48,8 @@
 
 .Modal-module__sR2AWG__closeButton:hover {
   color: #061a3a;
-  background: #00d8e8;
-  border-color: #00d8e8;
+  background: #00e0d0;
+  border-color: #00e0d0;
 }
 
 @media (max-width: 640px) {
@@ -69,9 +69,9 @@
 }
 
 .Modal-module__sR2AWG__iconBox {
-  color: #00d8e8;
-  background: #00d8e818;
-  border: 1px solid #00d8e855;
+  color: #00e0d0;
+  background: #00e0d018;
+  border: 1px solid #00e0d055;
   border-radius: 20px;
   place-items: center;
   width: 78px;
@@ -98,7 +98,7 @@
 }
 
 .Modal-module__sR2AWG__points svg {
-  color: #00d8e8;
+  color: #00e0d0;
   flex: none;
 }
 

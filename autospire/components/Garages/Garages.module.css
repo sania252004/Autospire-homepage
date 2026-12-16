@@ -1,5 +1,5 @@
-/* ==========================================================
-   FEATURED GARAGES — KAREVO V1.0
+﻿/* ==========================================================
+   FEATURED GARAGES â€” KAREVO V1.0
    ========================================================== */
 
 /* ---------- 1. White section and two-column layout ---------- */
@@ -9,40 +9,40 @@
 /* ---------- 2. Left side ---------- */
 .intro h2{color:#061A3A;font-size:2.1rem;margin-bottom:12px}
 .intro p{color:#64748B;margin-bottom:20px}
-.viewAllButton.viewAllButton{color:#008C9E;border-color:#00D8E8;background:#00D8E818}
+.viewAllButton.viewAllButton{color:#008C9E;border-color:#00E0D0;background:#00E0D018}
 .note{margin-top:16px;font-size:.88rem;color:#008C9E!important;font-weight:600}
 
 /* compare box */
-.compareBox{margin-top:20px;padding:14px 16px;border:1.5px solid #00D8E8;border-radius:14px;background:#E8EDF2}
+.compareBox{margin-top:20px;padding:14px 16px;border:1.5px solid #00E0D0;border-radius:14px;background:#E8EDF2}
 .compareBox>b{display:block;color:#061A3A;font-size:.95rem;margin-bottom:6px}
 .compareBox ul{list-style:none;margin:0 0 10px;padding:0;font-size:.85rem;color:#061A3A;display:grid;gap:2px}
 .intro .compareHint{font-size:.84rem;color:#64748B;margin:0 0 10px}
 .intro .warn{font-size:.84rem;color:#061A3A;font-weight:700;margin:0 0 10px}
 .compareActions{display:flex;align-items:center;gap:14px}
-.compareBtn{background:#00D8E8;color:#061A3A;font-weight:800;font-size:.9rem;border-radius:10px;padding:9px 18px}
+.compareBtn{background:#00E0D0;color:#061A3A;font-weight:800;font-size:.9rem;border-radius:10px;padding:9px 18px}
 .compareBtn:hover{background:#64F4FF}
 .compareBtn:disabled{background:#64748B55;color:#64748B;cursor:not-allowed}
 .clearLink{color:#008C9E;font-weight:700;font-size:.85rem;text-decoration:underline}
 
 /* ---------- 3. One garage card ---------- */
 .card{display:flex;flex-direction:column;align-self:stretch;width:310px;border-radius:14px;overflow:hidden;background:#FFFFFF;border:1.5px solid #64748B44;transition:border-color .25s,box-shadow .25s;text-align:left}
-.card:hover{border-color:#00D8E8}
-.cardSelected{border-color:#00D8E8;box-shadow:0 0 0 2.5px #00D8E844}
+.card:hover{border-color:#00E0D0}
+.cardSelected{border-color:#00E0D0;box-shadow:0 0 0 2.5px #00E0D044}
 
 /* photo with Premium tag and Compare tick */
 .photoWrap{position:relative;flex:none;height:150px}
 .photo{position:absolute;inset:0;background-size:cover;background-position:center}
-.premium{position:absolute;top:10px;left:10px;background:#061A3A;color:#00D8E8;border:1px solid #00D8E866;font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 12px}
+.premium{position:absolute;top:10px;left:10px;background:#061A3A;color:#00E0D0;border:1px solid #00E0D066;font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 12px}
 .compareToggle{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:6px;background:#FFFFFFF2;color:#061A3A;border:1.5px solid transparent;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:700}
 .box{width:16px;height:16px;border-radius:4px;border:1.5px solid #008C9E;display:grid;place-items:center;color:#061A3A}
-.compareOn{border-color:#00D8E8}
-.compareOn .box{background:#00D8E8;border-color:#00D8E8}
+.compareOn{border-color:#00E0D0}
+.compareOn .box{background:#00E0D0;border-color:#00E0D0}
 
 /* ---------- 4. Details inside the card ---------- */
 .openArea{display:flex;flex-direction:column;gap:7px;flex:1;width:100%;padding:14px 16px 8px;color:#061A3A;text-align:left}
 .nameRow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .nameRow b{font-size:1.02rem;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:#008C9E;border:1px solid #00D8E8;background:#00D8E81A;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:#008C9E;border:1px solid #00E0D0;background:#00E0D01A;border-radius:999px;padding:2px 9px;white-space:nowrap}
 
 .ratingRow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;color:#64748B}
 .rating,.distance{display:inline-flex;align-items:center;gap:5px}
@@ -65,8 +65,8 @@
 .cardActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px 14px}
 .viewBtn,.bookBtn{display:inline-flex;align-items:center;justify-content:center;padding:9px 8px;border-radius:999px;font-weight:700;font-size:.85rem;line-height:1.2;text-align:center;white-space:nowrap}
 .viewBtn{border:1.5px solid #64748B;color:#061A3A;background:#FFFFFF}
-.viewBtn:hover{border-color:#00D8E8;color:#008C9E}
-.bookBtn{background:#00D8E8;color:#061A3A;border:1.5px solid #00D8E8}
+.viewBtn:hover{border-color:#00E0D0;color:#008C9E}
+.bookBtn{background:#00E0D0;color:#061A3A;border:1.5px solid #00E0D0}
 .bookBtn:hover{background:#64F4FF;border-color:#64F4FF}
 
 /* ---------- 5. Compare pop-up ---------- */
@@ -82,7 +82,7 @@
 .headArea{font-size:.84rem;color:#64748B}
 .cell{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:12px 8px;border-top:1px solid #E8EDF2;font-size:.92rem;color:#061A3A}
 .rowLabel{font-weight:700;font-size:.85rem;color:#64748B}
-.bestTag{font-size:.7rem;font-weight:800;color:#061A3A;background:#00D8E833;border:1px solid #00D8E8;border-radius:999px;padding:2px 9px}
+.bestTag{font-size:.7rem;font-weight:800;color:#061A3A;background:#00E0D033;border:1px solid #00E0D0;border-radius:999px;padding:2px 9px}
 .yes{color:#008C9E;font-weight:700}
 .no{color:#64748B}
 .priceCell{font-size:1.25rem;font-weight:800;color:#061A3A}

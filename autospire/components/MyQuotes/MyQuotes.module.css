@@ -1,7 +1,7 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    KAREVO BRAND PALETTE TOKENS (V1.0)
    Midnight Navy: #061A3A | Deep Navy: #061A3A
-   Electric Turquoise: #00D8E8 | Bright Cyan: #64F4FF | Deep Turquoise: #008C9E
+   Electric Turquoise: #00E0D0 | Bright Cyan: #64F4FF | Deep Turquoise: #008C9E
    Platinum Silver: #E8EDF2 | Steel Grey: #64748B | Pure White: #FFFFFF
    ========================================================================== */
 
@@ -9,20 +9,20 @@
   padding:32px 40px;
   background:linear-gradient(135deg,#061A3A 0%,#061A3A 100%);
   color:#FFFFFF;
-  border-bottom:1px solid #00D8E826;
+  border-bottom:1px solid #00E0D026;
 }
 .banner h1{color:#FFFFFF;font-size:2.5rem;font-weight:800;margin-bottom:4px;letter-spacing:-0.02em}
 .banner p{color:#E8EDF2;font-size:1.05rem}
 .page{display:grid;gap:16px;padding:16px 18px 28px;background:#E8EDF2}
 
-.toast{display:flex;align-items:center;gap:10px;background:#061A3A;color:#64F4FF;border:1px solid #00D8E8;font-weight:700;border-radius:10px;padding:12px 16px}
+.toast{display:flex;align-items:center;gap:10px;background:#061A3A;color:#64F4FF;border:1px solid #00E0D0;font-weight:700;border-radius:10px;padding:12px 16px}
 
 /* progress bar */
 .progress{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0}
 .progress li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:#64748B;border-top:4px solid #64748B44;padding-top:8px}
 .progress li span{width:24px;height:24px;border-radius:50%;background:#E8EDF2;border:1px solid #64748B66;color:#64748B;display:grid;place-items:center;font-size:.78rem;font-weight:800}
-.progressDone{color:#061A3A!important;border-top-color:#00D8E8!important}
-.progressDone span{background:#00D8E8!important;border-color:#00D8E8!important;color:#061A3A!important}
+.progressDone{color:#061A3A!important;border-top-color:#00E0D0!important}
+.progressDone span{background:#00E0D0!important;border-color:#00E0D0!important;color:#061A3A!important}
 
 /* cards */
 .card{background:#FFFFFF;border:1px solid #64748B33;border-radius:16px;box-shadow:0 4px 16px #061A3A12;padding:18px 20px}
@@ -46,9 +46,9 @@
 .sentList{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .sentList li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #64748B33;border-radius:12px;color:#061A3A}
 .sentList small{display:block;color:#64748B}
-.pending{margin-left:auto;color:#061A3A;background:#E8EDF2;border:1px solid #00D8E866;font-weight:700;font-size:.8rem;border-radius:999px;padding:4px 12px}
-.pulse{width:12px;height:12px;border-radius:50%;background:#00D8E8;animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #00D8E899}100%{box-shadow:0 0 0 12px #00D8E800}}
+.pending{margin-left:auto;color:#061A3A;background:#E8EDF2;border:1px solid #00E0D066;font-weight:700;font-size:.8rem;border-radius:999px;padding:4px 12px}
+.pulse{width:12px;height:12px;border-radius:50%;background:#00E0D0;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #00E0D099}100%{box-shadow:0 0 0 12px #00E0D000}}
 
 /* stage 2: quote cards */
 .quoteGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
@@ -70,8 +70,8 @@
 
 /* selected card: Electric Turquoise border & subtle glow */
 .best{
-  border:2.5px solid #00D8E8;
-  box-shadow:0 10px 28px #00D8E82E,0 4px 16px #061A3A14;
+  border:2.5px solid #00E0D0;
+  box-shadow:0 10px 28px #00E0D02E,0 4px 16px #061A3A14;
 }
 
 /* unselected sibling cards when one is clicked */
@@ -89,13 +89,13 @@
 .perks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.88rem;color:#061A3A}
 .perks li{display:flex;align-items:center;gap:8px}
 .perks svg{color:#008C9E}
-.dot{width:9px;height:9px;border-radius:50%;background:#00D8E8;flex:none;margin:0 4px}
+.dot{width:9px;height:9px;border-radius:50%;background:#00E0D0;flex:none;margin:0 4px}
 .expiry{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#061A3A;background:#E8EDF2;border:1px solid #64748B33;border-radius:8px;padding:7px 10px}
 .expiry svg{color:#008C9E}
 .total{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;color:#061A3A}
 .total span{font-weight:700}
 .total b{font-size:1.5rem;font-weight:800;color:#061A3A}
-.chooseBtn{background:#00D8E8;color:#061A3A;font-weight:800;font-size:1rem;border:0;border-radius:10px;padding:12px 20px;text-align:center;cursor:pointer;transition:background .15s ease}
+.chooseBtn{background:#00E0D0;color:#061A3A;font-weight:800;font-size:1rem;border:0;border-radius:10px;padding:12px 20px;text-align:center;cursor:pointer;transition:background .15s ease}
 .chooseBtn:hover{background:#64F4FF}
 .chooseBtn:disabled{background:#64748B55;color:#64748B;cursor:not-allowed}
 
@@ -103,23 +103,23 @@
 .slots{display:flex;flex-wrap:wrap;gap:10px}
 .slot{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid #64748B55;border-radius:12px;background:#E8EDF2;color:#061A3A;font-weight:600;cursor:pointer}
 .slot svg{color:#008C9E}
-.slotOn{border-color:#00D8E8;background:#061A3A;color:#FFFFFF}
-.slotOn svg{color:#00D8E8}
+.slotOn{border-color:#00E0D0;background:#061A3A;color:#FFFFFF}
+.slotOn svg{color:#00E0D0}
 .check{display:flex;align-items:center;gap:10px;margin-top:16px;color:#061A3A;font-size:.95rem;font-weight:600;cursor:pointer}
 .summary{display:grid;gap:8px;margin:18px 0;padding:14px 16px;background:#E8EDF2;border-radius:12px;color:#061A3A}
 .summary div{display:flex;justify-content:space-between;gap:12px}
 
 /* stage 4: booked + tracking */
-.success{display:flex;align-items:center;gap:14px;background:#061A3A;color:#FFFFFF;border:1.5px solid #00D8E8;border-radius:12px;padding:16px 18px;flex-wrap:wrap}
-.success svg{flex:none;color:#00D8E8}
+.success{display:flex;align-items:center;gap:14px;background:#061A3A;color:#FFFFFF;border:1.5px solid #00E0D0;border-radius:12px;padding:16px 18px;flex-wrap:wrap}
+.success svg{flex:none;color:#00E0D0}
 .success h3{color:#64F4FF;font-size:1.2rem;margin:0 0 2px}
 .success p{color:#E8EDF2;font-size:.92rem;margin:0}
-.successTotal{margin-left:auto;font-size:1.35rem;color:#00D8E8}
+.successTotal{margin-left:auto;font-size:1.35rem;color:#00E0D0}
 .track{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0;padding:0}
 .track li{display:flex;flex-direction:column;gap:8px;font-size:.84rem;font-weight:600;color:#64748B;border-top:4px solid #64748B44;padding-top:8px}
 .track li span{width:24px;height:24px;border-radius:50%;background:#E8EDF2;color:#64748B;display:grid;place-items:center;font-size:.78rem;font-weight:800}
-.trackDone{color:#061A3A!important;border-top-color:#00D8E8!important}
-.trackDone span{background:#00D8E8!important;color:#061A3A!important}
+.trackDone{color:#061A3A!important;border-top-color:#00E0D0!important}
+.trackDone span{background:#00E0D0!important;color:#061A3A!important}
 .actions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #64748B33;margin-top:18px;padding-top:16px}
 .outlineBtn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid #061A3A;color:#061A3A;border-radius:10px;font-weight:700;font-size:.92rem;background:#FFFFFF;cursor:pointer;text-decoration:none}
 .outlineBtn:hover{background:#E8EDF2;border-color:#008C9E}

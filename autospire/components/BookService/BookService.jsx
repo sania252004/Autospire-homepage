@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon/Icon";
@@ -307,7 +307,7 @@ export default function BookService() {
                 <select value={adding ? "__new" : vehicle} onChange={(e) => pickVehicle(e.target.value)}>
                   <option value="">Select your vehicle</option>
                   {vehicleOptions.map((v) => <option key={v}>{v}</option>)}
-                  <option value="__new">Another vehicle…</option>
+                  <option value="__new">Another vehicleâ€¦</option>
                 </select>
               </label>
               <label className={styles.field}>Service
@@ -374,9 +374,9 @@ export default function BookService() {
             <div className={styles.headRow}>
               <div>
                 <h2 className={styles.title}>Fixed prices for {service}</h2>
-                <p className={styles.sub}>{vehicle} · {emirate}, UAE · {list.length} garage{list.length === 1 ? "" : "s"}</p>
+                <p className={styles.sub}>{vehicle} Â· {emirate}, UAE Â· {list.length} garage{list.length === 1 ? "" : "s"}</p>
               </div>
-              <button className={styles.linkBtn} onClick={() => setStage("details")}>← Change details</button>
+              <button className={styles.linkBtn} onClick={() => setStage("details")}>â† Change details</button>
             </div>
 
             {list.length === 0 && <div className={styles.card}><p className={styles.hint}>No garage offers this service yet. Try requesting quotations instead.</p></div>}
@@ -400,7 +400,7 @@ export default function BookService() {
                     </div>
                     <div className={styles.gMeta}>
                       <span><Icon name="star" size={15} fill="#f5a623" sw={0} /> <b>{g.rating}</b> ({g.reviews} reviews)</span>
-                      <span><Icon name="pin" size={14} fill="currentColor" sw={0} /> {g.area} · {g.distanceKm} km</span>
+                      <span><Icon name="pin" size={14} fill="currentColor" sw={0} /> {g.area} Â· {g.distanceKm} km</span>
                     </div>
                     <div className={styles.gFacts}>
                       <span><Icon name="calendar" size={16} sw={1.7} /> Next slot: {g.nextSlot}</span>
@@ -415,7 +415,7 @@ export default function BookService() {
                         </span>
                       )}
                       <span style={{ color: "#008C9E", fontSize: "0.84rem", fontWeight: 700, textDecoration: "underline" }}>
-                        View garage details →
+                        View garage details â†’
                       </span>
                     </div>
                   </div>
@@ -443,7 +443,7 @@ export default function BookService() {
             <div className={styles.cardHead}>
               <h3>Pick a time at {garage.name}</h3>
               <button className={styles.linkBtn} onClick={() => setStage(lockedGarage ? "details" : "garage")}>
-                {lockedGarage ? "← Change service" : "← Change garage"}
+                {lockedGarage ? "â† Change service" : "â† Change garage"}
               </button>
             </div>
 
@@ -499,7 +499,7 @@ export default function BookService() {
                       padding: "20px",
                       borderRadius: "16px",
                       background: "#F4F7FA",
-                      border: "1.5px solid #00D8E866",
+                      border: "1.5px solid #00E0D066",
                     }}
                   >
                     <div
@@ -523,7 +523,7 @@ export default function BookService() {
                           href="/my-addresses"
                           style={{ fontSize: "0.83rem", fontWeight: 700, color: "#008C9E", textDecoration: "none" }}
                         >
-                          Manage Saved Addresses →
+                          Manage Saved Addresses â†’
                         </a>
                       )}
                     </div>
@@ -564,7 +564,7 @@ export default function BookService() {
                                   style={{
                                     padding: "2px 8px",
                                     borderRadius: "999px",
-                                    background: isSelected ? "#00D8E8" : "#00D8E822",
+                                    background: isSelected ? "#00E0D0" : "#00E0D022",
                                     color: isSelected ? "#061A3A" : "#008C9E",
                                     fontSize: "0.72rem",
                                     fontWeight: 800,
@@ -736,7 +736,7 @@ export default function BookService() {
           <section className={styles.card}>
             <div className={styles.cardHead}>
               <h3>Review and confirm</h3>
-              <button className={styles.linkBtn} onClick={() => setStage("slot")}>← Change time</button>
+              <button className={styles.linkBtn} onClick={() => setStage("slot")}>â† Change time</button>
             </div>
 
             <dl className={styles.summary}>
@@ -769,7 +769,7 @@ export default function BookService() {
                   padding: "16px 18px",
                   borderRadius: "14px",
                   background: "#E8EDF2",
-                  border: "1.5px solid #00D8E8",
+                  border: "1.5px solid #00E0D0",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",

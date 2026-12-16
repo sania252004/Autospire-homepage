@@ -5,7 +5,7 @@
   --brand-platinum: #e8edf2;
   --brand-white: #fff;
   --brand-navy-deep: #031027;
-  --brand-cyan: #4df3e7;
+  --brand-cyan: #64f4ff;
   --brand-turquoise-deep: #008c9e;
   --brand-steel: #8796a8;
   --navy: var(--brand-navy);
@@ -27,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -74,9 +74,9 @@ h1, h2, h3, h4 {
 }
 
 .btn {
+  background: var(--teal);
   color: #061a3a;
   text-align: center;
-  background: #00e0d0;
   border: 0;
   border-radius: 12px;
   justify-content: center;
@@ -89,7 +89,7 @@ h1, h2, h3, h4 {
 }
 
 .btn:hover {
-  background: #4df3e7;
+  background: #64f4ff;
   box-shadow: 0 0 24px #00e0d055;
 }
 

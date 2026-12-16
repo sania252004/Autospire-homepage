@@ -1,5 +1,5 @@
-/* ==========================================================
-   INVOICE MODAL — KAREVO V1.0
+﻿/* ==========================================================
+   INVOICE MODAL â€” KAREVO V1.0
    ========================================================== */
 
 .overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:start center;padding:6vh 20px 20px;overflow-y:auto;background:#061A3AB8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -8,7 +8,7 @@
 
 .close{position:absolute;top:16px;right:16px;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid #64748B66;background:none;color:#061A3A;cursor:pointer;display:grid;place-items:center;line-height:0}
 .close svg{display:block}
-.close:hover{border-color:#00D8E8;color:#008C9E}
+.close:hover{border-color:#00E0D0;color:#008C9E}
 
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:0 48px 20px 0;border-bottom:2px solid #061A3A}
 .brand{display:flex;align-items:center;gap:10px;font-size:1.6rem;font-weight:700;color:#061A3A}
@@ -32,7 +32,7 @@
 .totals .grand{margin-top:6px;padding-top:12px;border-top:2px solid #061A3A;color:#061A3A;font-size:1.2rem;font-weight:800}
 
 .note{margin:24px 0 0;color:#64748B;font-size:.85rem}
-.paid{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:999px;background:#00D8E822;border:1px solid #00D8E8;color:#061A3A;font-weight:700;font-size:.78rem}
+.paid{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:999px;background:#00E0D022;border:1px solid #00E0D0;color:#061A3A;font-weight:700;font-size:.78rem}
 
 @media(max-width:560px){
   .paper{padding:24px 18px}

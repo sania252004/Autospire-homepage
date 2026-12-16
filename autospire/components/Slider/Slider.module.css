@@ -1,5 +1,5 @@
-/* ==========================================================
-   SLIDER STYLES — KAREVO V1.0
+﻿/* ==========================================================
+   SLIDER STYLES â€” KAREVO V1.0
    ========================================================== */
 
 /* ---------- 1. The whole slider ---------- */
@@ -11,8 +11,8 @@
 .track>*{scroll-snap-align:start;flex:none}
 
 /* ---------- 3. The round < > arrow buttons ---------- */
-.arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#061A3A;color:#00D8E8;border:1.5px solid #00D8E8;transition:.2s}
-.arr:hover{background:#00D8E8;color:#061A3A}
+.arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#061A3A;color:#00E0D0;border:1.5px solid #00E0D0;transition:.2s}
+.arr:hover{background:#00E0D0;color:#061A3A}
 
 /* ---------- 4. HOW MANY CARDS ARE VISIBLE AT ONCE ---------- */
 .services .track,.garages .track{padding:6px 0;scroll-padding:0}
@@ -40,7 +40,7 @@
 
 /* ---------- 6. Featured Garages ---------- */
 .garages .arr{background:#FFFFFF;color:#061A3A;border-color:#64748B66;box-shadow:none}
-.garages .arr:hover{background:#061A3A;color:#00D8E8;border-color:#00D8E8}
+.garages .arr:hover{background:#061A3A;color:#00E0D0;border-color:#00E0D0}
 
 /* ---------- 7. Reviews ---------- */
 .reviews{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"track track track" ". prev next";row-gap:20px;column-gap:20px}

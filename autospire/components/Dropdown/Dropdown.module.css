@@ -1,5 +1,5 @@
-/* ==========================================================
-   DROPDOWN STYLES — KAREVO V1.0
+﻿/* ==========================================================
+   DROPDOWN STYLES â€” KAREVO V1.0
    ========================================================== */
 
 /* ---------- 1. Shared parts ---------- */
@@ -12,27 +12,27 @@
 /* ---------- 2. "field" look ---------- */
 .field .button{background:#E8EDF2;color:#061A3A;border-radius:12px;padding:0 14px;height:54px;font-weight:600;font-size:.92rem}
 .field .button>svg{color:#061A3A;flex:none}
-.field.open .button{outline:2px solid #00D8E8}
+.field.open .button{outline:2px solid #00E0D0}
 .field .placeholder{color:#64748B;font-weight:500}
 
 /* ---------- 3. "mini" look ---------- */
 .mini .button{color:#FFFFFF;font-size:.8rem;font-weight:700;gap:6px;width:auto}
-.mini .button>svg{color:#00D8E8;flex:none}
+.mini .button>svg{color:#00E0D0;flex:none}
 
 /* ---------- 4. "pill" look ---------- */
-.pill .button{width:auto;gap:8px;color:#E8EDF2;font-size:.98rem;font-weight:600;padding:8px 16px;border:1px solid #00D8E844;border-radius:999px;background:#061A3A}
-.pill .button>svg{color:#00D8E8;flex:none}
+.pill .button{width:auto;gap:8px;color:#E8EDF2;font-size:.98rem;font-weight:600;padding:8px 16px;border:1px solid #00E0D044;border-radius:999px;background:#061A3A}
+.pill .button>svg{color:#00E0D0;flex:none}
 .pill .button>svg:first-child{width:16px;height:16px}
 
 /* ---------- 5. The open list ---------- */
-.list{position:absolute;top:calc(100% + 8px);left:0;min-width:100%;max-height:min(420px,70vh);overflow-y:auto;z-index:90;margin:0;list-style:none;display:grid;gap:4px;padding:10px;background:#FFFFFF;color:#061A3A;border:1px solid #64748B33;border-radius:16px;box-shadow:0 18px 40px #061A3A66;scrollbar-width:thin;scrollbar-color:#00D8E866 transparent}
+.list{position:absolute;top:calc(100% + 8px);left:0;min-width:100%;max-height:min(420px,70vh);overflow-y:auto;z-index:90;margin:0;list-style:none;display:grid;gap:4px;padding:10px;background:#FFFFFF;color:#061A3A;border:1px solid #64748B33;border-radius:16px;box-shadow:0 18px 40px #061A3A66;scrollbar-width:thin;scrollbar-color:#00E0D066 transparent}
 .list li{margin:0;padding:0;list-style:none}
 .list button{display:block;width:100%;padding:12px 16px;border-radius:10px;font-weight:500;font-size:.92rem;line-height:1.25;text-align:left;white-space:nowrap}
-.list button:hover,.list button[aria-selected=true]{background:#00D8E822;color:#061A3A}
+.list button:hover,.list button[aria-selected=true]{background:#00E0D022;color:#061A3A}
 
-.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#061A3A;color:#E8EDF2;border:1px solid #00D8E844}
-.mini .list button:hover,.pill .list button:hover{color:#00D8E8}
+.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#061A3A;color:#E8EDF2;border:1px solid #00E0D044}
+.mini .list button:hover,.pill .list button:hover{color:#00E0D0}
 
-.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#061A3A;color:#E8EDF2;border:1px solid #00D8E844}
-.mini .list button:hover,.pill .list button:hover{color:#00D8E8}
-.mini .list button[aria-selected=true],.pill .list button[aria-selected=true]{background:#00D8E822;color:#FFFFFF;font-weight:600}
+.mini .list,.pill .list{left:auto;right:0;min-width:250px;background:#061A3A;color:#E8EDF2;border:1px solid #00E0D044}
+.mini .list button:hover,.pill .list button:hover{color:#00E0D0}
+.mini .list button[aria-selected=true],.pill .list button[aria-selected=true]{background:#00E0D022;color:#FFFFFF;font-weight:600}

@@ -1,4 +1,4 @@
-.shell {
+﻿.shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -74,12 +74,12 @@
 }
 
 .methodOption:hover {
-  border-color: #00D8E8;
+  border-color: #00E0D0;
 }
 
 .methodActive {
-  border-color: #00D8E8;
-  background: #00D8E80D;
+  border-color: #00E0D0;
+  background: #00E0D00D;
 }
 
 .radio {
@@ -153,7 +153,7 @@
 
 .field input:focus {
   outline: none;
-  border-color: #00D8E8;
+  border-color: #00E0D0;
 }
 
 .upiHint {
@@ -175,7 +175,7 @@
 .garagePayNote b {
   display: block;
   font-size: 0.96rem;
-  color: #00D8E8;
+  color: #00E0D0;
   margin-bottom: 4px;
 }
 
@@ -209,9 +209,9 @@
 }
 
 .primaryBtn {
-  background: #00D8E8;
+  background: #00E0D0;
   color: #061A3A;
-  border: 1.5px solid #00D8E8;
+  border: 1.5px solid #00E0D0;
 }
 
 .primaryBtn:hover:not(:disabled) {
@@ -312,7 +312,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #00D8E8;
+  background: #00E0D0;
   color: #061A3A;
   display: grid;
   place-items: center;

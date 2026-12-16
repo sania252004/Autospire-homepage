@@ -1,13 +1,13 @@
-/* ==========================================================
-   SERVICES SECTION — KAREVO V1.0
+﻿/* ==========================================================
+   SERVICES SECTION â€” KAREVO V1.0
    ========================================================== */
 
 /* ---------- 1. Dark blue background with soft glows ---------- */
-.section{background:linear-gradient(180deg,#061A3A,#061A3A);border-top:1px solid #00D8E826;padding:44px 0;position:relative;overflow:hidden}
+.section{background:linear-gradient(180deg,#061A3A,#061A3A);border-top:1px solid #00E0D026;padding:44px 0;position:relative;overflow:hidden}
 .section:before{content:"";position:absolute;inset:0;background:
-  radial-gradient(380px 240px at 38% 30%,#00D8E833,transparent 70%),
+  radial-gradient(380px 240px at 38% 30%,#00E0D033,transparent 70%),
   radial-gradient(460px 300px at 78% 85%,#008C9E55,transparent 70%),
-  radial-gradient(60% 60% at 70% 110%,#00D8E826,transparent 70%);pointer-events:none}
+  radial-gradient(60% 60% at 70% 110%,#00E0D026,transparent 70%);pointer-events:none}
 
 /* ---------- 2. Two columns ---------- */
 .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:center;position:relative}
@@ -18,21 +18,21 @@
 .browseButton.browseButton{
   background:#061A3A;
   color:#FFFFFF;
-  border:1.5px solid #00D8E8;
+  border:1.5px solid #00E0D0;
   border-radius:999px;
   padding:12px 28px;
   font-weight:700;
   font-size:.95rem;
-  box-shadow:0 0 14px #00D8E855,inset 0 0 12px #008C9E33;
+  box-shadow:0 0 14px #00E0D055,inset 0 0 12px #008C9E33;
 }
 .browseButton.browseButton:hover{
   background:#061A3A;
   color:#64F4FF;
-  box-shadow:0 0 22px #00D8E888,inset 0 0 14px #64F4FF33;
+  box-shadow:0 0 22px #00E0D088,inset 0 0 14px #64F4FF33;
 }
 
 /* ---------- 4. One service card (glass effect) ---------- */
-.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:164px;height:130px;padding:14px;text-align:center;border-radius:16px;color:#00D8E8;font-weight:800;font-size:1rem;line-height:1.25;letter-spacing:-0.01em;
+.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:164px;height:130px;padding:14px;text-align:center;border-radius:16px;color:#00E0D0;font-weight:800;font-size:1rem;line-height:1.25;letter-spacing:-0.01em;
   background:linear-gradient(145deg,#E8EDF222,#E8EDF20A);
   border:1px solid #64F4FF40;
   backdrop-filter:blur(14px) saturate(150%);
@@ -40,7 +40,7 @@
   box-shadow:inset 0 1px 0 #64F4FF44,0 10px 30px #061A3A80;
   transition:.25s}
 .card span{color:#FFFFFF;font-weight:800;font-size:1rem;letter-spacing:-0.01em}
-.card:hover{transform:translateY(-4px);border-color:#00D8E8;background:linear-gradient(145deg,#00D8E824,#008C9E18);box-shadow:inset 0 1px 0 #64F4FF66,0 14px 34px #00D8E82E}
+.card:hover{transform:translateY(-4px);border-color:#00E0D0;background:linear-gradient(145deg,#00E0D024,#008C9E18);box-shadow:inset 0 1px 0 #64F4FF66,0 14px 34px #00E0D02E}
 
 /* ---------- 5. "Browse All" view ---------- */
 .allGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}

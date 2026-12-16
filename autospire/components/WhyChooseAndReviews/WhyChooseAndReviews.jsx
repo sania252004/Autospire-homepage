@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import Icon from "@/components/Icon/Icon";
 import { reviews as dataReviews } from "@/lib/data";
@@ -55,7 +55,7 @@ const SELLING_POINTS = [
   {
     icon: "choice",
     title: "More Choice",
-    desc: "All UAE garages, one place",
+    desc: "All UAE garages in one place",
   },
   {
     icon: "transparency",
@@ -107,7 +107,7 @@ export default function WhyChooseAndReviews() {
               <span className={styles.eyebrow}>WHY CHOOSE KAREVO</span>
               <h2>Car Care, Without Complications.</h2>
               <p className={styles.tagline}>
-                KAREVO – Everything Your Car Needs. All in One Place.
+                KAREVO â€“ Everything Your Car Needs. All in One Place.
               </p>
             </div>
 
@@ -130,13 +130,13 @@ export default function WhyChooseAndReviews() {
 
               <p>
                 Looking after your car should be simple. Finding the right garage, getting a fair
-                price and booking a service shouldn’t be complicated. That’s why we created{" "}
+                price and booking a service shouldnâ€™t be complicated. Thatâ€™s why we created{" "}
                 <b>KAREVO</b>.
               </p>
 
               <p>
                 <b>KAREVO</b> is a British-owned automotive services marketplace bringing drivers and
-                trusted automotive service providers together through one convenient platform—making
+                trusted automotive service providers together through one convenient platformâ€”making
                 car care simpler, smarter and more transparent.
               </p>
             </div>
@@ -149,7 +149,7 @@ export default function WhyChooseAndReviews() {
                 <div className={styles.reviewTopBar}>
                   <span className={styles.eyebrow}>CUSTOMER REVIEWS</span>
                   <div className={styles.ratingPill}>
-                    <Icon name="star" size={14} fill="#00D8E8" sw={0} />
+                    <Icon name="star" size={14} fill="#00E0D0" sw={0} />
                     <b>4.9</b>
                     <span>/ 5 ({totalReviews} reviews)</span>
                   </div>
@@ -166,7 +166,7 @@ export default function WhyChooseAndReviews() {
                   <div className={styles.reviewCardTop}>
                     <span className={styles.stars} role="img" aria-label="5 out of 5 stars">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <Icon key={n} name="star" size={16} fill="#00D8E8" sw={0} />
+                        <Icon key={n} name="star" size={16} fill="#00E0D0" sw={0} />
                       ))}
                     </span>
                     <span className={styles.verifiedTag}>
@@ -209,7 +209,7 @@ export default function WhyChooseAndReviews() {
                       className={styles.arrowBtn}
                       aria-label="Previous review"
                     >
-                      ←
+                      â†
                     </button>
                     <button
                       type="button"
@@ -217,7 +217,7 @@ export default function WhyChooseAndReviews() {
                       className={styles.arrowBtn}
                       aria-label="Next review"
                     >
-                      →
+                      â†’
                     </button>
                   </div>
                 </div>

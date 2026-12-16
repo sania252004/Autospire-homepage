@@ -25,8 +25,8 @@
 
 .Garages-module__hYaoUW__viewAllButton.Garages-module__hYaoUW__viewAllButton {
   color: #008c9e;
-  background: #00d8e818;
-  border-color: #00d8e8;
+  background: #00e0d018;
+  border-color: #00e0d0;
 }
 
 .Garages-module__hYaoUW__note {
@@ -38,7 +38,7 @@
 
 .Garages-module__hYaoUW__compareBox {
   background: #e8edf2;
-  border: 1.5px solid #00d8e8;
+  border: 1.5px solid #00e0d0;
   border-radius: 14px;
   margin-top: 20px;
   padding: 14px 16px;
@@ -82,7 +82,7 @@
 
 .Garages-module__hYaoUW__compareBtn {
   color: #061a3a;
-  background: #00d8e8;
+  background: #00e0d0;
   border-radius: 10px;
   padding: 9px 18px;
   font-size: .9rem;
@@ -120,12 +120,12 @@
 }
 
 .Garages-module__hYaoUW__card:hover {
-  border-color: #00d8e8;
+  border-color: #00e0d0;
 }
 
 .Garages-module__hYaoUW__cardSelected {
-  border-color: #00d8e8;
-  box-shadow: 0 0 0 2.5px #00d8e844;
+  border-color: #00e0d0;
+  box-shadow: 0 0 0 2.5px #00e0d044;
 }
 
 .Garages-module__hYaoUW__photoWrap {
@@ -142,9 +142,9 @@
 }
 
 .Garages-module__hYaoUW__premium {
-  color: #00d8e8;
+  color: #00e0d0;
   background: #061a3a;
-  border: 1px solid #00d8e866;
+  border: 1px solid #00e0d066;
   border-radius: 999px;
   padding: 4px 12px;
   font-size: .72rem;
@@ -181,12 +181,12 @@
 }
 
 .Garages-module__hYaoUW__compareOn {
-  border-color: #00d8e8;
+  border-color: #00e0d0;
 }
 
 .Garages-module__hYaoUW__compareOn .Garages-module__hYaoUW__box {
-  background: #00d8e8;
-  border-color: #00d8e8;
+  background: #00e0d0;
+  border-color: #00e0d0;
 }
 
 .Garages-module__hYaoUW__openArea {
@@ -221,8 +221,8 @@
 .Garages-module__hYaoUW__badge {
   color: #008c9e;
   white-space: nowrap;
-  background: #00d8e81a;
-  border: 1px solid #00d8e8;
+  background: #00e0d01a;
+  border: 1px solid #00e0d0;
   border-radius: 999px;
   align-items: center;
   gap: 4px;
@@ -349,13 +349,13 @@
 
 .Garages-module__hYaoUW__viewBtn:hover {
   color: #008c9e;
-  border-color: #00d8e8;
+  border-color: #00e0d0;
 }
 
 .Garages-module__hYaoUW__bookBtn {
   color: #061a3a;
-  background: #00d8e8;
-  border: 1.5px solid #00d8e8;
+  background: #00e0d0;
+  border: 1.5px solid #00e0d0;
 }
 
 .Garages-module__hYaoUW__bookBtn:hover {
@@ -441,8 +441,8 @@
 
 .Garages-module__hYaoUW__bestTag {
   color: #061a3a;
-  background: #00d8e833;
-  border: 1px solid #00d8e8;
+  background: #00e0d033;
+  border: 1px solid #00e0d0;
   border-radius: 999px;
   padding: 2px 9px;
   font-size: .7rem;

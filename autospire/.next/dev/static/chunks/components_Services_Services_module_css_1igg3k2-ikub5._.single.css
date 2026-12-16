@@ -1,7 +1,7 @@
 /* [project]/components/Services/Services.module.css [app-client] (css) */
 .Services-module__hmdBJW__section {
   background: linear-gradient(#061a3a, #061a3a);
-  border-top: 1px solid #00d8e826;
+  border-top: 1px solid #00e0d026;
   padding: 44px 0;
   position: relative;
   overflow: hidden;
@@ -10,7 +10,7 @@
 .Services-module__hmdBJW__section:before {
   content: "";
   pointer-events: none;
-  background: radial-gradient(380px 240px at 38% 30%, #00d8e833, #0000 70%), radial-gradient(460px 300px at 78% 85%, #008c9e55, #0000 70%), radial-gradient(60% 60% at 70% 110%, #00d8e826, #0000 70%);
+  background: radial-gradient(380px 240px at 38% 30%, #00e0d033, #0000 70%), radial-gradient(460px 300px at 78% 85%, #008c9e55, #0000 70%), radial-gradient(60% 60% at 70% 110%, #00e0d026, #0000 70%);
   position: absolute;
   inset: 0;
 }
@@ -39,23 +39,23 @@
 .Services-module__hmdBJW__browseButton.Services-module__hmdBJW__browseButton {
   color: #fff;
   background: #061a3a;
-  border: 1.5px solid #00d8e8;
+  border: 1.5px solid #00e0d0;
   border-radius: 999px;
   padding: 12px 28px;
   font-size: .95rem;
   font-weight: 700;
-  box-shadow: 0 0 14px #00d8e855, inset 0 0 12px #008c9e33;
+  box-shadow: 0 0 14px #00e0d055, inset 0 0 12px #008c9e33;
 }
 
 .Services-module__hmdBJW__browseButton.Services-module__hmdBJW__browseButton:hover {
   color: #64f4ff;
   background: #061a3a;
-  box-shadow: 0 0 22px #00d8e888, inset 0 0 14px #64f4ff33;
+  box-shadow: 0 0 22px #00e0d088, inset 0 0 14px #64f4ff33;
 }
 
 .Services-module__hmdBJW__card {
   text-align: center;
-  color: #00d8e8;
+  color: #00e0d0;
   letter-spacing: -.01em;
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   background: linear-gradient(145deg, #e8edf222, #e8edf20a);
@@ -84,10 +84,10 @@
 }
 
 .Services-module__hmdBJW__card:hover {
-  background: linear-gradient(145deg, #00d8e824, #008c9e18);
-  border-color: #00d8e8;
+  background: linear-gradient(145deg, #00e0d024, #008c9e18);
+  border-color: #00e0d0;
   transform: translateY(-4px);
-  box-shadow: inset 0 1px #64f4ff66, 0 14px 34px #00d8e82e;
+  box-shadow: inset 0 1px #64f4ff66, 0 14px 34px #00e0d02e;
 }
 
 .Services-module__hmdBJW__allGrid {

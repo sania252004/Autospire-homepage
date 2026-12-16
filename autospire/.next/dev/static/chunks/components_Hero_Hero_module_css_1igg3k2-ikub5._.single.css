@@ -1,7 +1,18 @@
 /* [project]/components/Hero/Hero.module.css [app-client] (css) */
 .Hero-module__PgAKtG__hero {
   --brand-teal: #00e0d0;
-  background: linear-gradient(90deg, #061a3aa6 0%, #061a3a73 38%, #061a3a33 68%, #061a3a1a 100%), linear-gradient(#061a3a4d 0%, #0000 22% 78%, #061a3ae6 100%), url("/images/hero.jpg") 68% 32% / cover no-repeat, #061a3a;
+  background: linear-gradient(90deg,
+      #061a3aeb 0%,
+      #061a3abd 38%,
+      #061a3a40 66%,
+      #061a3a14 100%),
+    linear-gradient(180deg,
+      #061a3a47 0%,
+      transparent 20%,
+      transparent 80%,
+      #061a3aeb 100%),
+    url("/images/hero.jpg") right center / cover no-repeat,
+    var(--navy);
   padding: 54px 0 0;
 }
 
@@ -15,12 +26,12 @@
 
 .Hero-module__PgAKtG__highlight {
   color: var(--brand-teal);
-  text-shadow: 0 2px 22px #061a3af5;
+  text-shadow: 0 2px 22px #061a3af2;
 }
 
 .Hero-module__PgAKtG__subtitle {
   color: var(--grey);
-  text-shadow: 0 2px 16px #061a3af2;
+  text-shadow: 0 2px 16px #061a3aeb;
   margin: 22px 0 30px;
   font-size: 1.2rem;
   font-weight: 500;
@@ -31,13 +42,14 @@
   gap: 14px;
   max-width: 960px;
   margin-bottom: 16px;
+  scroll-margin-top: 96px;
   display: grid;
 }
 
 .Hero-module__PgAKtG__actionCard {
   text-align: left;
   background: linear-gradient(#061a3ae6, #061a3ae6);
-  border: 1.5px solid #00e0d04d;
+  border: 1.5px solid #00e0d052;
   border-radius: 16px;
   align-items: flex-start;
   gap: 14px;
@@ -55,7 +67,7 @@
   width: 46px;
   height: 46px;
   color: var(--brand-teal);
-  background: #00e0d022;
+  background: #00e0d024;
   border-radius: 12px;
   flex: none;
   place-items: center;
@@ -88,12 +100,12 @@
 .Hero-module__PgAKtG__actionCard.Hero-module__PgAKtG__active {
   background: var(--brand-teal);
   border-color: var(--brand-teal);
-  box-shadow: 0 0 28px #00e0d055;
+  box-shadow: 0 0 24px #00e0d047;
 }
 
 .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardIcon {
   color: #061a3a;
-  background: #061a3a22;
+  background: #061a3a24;
 }
 
 .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardTag, .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardBody b, .Hero-module__PgAKtG__active .Hero-module__PgAKtG__cardBody small {
@@ -106,7 +118,7 @@
   border-radius: 16px;
   max-width: 960px;
   padding: 18px;
-  box-shadow: 0 20px 60px #061a3a88;
+  box-shadow: 0 20px 60px #061a3a8c;
 }
 
 .Hero-module__PgAKtG__explainer {
@@ -125,7 +137,7 @@
 }
 
 .Hero-module__PgAKtG__explainer svg {
-  color: #061a3a;
+  color: #008c9e;
   flex: none;
   margin-top: 1px;
 }
@@ -191,7 +203,7 @@
 }
 
 .Hero-module__PgAKtG__searchButton.Hero-module__PgAKtG__searchButton:hover {
-  background: #4df3e7;
+  background: #64f4ff;
 }
 
 .Hero-module__PgAKtG__journey {
@@ -241,7 +253,7 @@
 .Hero-module__PgAKtG__trustPoint {
   color: var(--white);
   white-space: nowrap;
-  border-left: 1px solid #ffffff2a;
+  border-left: 1px solid #ffffff29;
   justify-content: flex-start;
   align-items: center;
   gap: 11px;
@@ -276,6 +288,15 @@
 }
 
 @media (max-width: 768px) {
+  .Hero-module__PgAKtG__hero {
+    background: linear-gradient(180deg,
+        #061a3ae0 0%,
+        #061a3aad 45%,
+        #061a3af0 100%),
+      url("/images/hero.jpg") right center / cover no-repeat,
+      var(--navy);
+  }
+
   .Hero-module__PgAKtG__actionCards {
     grid-template-columns: 1fr;
   }
@@ -300,6 +321,12 @@
 
 @media (max-width: 640px) {
   .Hero-module__PgAKtG__hero {
+    background: linear-gradient(180deg,
+        #061a3ae6 0%,
+        #061a3a9e 34%,
+        #061a3af2 100%),
+      url("/images/hero.jpg") right center / cover no-repeat,
+      var(--navy);
     padding-top: 34px;
   }
 
@@ -365,7 +392,7 @@
 }
 
 .Hero-module__PgAKtG__thumb {
-  border: 1px solid #64748b55;
+  border: 1px solid #64748b54;
   border-radius: 10px;
   width: 84px;
   height: 84px;
@@ -410,7 +437,7 @@
 }
 
 .Hero-module__PgAKtG__addPhoto:hover {
-  background: #00e0d022;
+  background: #00e0d024;
 }
 
 .Hero-module__PgAKtG__vehiclePicker {
@@ -471,7 +498,7 @@
 }
 
 .Hero-module__PgAKtG__savedCard:hover {
-  border-color: var(--brand-teal);
+  border-color: #008c9e;
 }
 
 .Hero-module__PgAKtG__savedCardActive {

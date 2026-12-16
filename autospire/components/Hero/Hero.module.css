@@ -1,25 +1,25 @@
-/* ---------- 1. COLOUR AND BACKGROUND ---------- */
-/* --brand-teal = Electric Teal (#00E0D0), used for the headline, active card and button. */
+﻿/* ---------- 1. COLOUR AND BACKGROUND ---------- */
+/* --brand-teal = Electric & Aqua Teal (#00E0D0) */
 .hero {
   --brand-teal: #00E0D0;
   padding: 54px 0 0;
   background:
     linear-gradient(
       90deg,
-      #061A3AA6 0%,
-      #061A3A73 38%,
-      #061A3A33 68%,
-      #061A3A1A 100%
+      rgba(6, 26, 58, 0.92) 0%,
+      rgba(6, 26, 58, 0.74) 38%,
+      rgba(6, 26, 58, 0.25) 66%,
+      rgba(6, 26, 58, 0.08) 100%
     ),
     linear-gradient(
       180deg,
-      #061A3A4D 0%,
-      transparent 22%,
-      transparent 78%,
-      #061A3AE6 100%
+      rgba(6, 26, 58, 0.28) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(6, 26, 58, 0.92) 100%
     ),
-    url(/images/hero.jpg) 68% 32% / cover no-repeat,
-    #061A3A;
+    url(/images/hero.jpg) right center / cover no-repeat,
+    var(--navy);
 }
 
 /* ---------- 2. HEADLINE ---------- */
@@ -28,18 +28,18 @@
   font-weight: 800;
   letter-spacing: -1.2px;
   line-height: 1.06;
-  text-shadow: 0 2px 20px #061A3AE6;
+  text-shadow: 0 2px 20px rgba(6, 26, 58, 0.9);
 }
 .highlight {
   color: var(--brand-teal);
-  text-shadow: 0 2px 22px #061A3AF5;
+  text-shadow: 0 2px 22px rgba(6, 26, 58, 0.95);
 }
 .subtitle {
   margin: 22px 0 30px;
   font-size: 1.2rem;
   color: var(--grey);
   font-weight: 500;
-  text-shadow: 0 2px 16px #061A3AF2;
+  text-shadow: 0 2px 16px rgba(6, 26, 58, 0.92);
 }
 
 /* ---------- 3. THE THREE MAIN ACTION CARDS ---------- */
@@ -49,6 +49,7 @@
   gap: 14px;
   max-width: 960px;
   margin-bottom: 16px;
+  scroll-margin-top: 96px;
 }
 .actionCard {
   display: flex;
@@ -56,8 +57,8 @@
   gap: 14px;
   padding: 16px 18px;
   border-radius: 16px;
-  background: linear-gradient(180deg, #061A3AE6, #061A3AE6);
-  border: 1.5px solid #00E0D04D;
+  background: linear-gradient(180deg, rgba(6, 26, 58, 0.9), rgba(6, 26, 58, 0.9));
+  border: 1.5px solid rgba(0, 224, 208, 0.32);
   transition: 0.2s;
   text-align: left;
 }
@@ -72,7 +73,7 @@
   display: grid;
   place-items: center;
   flex: none;
-  background: #00E0D022;
+  background: rgba(0, 224, 208, 0.14);
   color: var(--brand-teal);
 }
 .cardBody {
@@ -95,14 +96,14 @@
   line-height: 1.35;
 }
 
-/* the open card: solid Electric Teal (#00E0D0) */
+/* the open card: solid Electric & Aqua Teal */
 .actionCard.active {
   background: var(--brand-teal);
   border-color: var(--brand-teal);
-  box-shadow: 0 0 28px #00E0D055;
+  box-shadow: 0 0 24px rgba(0, 224, 208, 0.28);
 }
 .active .cardIcon {
-  background: #061A3A22;
+  background: rgba(6, 26, 58, 0.14);
   color: #061A3A;
 }
 .active .cardTag,
@@ -117,11 +118,10 @@
   border-radius: 16px;
   padding: 18px;
   color: var(--navy);
-  box-shadow: 0 20px 60px #061A3A88;
+  box-shadow: 0 20px 60px rgba(6, 26, 58, 0.55);
   max-width: 960px;
 }
 
-/* sentence at the top that explains the open journey */
 .explainer {
   display: flex;
   align-items: flex-start;
@@ -139,22 +139,20 @@
 .explainer svg {
   flex: none;
   margin-top: 1px;
-  color: #061A3A;
+  color: #008C9E;
 }
 
-/* service + location */
 .fieldsRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-/* quotation: problem description */
 .problem {
   width: 100%;
   min-height: 90px;
   resize: vertical;
-  border: 1.5px solid #64748B66;
+  border: 1.5px solid rgba(100, 116, 139, 0.4);
   background: #E8EDF2;
   border-radius: 12px;
   padding: 12px 14px;
@@ -170,7 +168,6 @@
   color: #64748B;
 }
 
-/* error message + main button */
 .actionRow {
   display: flex;
   align-items: center;
@@ -200,10 +197,9 @@
   color: #061A3A;
 }
 .searchButton.searchButton:hover {
-  background: #4DF3E7;
+  background: #64F4FF;
 }
 
-/* the 4 steps of the open journey */
 .journey {
   list-style: none;
   display: grid;
@@ -211,7 +207,7 @@
   gap: 12px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px dashed #64748B66;
+  border-top: 1px dashed rgba(100, 116, 139, 0.4);
 }
 .journey li {
   display: flex;
@@ -253,7 +249,7 @@
   justify-content: flex-start;
   gap: 11px;
   padding: 0 12px;
-  border-left: 1px solid #FFFFFF2A;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--white);
@@ -282,6 +278,17 @@
 
 /* ---------- 6. TABLETS ---------- */
 @media (max-width: 768px) {
+  .hero {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 26, 58, 0.88) 0%,
+        rgba(6, 26, 58, 0.68) 45%,
+        rgba(6, 26, 58, 0.94) 100%
+      ),
+      url(/images/hero.jpg) right center / cover no-repeat,
+      var(--navy);
+  }
   .actionCards {
     grid-template-columns: 1fr;
   }
@@ -304,6 +311,15 @@
 @media (max-width: 640px) {
   .hero {
     padding-top: 34px;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 26, 58, 0.9) 0%,
+        rgba(6, 26, 58, 0.62) 34%,
+        rgba(6, 26, 58, 0.95) 100%
+      ),
+      url(/images/hero.jpg) right center / cover no-repeat,
+      var(--navy);
   }
   .hero h1 br,
   .subtitle br {
@@ -335,7 +351,6 @@
   }
 }
 
-/* photos of the problem (Quotation tab) */
 .photoBox {
   margin-top: 12px;
   padding: 12px 14px;
@@ -364,7 +379,7 @@
   height: 84px;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid #64748B55;
+  border: 1px solid rgba(100, 116, 139, 0.33);
 }
 .thumb img {
   width: 100%;
@@ -379,7 +394,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #061A3ACC;
+  background: rgba(6, 26, 58, 0.8);
   color: #FFFFFF;
   display: grid;
   place-items: center;
@@ -400,7 +415,7 @@
   text-align: center;
 }
 .addPhoto:hover {
-  background: #00E0D022;
+  background: rgba(0, 224, 208, 0.14);
 }
 
 /* ---------- VEHICLE PICKER ---------- */
@@ -452,13 +467,13 @@
   gap: 10px;
   padding: 13px 15px;
   background: #FFFFFF;
-  border: 1.5px solid #64748B66;
+  border: 1.5px solid rgba(100, 116, 139, 0.4);
   border-radius: 14px;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .savedCard:hover {
-  border-color: var(--brand-teal);
+  border-color: #008C9E;
 }
 .savedCardActive {
   background: #E8EDF2;
@@ -530,7 +545,7 @@
 .addBox {
   padding: 14px;
   background: #E8EDF2;
-  border: 1px solid #64748B33;
+  border: 1px solid rgba(100, 116, 139, 0.2);
   border-radius: 14px;
 }
 .addBottomRow {
@@ -546,7 +561,7 @@
   min-width: 200px;
   padding: 11px 14px;
   background: #FFFFFF;
-  border: 1px solid #64748B66;
+  border: 1px solid rgba(100, 116, 139, 0.4);
   border-radius: 10px;
   font: inherit;
   font-size: 0.92rem;

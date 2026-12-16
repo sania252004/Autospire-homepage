@@ -1,4 +1,4 @@
-.shell {
+﻿.shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -9,7 +9,7 @@
   padding: 48px 0 54px;
   background: linear-gradient(135deg, #061A3A 0%, #061A3A 100%);
   color: #FFFFFF;
-  border-bottom: 1px solid #00D8E826;
+  border-bottom: 1px solid #00E0D026;
 }
 
 .eyebrow {
@@ -17,9 +17,9 @@
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 1.6px;
-  color: #00D8E8;
-  background: #00D8E81A;
-  border: 1px solid #00D8E844;
+  color: #00E0D0;
+  background: #00E0D01A;
+  border: 1px solid #00E0D044;
   border-radius: 999px;
   padding: 5px 13px;
   margin-bottom: 14px;
@@ -66,12 +66,12 @@
 }
 
 .filterPill:hover {
-  border-color: #00D8E8;
+  border-color: #00E0D0;
 }
 
 .filterActive {
   background: #061A3A;
-  color: #00D8E8;
+  color: #00E0D0;
   border-color: #061A3A;
 }
 
@@ -105,7 +105,7 @@
 }
 
 .visualIcon {
-  color: #00D8E8;
+  color: #00E0D0;
   opacity: 0.9;
 }
 
@@ -181,8 +181,8 @@
   font-size: 0.74rem;
   font-weight: 800;
   color: #008C9E;
-  background: #00D8E81F;
-  border: 1px solid #00D8E855;
+  background: #00E0D01F;
+  border: 1px solid #00E0D055;
   border-radius: 999px;
   padding: 4px 12px;
 }

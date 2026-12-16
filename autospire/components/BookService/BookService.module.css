@@ -1,8 +1,8 @@
-/* ==========================================================
-   BOOK A SERVICE — KAREVO V1.0
+﻿/* ==========================================================
+   BOOK A SERVICE â€” KAREVO V1.0
    ========================================================== */
 
-.banner{padding:32px 40px;background:linear-gradient(135deg,#061A3A 0%,#061A3A 100%);color:#FFFFFF;border-bottom:1px solid #00D8E826}
+.banner{padding:32px 40px;background:linear-gradient(135deg,#061A3A 0%,#061A3A 100%);color:#FFFFFF;border-bottom:1px solid #00E0D026}
 .banner h1{color:#FFFFFF;font-size:2.5rem;font-weight:800;margin-bottom:4px}
 .banner p{color:#E8EDF2;font-size:1.05rem}
 .page {
@@ -19,8 +19,8 @@
 .progress{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0}
 .progress li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:#64748B;border-top:4px solid #64748B44;padding-top:8px}
 .progress li span{width:24px;height:24px;border-radius:50%;background:#E8EDF2;border:1px solid #64748B66;color:#64748B;display:grid;place-items:center;font-size:.78rem;font-weight:800}
-.progressDone{color:#061A3A!important;border-top-color:#00D8E8!important}
-.progressDone span{background:#00D8E8!important;border-color:#00D8E8!important;color:#061A3A!important}
+.progressDone{color:#061A3A!important;border-top-color:#00E0D0!important}
+.progressDone span{background:#00E0D0!important;border-color:#00E0D0!important;color:#061A3A!important}
 
 /* cards and text */
 .card{background:#FFFFFF;border:1px solid #64748B33;border-radius:16px;box-shadow:0 4px 16px #061A3A12;padding:18px 20px;display:grid;gap:14px}
@@ -30,7 +30,7 @@
 .sub{color:#64748B;margin-top:2px}
 .label{color:#061A3A;font-size:1rem;font-weight:700;margin:0}
 .hint{color:#64748B;font-size:.9rem}
-.note{display:flex;align-items:center;gap:8px;background:#E8EDF2;border:1px solid #00D8E855;color:#061A3A;border-radius:10px;padding:10px 14px;font-size:.92rem}
+.note{display:flex;align-items:center;gap:8px;background:#E8EDF2;border:1px solid #00E0D055;color:#061A3A;border-radius:10px;padding:10px 14px;font-size:.92rem}
 .error{color:#061A3A;font-weight:700;font-size:.9rem}
 .linkBtn{color:#008C9E;font-weight:700;font-size:.9rem;text-decoration:underline}
 
@@ -72,7 +72,7 @@
 .field select:focus,
 .field input:focus{
   outline:none;
-  border-color:#00D8E8;
+  border-color:#00E0D0;
   box-shadow:0 0 0 3px rgba(0, 216, 232,.16);
 }
 
@@ -84,14 +84,14 @@
 }
 
 /* buttons */
-.primaryBtn{display:inline-flex;align-items:center;justify-content:center;justify-self:start;background:#00D8E8;color:#061A3A;font-weight:800;font-size:.98rem;border-radius:10px;padding:12px 22px;text-align:center;white-space:nowrap}
+.primaryBtn{display:inline-flex;align-items:center;justify-content:center;justify-self:start;background:#00E0D0;color:#061A3A;font-weight:800;font-size:.98rem;border-radius:10px;padding:12px 22px;text-align:center;white-space:nowrap}
 .primaryBtn:hover{background:#64F4FF}
 .outlineBtn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1.5px solid #061A3A;color:#061A3A;border-radius:10px;font-weight:700;background:#FFFFFF}
 .outlineBtn:hover{background:#E8EDF2;border-color:#008C9E}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 
 /* quote-only message */
-.quoteBox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#E8EDF2;border:1px solid #00D8E855;border-radius:12px;padding:14px 16px;color:#061A3A}
+.quoteBox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#E8EDF2;border:1px solid #00E0D055;border-radius:12px;padding:14px 16px;color:#061A3A}
 .quoteBox svg{color:#008C9E;flex:none}
 .quoteBox div{flex:1;min-width:220px}
 .quoteBox p{color:#64748B;font-size:.9rem;margin-top:2px}
@@ -101,14 +101,14 @@
 .gMain{display:grid;gap:10px;flex:1;min-width:0;align-content:start}
 .gName{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .gName b{font-size:1.15rem}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:#008C9E;border:1px solid #00D8E8;background:#00D8E81A;border-radius:999px;padding:2px 9px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:#008C9E;border:1px solid #00E0D0;background:#00E0D01A;border-radius:999px;padding:2px 9px}
 .other{font-size:.72rem;font-weight:700;color:#061A3A;background:#E8EDF2;border-radius:999px;padding:2px 9px}
 .gMeta,.gFacts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:#061A3A}
 .gMeta span,.gFacts span{display:inline-flex;align-items:center;gap:6px}
 .gMeta b{color:#061A3A}
 .gFacts svg{color:#008C9E}
 .chipOk,.chipWarn{justify-self:start;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 12px}
-.chipOk{background:#00D8E822;color:#061A3A;border:1px solid #00D8E8}
+.chipOk{background:#00E0D022;color:#061A3A;border:1px solid #00E0D0}
 .chipWarn{background:#E8EDF2;color:#64748B}
 .gPrice{display:grid;gap:2px;justify-items:end;align-content:center;text-align:right;border-left:1px solid #64748B33;padding-left:20px;min-width:170px}
 .gPrice small{color:#64748B;font-size:.8rem}
@@ -118,8 +118,8 @@
 /* date and time */
 .dayRow{display:flex;flex-wrap:wrap;gap:8px}
 .dayBtn,.timeBtn{border:1.5px solid #64748B55;background:#E8EDF2;color:#061A3A;font-weight:600;border-radius:12px;padding:10px 16px}
-.dayBtn:hover,.timeBtn:hover:not(:disabled){border-color:#00D8E8}
-.on{border-color:#00D8E8!important;background:#061A3A!important;color:#FFFFFF!important;box-shadow:0 0 0 2px #00D8E844}
+.dayBtn:hover,.timeBtn:hover:not(:disabled){border-color:#00E0D0}
+.on{border-color:#00E0D0!important;background:#061A3A!important;color:#FFFFFF!important;box-shadow:0 0 0 2px #00E0D044}
 .timeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .timeBtn{display:grid;gap:2px;justify-items:center}
 .timeBtn:disabled{opacity:.45;cursor:not-allowed;background:#E8EDF2}
@@ -136,11 +136,11 @@
 .totalRow dd{font-weight:800!important}
 
 /* done */
-.success{display:flex;align-items:center;gap:14px;background:#061A3A;color:#FFFFFF;border:1.5px solid #00D8E8;border-radius:12px;padding:16px 18px;flex-wrap:wrap}
-.success svg{flex:none;color:#00D8E8}
+.success{display:flex;align-items:center;gap:14px;background:#061A3A;color:#FFFFFF;border:1.5px solid #00E0D0;border-radius:12px;padding:16px 18px;flex-wrap:wrap}
+.success svg{flex:none;color:#00E0D0}
 .success h3{color:#64F4FF;font-size:1.2rem}
 .success p{color:#E8EDF2;font-size:.92rem}
-.successTotal{margin-left:auto;font-size:1.3rem;color:#00D8E8}
+.successTotal{margin-left:auto;font-size:1.3rem;color:#00E0D0}
 
 @media(max-width:900px){
   .formGrid{grid-template-columns:minmax(0,1fr)}

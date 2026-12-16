@@ -1,4 +1,4 @@
-/* ==========================================================
+﻿/* ==========================================================
    MY GARAGE PAGE
    1 banner and page   2 numbers   3 favourites list
    4 sections          5 garage cards   6 phones
@@ -60,7 +60,7 @@
 }
 .favStatIcon {
   background: #061A3A;
-  color: #00D8E8;
+  color: #00E0D0;
 }
 .stat b {
   display: block;
@@ -76,7 +76,7 @@
 /* ---------- 3. YOUR FAVOURITES LIST ---------- */
 .favPanel {
   background: linear-gradient(180deg, #E8EDF2 0%, #FFFFFF 100%);
-  border: 1px solid #00D8E8;
+  border: 1px solid #00E0D0;
 }
 
 .favHeader {
@@ -104,7 +104,7 @@
   height: 44px;
   border-radius: 12px;
   background: #061A3A;
-  color: #00D8E8;
+  color: #00E0D0;
   font-size: 1.35rem;
   line-height: 1;
 }
@@ -145,7 +145,7 @@
 }
 .browseLink:hover {
   background: #E8EDF2;
-  border-color: #00D8E8;
+  border-color: #00E0D0;
 }
 
 .favEmpty {
@@ -154,7 +154,7 @@
   gap: 14px;
   padding: 20px;
   border-radius: 14px;
-  border: 1.5px dashed #00D8E8;
+  border: 1.5px dashed #00E0D0;
   background: #FFFFFF;
 }
 .favEmptyHeart {
@@ -165,7 +165,7 @@
   height: 44px;
   border-radius: 50%;
   background: #061A3A;
-  color: #00D8E8;
+  color: #00E0D0;
   font-size: 1.4rem;
 }
 .favEmpty b {
@@ -198,7 +198,7 @@
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .favRow:hover {
-  border-color: #00D8E8;
+  border-color: #00E0D0;
   box-shadow: 0 6px 20px rgba(6, 26, 58, 0.08);
 }
 
@@ -215,7 +215,7 @@
   left: 8px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: #00D8E8;
+  background: #00E0D0;
   color: #061A3A;
   font-size: 0.68rem;
   font-weight: 800;
@@ -243,7 +243,7 @@
   padding: 2px 9px;
   border-radius: 999px;
   background: #061A3A;
-  color: #00D8E8;
+  color: #00E0D0;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -318,7 +318,7 @@
 .favBookBtn {
   padding: 9px 16px;
   border-radius: 10px;
-  background: #00D8E8;
+  background: #00E0D0;
   color: #061A3A;
   font-size: 0.86rem;
   font-weight: 700;
@@ -465,11 +465,11 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .card:hover {
-  border-color: #00D8E8;
+  border-color: #00E0D0;
   box-shadow: 0 8px 24px #061A3A14;
 }
 .cardFavourite {
-  border-color: #00D8E8;
+  border-color: #00E0D0;
 }
 
 .photo {
@@ -489,7 +489,7 @@
 }
 .premium {
   left: 10px;
-  background: #00D8E8;
+  background: #00E0D0;
   color: #061A3A;
 }
 .used {
@@ -518,11 +518,11 @@
 }
 .favBtn:hover {
   transform: scale(1.04);
-  border-color: #00D8E8;
+  border-color: #00E0D0;
 }
 .favBtnActive {
-  background: #00D8E8;
-  border-color: #00D8E8;
+  background: #00E0D0;
+  border-color: #00E0D0;
   color: #061A3A;
 }
 .heartIcon {
@@ -557,7 +557,7 @@
   padding: 2px 9px;
   border: 1px solid #008C9E;
   border-radius: 999px;
-  background: #00D8E81F;
+  background: #00E0D01F;
   color: #061A3A;
   font-size: 0.72rem;
   font-weight: 700;
@@ -641,8 +641,8 @@
   white-space: nowrap;
 }
 .primary {
-  background: #00D8E8;
-  border: 1.5px solid #00D8E8;
+  background: #00E0D0;
+  border: 1.5px solid #00E0D0;
   color: #061A3A;
 }
 .primary:hover {

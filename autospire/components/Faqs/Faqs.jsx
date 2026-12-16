@@ -11,19 +11,19 @@ const FAQ_ITEMS = [
   },
   {
     q: "How does Karevo work?",
-    a: "Choose between two simple journeys: select a fixed-price service and book an available workshop slot immediately, or describe your vehicle’s issue with photos and receive up to three competitive quotations from participating garages before choosing your preferred offer.",
+    a: "Choose between two simple journeys: select a fixed-price service and book an available workshop slot immediately, or describe your vehicle’s issue with photos and receive up to three competitive quotations from verified garages before choosing your preferred offer.",
   },
   {
     q: "Are all garages verified?",
-    a: "Yes. Every participating workshop and mobile service provider undergoes trade-licence, facility and service-quality checks before being listed on Karevo, with earned verification badges and genuine customer ratings displayed on their profile.",
+    a: "Yes. Every verified workshop and mobile service provider undergoes trade-licence, facility and service-quality checks before being listed on Karevo, with earned verification badges and genuine customer ratings displayed on their profile.",
   },
   {
     q: "How do fixed-price bookings work?",
-    a: "Select your vehicle’s make, model and year, pick a standardised service package with a clear upfront price (inclusive of VAT), choose a participating garage and time slot, and confirm your booking with no hidden charges.",
+    a: "Select your vehicle’s make, model and year, pick a standardised service package with a clear upfront price (inclusive of VAT), choose a verified garage and time slot, and confirm your booking with no hidden charges.",
   },
   {
     q: "How do I request garage quotations?",
-    a: "Use the Compare Quotes option to describe the symptoms or repair required, upload photos or notes, and submit your request. Participating garages review your details and send itemized parts-and-labour quotations so you can compare pricing and ratings.",
+    a: "Use the Compare Quotes option to describe the symptoms or repair required, upload photos or notes, and submit your request. verified garages review your details and send itemized parts-and-labour quotations so you can compare pricing and ratings.",
   },
   {
     q: "Can I compare different garages?",
@@ -43,7 +43,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What happens if I have a problem with a garage?",
-    a: "All automotive repair and servicing work is carried out by the independent participating garage, which holds direct responsibility for workmanship and applicable parts warranties. If an issue arises, contact Karevo Support with your booking reference and our team will assist in mediating with the workshop.",
+    a: "All automotive repair and servicing work is carried out by the independent verified garage, which holds direct responsibility for workmanship and applicable parts warranties. If an issue arises, contact Karevo Support with your booking reference and our team will assist in mediating with the workshop.",
   },
   {
     q: "Does Karevo offer emergency breakdown assistance?",

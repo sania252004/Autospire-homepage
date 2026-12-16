@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useId } from "react";
 import styles from "./Logo.module.css";
 
@@ -83,21 +83,21 @@ export default function Logo({ size = 62, text = true, stacked = false, color })
             {/* Rich saturated turquoise upper arm */}
             <linearGradient id={cyanUpper} x1="345" y1="497" x2="808" y2="269" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#26F2FF" />
-              <stop offset="35%" stopColor="#00D8E8" />
-              <stop offset="75%" stopColor="#00A6B8" />
+              <stop offset="35%" stopColor="#00E0D0" />
+              <stop offset="75%" stopColor="#00B8B0" />
               <stop offset="100%" stopColor="#00C4D6" />
             </linearGradient>
 
             {/* Rich saturated turquoise lower arm */}
             <linearGradient id={cyanLower} x1="345" y1="497" x2="802" y2="731" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#00E5F5" />
-              <stop offset="45%" stopColor="#00B8CC" />
-              <stop offset="80%" stopColor="#008394" />
-              <stop offset="100%" stopColor="#00B4C8" />
+              <stop offset="45%" stopColor="#00A8A0" />
+              <stop offset="80%" stopColor="#007A74" />
+              <stop offset="100%" stopColor="#009E98" />
             </linearGradient>
 
             <filter id={glowId} x="-18%" y="-18%" width="136%" height="136%">
-              <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#00D8E8" floodOpacity="0.7" />
+              <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#00E0D0" floodOpacity="0.7" />
             </filter>
           </defs>
         )}
@@ -178,21 +178,21 @@ export default function Logo({ size = 62, text = true, stacked = false, color })
               {/* Dedicated rich turquoise gradients scoped specifically to K chevron (x: 18..84) */}
               <linearGradient id={wordKTop} x1="18" y1="37" x2="84" y2="6" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#26F2FF" />
-                <stop offset="45%" stopColor="#00D8E8" />
-                <stop offset="100%" stopColor="#00A6B8" />
+                <stop offset="45%" stopColor="#00E0D0" />
+                <stop offset="100%" stopColor="#00B8B0" />
               </linearGradient>
 
               <linearGradient id={wordKBot} x1="18" y1="37" x2="84" y2="68" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#00E5F5" />
-                <stop offset="50%" stopColor="#00B8CC" />
-                <stop offset="100%" stopColor="#008394" />
+                <stop offset="50%" stopColor="#00A8A0" />
+                <stop offset="100%" stopColor="#007A74" />
               </linearGradient>
 
               {/* Dedicated bright electric turquoise gradient scoped specifically to E (x: 328..404) */}
               <linearGradient id={wordCyanE} x1="328" y1="6" x2="404" y2="68" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#7DF9FF" />
                 <stop offset="40%" stopColor="#00EAFA" />
-                <stop offset="80%" stopColor="#00D8E8" />
+                <stop offset="80%" stopColor="#00E0D0" />
                 <stop offset="100%" stopColor="#38F2FF" />
               </linearGradient>
 
@@ -202,7 +202,7 @@ export default function Logo({ size = 62, text = true, stacked = false, color })
             </defs>
           )}
 
-          {/* K — silver pillar + rich saturated turquoise chevron */}
+          {/* K â€” silver pillar + rich saturated turquoise chevron */}
           <polygon points="2,6 38,6 6,37 38,68 2,68" fill={flat ? color : `url(#${wordSilver})`} />
           <polygon
             points="18,37 52,6 84,6 50,37"
@@ -219,19 +219,19 @@ export default function Logo({ size = 62, text = true, stacked = false, color })
             strokeLinejoin="round"
           />
 
-          {/* A — wide angular delta (no crossbar) */}
+          {/* A â€” wide angular delta (no crossbar) */}
           <polygon
             points="98,68 142,6 158,6 202,68 183,68 150,21 117,68"
             fill={flat ? color : `url(#${wordSilver})`}
           />
 
-          {/* R — wide geometric automotive R */}
+          {/* R â€” wide geometric automotive R */}
           <path
             d="M220,6 H280 C298,6 307,14 307,26.5 C307,38 298,45 280,46 L309,68 H287 L260,47 H236 V68 H220 Z M236,19 V35 H277 C286,35 291,31.5 291,27 C291,22.5 286,19 277,19 Z"
             fill={flat ? color : `url(#${wordSilver})`}
           />
 
-          {/* E — three bright glowing electric cyan horizontal bars */}
+          {/* E â€” three bright glowing electric cyan horizontal bars */}
           <g filter={flat ? undefined : `url(#${wordEGlow})`}>
             <rect
               x="328"
@@ -265,13 +265,13 @@ export default function Logo({ size = 62, text = true, stacked = false, color })
             />
           </g>
 
-          {/* V — wide geometric V */}
+          {/* V â€” wide geometric V */}
           <polygon
             points="420,6 439,6 471,52 503,6 522,6 479,68 463,68"
             fill={flat ? color : `url(#${wordSilver})`}
           />
 
-          {/* O — wide rounded-rectangle O */}
+          {/* O â€” wide rounded-rectangle O */}
           <path
             d="M562,6 H614 C634,6 644,15 644,37 C644,59 634,68 614,68 H562 C542,68 532,59 532,37 C532,15 542,6 562,6 Z M564,19 C552,19 548,24.5 548,37 C548,49.5 552,55 564,55 H612 C624,55 628,49.5 628,37 C628,24.5 624,19 612,19 Z"
             fill={flat ? color : `url(#${wordSilver})`}
@@ -281,3 +281,4 @@ export default function Logo({ size = 62, text = true, stacked = false, color })
     </span>
   );
 }
+

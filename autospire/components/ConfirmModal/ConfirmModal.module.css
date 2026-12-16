@@ -1,4 +1,4 @@
-.backdrop {
+﻿.backdrop {
   position: fixed;
   inset: 0;
   z-index: 1200;
@@ -16,7 +16,7 @@
   background: #FFFFFF;
   color: #061A3A;
   border-radius: 20px;
-  border: 2px solid #00D8E8;
+  border: 2px solid #00E0D0;
   padding: 28px 26px 24px;
   box-shadow: 0 24px 60px rgba(8, 18, 36, 0.42);
   text-align: center;
@@ -95,7 +95,7 @@
 .confirmBtn {
   height: 46px;
   border-radius: 12px;
-  background: #00D8E8;
+  background: #00E0D0;
   color: #061A3A;
   font-weight: 800;
   font-size: 0.94rem;
