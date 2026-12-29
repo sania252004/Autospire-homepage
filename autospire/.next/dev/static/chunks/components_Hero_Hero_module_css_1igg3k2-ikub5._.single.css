@@ -174,7 +174,7 @@
 }
 
 .Hero-module__PgAKtG__explainer svg {
-  color: #008c9e;
+  color: var(--brand-teal);
   flex: none;
   margin-top: 1px;
 }
@@ -226,7 +226,7 @@
 
 .Hero-module__PgAKtG__formError:not(:empty):before {
   content: "! ";
-  color: #008c9e;
+  color: var(--brand-teal);
   font-weight: 800;
 }
 
@@ -240,7 +240,7 @@
 }
 
 .Hero-module__PgAKtG__searchButton.Hero-module__PgAKtG__searchButton:hover {
-  background: #64f4ff;
+  filter: brightness(1.08);
 }
 
 .Hero-module__PgAKtG__journey {
@@ -264,8 +264,8 @@
 }
 
 .Hero-module__PgAKtG__stepNum {
-  color: #fff;
-  background: #008c9e;
+  background: var(--brand-teal);
+  color: #061a3a;
   border-radius: 50%;
   flex: none;
   place-items: center;
@@ -470,16 +470,16 @@
 }
 
 .Hero-module__PgAKtG__addPhoto {
-  color: #008c9e;
+  border: 1.5px dashed var(--brand-teal);
+  width: 84px;
+  height: 84px;
+  color: var(--brand-teal);
   cursor: pointer;
   text-align: center;
-  border: 1.5px dashed #008c9e;
   border-radius: 10px;
   align-content: center;
   place-items: center;
   gap: 2px;
-  width: 84px;
-  height: 84px;
   font-size: .74rem;
   font-weight: 700;
   display: grid;
@@ -508,7 +508,7 @@
 }
 
 .Hero-module__PgAKtG__savedLabel b {
-  color: #008c9e;
+  color: var(--brand-teal);
 }
 
 .Hero-module__PgAKtG__linkBtn {
@@ -524,7 +524,7 @@
 }
 
 .Hero-module__PgAKtG__linkBtn:hover {
-  color: #008c9e;
+  color: var(--brand-teal);
 }
 
 .Hero-module__PgAKtG__savedGrid {
@@ -547,7 +547,7 @@
 }
 
 .Hero-module__PgAKtG__savedCard:hover {
-  border-color: #008c9e;
+  border-color: var(--brand-teal);
 }
 
 .Hero-module__PgAKtG__savedCardActive {
@@ -662,7 +662,8 @@
 }
 
 .Hero-module__PgAKtG__saveVehicleBtn:hover {
-  background: #008c9e;
+  background: var(--brand-teal);
+  color: #061a3a;
 }
 
 .Hero-module__PgAKtG__pickerError {
@@ -674,7 +675,7 @@
 
 .Hero-module__PgAKtG__pickerError:before {
   content: "! ";
-  color: #008c9e;
+  color: var(--brand-teal);
   font-weight: 800;
 }
 
